@@ -13,10 +13,18 @@ right.
 
 ## Setup
 
+Follow the compiler's [installation guide](https://github.com/HerringtonDarkholme/hd-lang#install)
+to install the native archive for your platform and add its unpacked directory
+to `PATH`. Extract the complete archive; keep any `lib/std` source and matching
+manifest beside `hd`. Use that installed source tree when looking up std APIs.
+
 ```sh
-cargo install --locked --git https://github.com/HerringtonDarkholme/hd-lang hd-lang
 hd help                  # the commands; `hd help COMMAND` for one command's flags
 ```
+
+For CI, [setup-hd](https://github.com/HerringtonDarkholme/setup-hd) installs the
+verified archive. The installation guide also covers building from a compiler
+checkout when working on unreleased language changes.
 
 ## Steps
 
