@@ -30,7 +30,9 @@ semicolons. A same-line body cannot hold `if` or `match` unless parenthesized.
 `name := expr` is never reassigned and takes no type annotation.
 `let name = expr` can be reassigned, and an annotation (`let name: T = ...`)
 always needs `let`. `let mut` is for a list, map or struct changed in place
-(`xs.push(v)`, `p.x = 1`). Destructuring is always `let (a, b) = pair`.
+(`xs.push(v)`, `p.x = 1`). `let (a, b) = pair` destructures into new names;
+`(a, b) = (b, a)` assigns existing places (`(xs[i], p.x, _) = triple`),
+reading the whole right side before the first store.
 
 ```hd
 LIMIT := 3                      # a top-level constant, private to the file
@@ -38,7 +40,8 @@ let count = 0
 count = count + LIMIT           # reassigning needs `let`
 let mut seen: List[string] = ["a"]
 seen.push("b")                  # changing in place needs `let mut`
-let (low, high) = (1, 9)
+let (low, high) = (9, 1)
+(low, high) = (high, low)       # swap: the right side is read first
 _ := seen.pop()                 # `pop` gives an optional, which must be used
 println(count + seen.len() + low + high)    # 14
 ```
@@ -119,6 +122,29 @@ struct Record:
 
 fn make() -> Record:
     Record { count: 1 }
+```
+
+A format spec after a `:` pads and formats one value, in Rust's grammar
+`[[fill]align][+][#][0][width][,][.precision][x|X|o|b]`. Fill, align and
+width pad any `Display` (numbers right, the rest left); `+`, `0` and `,` are
+for numbers; `.N` is digits after a float's point or a string's first N
+characters; `#` and `x X o b` are for integers. `$w` and `$p` take a width or
+precision from a `usize` binding. A wrong option is a build error
+(`format-spec-type`). An inline `if` inside `${}` needs parentheses, since
+its `:` starts a spec. `$name` takes no spec, so `"$host:$port"` is text.
+
+```hd
+name := "parse"
+let width: usize = 8
+ms := 12.3456
+let bytes: u64 = 1048576
+let id: i32 = 42
+ok := true
+println("[${name:<$width}] [${ms:>8.2}] [${bytes:,}] [${id:#06x}] [${(if ok: "y" else: "n"):^3}]")
+```
+
+```output
+[parse   ] [   12.35] [1,048,576] [0x002a] [ y ]
 ```
 
 Only a `Display` type interpolates: numbers, `bool`, `char`, `string`, and
