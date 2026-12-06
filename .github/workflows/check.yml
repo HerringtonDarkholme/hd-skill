@@ -4,7 +4,7 @@ on:
   push:
   pull_request:
   schedule:
-    - cron: "17 6 * * 1" # Mondays: catch drift against hd-lang main
+    - cron: "17 6 * * 1" # Mondays: catch a new release that breaks an example
 
 jobs:
   examples:
@@ -12,12 +12,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      # The skill tracks hd-lang main, which is ahead of the crates.io release.
-      - name: Install hd
-        run: cargo install --locked --git https://github.com/HerringtonDarkholme/hd-lang hd-lang
-      - uses: actions/setup-node@v4
+      # The skill teaches the latest release, which users install; the
+      # archive carries lib/std beside the binary and its Node version.
+      - uses: HerringtonDarkholme/setup-hd@v1
         with:
-          node-version: 26 # `hd test` needs Node 26.13.1 or newer
+          version: latest
+          node: "true"
       - name: Check every example against hd
         run: node scripts/check-examples.mjs

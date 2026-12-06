@@ -1,10 +1,15 @@
 # The standard library by job
 
 This page lists the std calls by what you want to do: the `use` line, the calls agents reach for, one
-checked example, and the mistakes that cost a compile. For full signatures, open the module's file in
-[reference/std/](reference/std/README.md), as `reference/std/text.txt`, or search them all with
-`grep -rh 'split' reference/std/`.
-Inside a package, `hd doc std.text.split` prints one item and `hd doc std.fs` a whole module.
+checked example, and the mistakes that cost a compile. For anything else, look the name up in this
+order:
+
+1. **The std pages**: grep [reference/std/](reference/std/README.md) for a name
+   or a job word, as in `grep -n 'fn trim' reference/std/*.md`. Each page
+   is what `hd doc` prints for one std module.
+2. **The std source**, for bodies and edge cases: `grep -rn 'fn trim' "$STD"`,
+   with `$STD` from the line in [explore](reference/explore.md#the-std-source).
+3. **`hd doc NAME`** for your own package, inside it: `hd doc pkg.cart.total`.
 
 Methods of `string`, `List`, `Map`, `Option` and `Result` come with the type. Everything else is
 `use std.MODULE.name` or `use std.MODULE.{a, b}`. Import a bang function by its plain name and call it with
@@ -60,7 +65,7 @@ Module `std.text`. A `string` is immutable UTF-8. Every position a method takes 
 | `s.trim()`, `trim_start()`, `trim_end()`, `lower()`, `upper()` | `string` |
 | `s.pad_start(width)`, `s.pad_end(width)` | a second argument is the fill `char` |
 | `s.strip_prefix(t)`, `s.strip_suffix(t)`, `s.split_once(sep)` | `string?`; `(string, string)?` |
-| `s.split(sep)`, `s.split_whitespace()`, `s.lines()` | `List[string]`; `split` keeps empty pieces |
+| `s.split(sep)`, `s.split_whitespace()`, `s.lines()` | lazy `Iterator[string]` cursors; `split` keeps empty pieces |
 | `s.chars()`, `s.char_indices()`, `s.bytes()` | iterators of `char`, `(usize, char)`, `u8` |
 | `s.to_utf8()`, `string::from_utf8(bytes)` | `List[u8]`; `Result[string, Utf8Error]` |
 | `s.parse::[T]()` | `Result[T, ...]` for numbers, `bool`, `char`, `Timestamp` |
@@ -80,7 +85,7 @@ tests:
         assert_equal(word.find(","), .Some(6))          # a byte offset too
         assert_equal(word.split_once(", "), .Some(("héllo", "world")))
         assert_equal("7".pad_start(3, '0'), "007")
-        assert_equal("a,b,,c".split(",").len(), 4)
+        assert_equal("a,b,,c".split(",").count(), 4)
         assert_equal("  9000 ".trim().parse::[i32](), .Ok(9000))
         assert_equal("many".parse::[i32]().unwrap_or(8080), 8080)
         assert_equal(string::from_utf8([104, 105]), .Ok("hi"))
@@ -287,7 +292,7 @@ struct Entry:
 
 tests:
     it("counts and ranks"):
-        tally := counts("b a c a b a".split_whitespace())
+        tally := counts("b a c a b a".split_whitespace().collect::[List[string]]())
         assert_equal(tally.most_common(2), [("a", 3), ("b", 2)])
         rows := [Entry { name: "x", score: 3 }, Entry { name: "y", score: 9 }, Entry { name: "z", score: 3 }]
         assert_equal(rows.sorted_by_key(fn(e): Reverse { value: e.score })[0].name, "y")
@@ -314,6 +319,7 @@ tests:
         assert(u8::try_from(n).is_err())                # narrowing can fail
         assert_equal(i64(7u8), 7)                       # widening cannot
         assert_equal(3.14159.to_fixed(2), "3.14")
+        assert_equal(1234.5.to_precision(3), "1.23e+3")    # JavaScript's toPrecision
         assert_equal(i32(7) / 2, 3)                     # integer division truncates
         assert_equal(i32(-7) % 3, -1)                   # the sign follows the dividend
         assert_equal(i32(2147483647).checked_add(1), .None)
@@ -328,7 +334,7 @@ tests:
 - Widen with `i64(x)`. Narrow with `T::try_from(x)`, a `Result` that needs `std.convert.TryFrom`.
 - Overflow panics. Use `checked_add`, `wrapping_add` or `saturating_add` (also `_sub`, `_mul`) when expected.
 - Also on integers: `abs`, `abs_diff`, `pow`, `count_ones`, `to_radix`; on floats: `sqrt`, `floor`, `ceil`,
-  `round`, `is_nan`, `to_fixed(digits)`. `Integer` and `Float` bound generic numeric code.
+  `round`, `is_nan`, `to_fixed(digits)`, `to_precision(digits)`. `Integer` and `Float` bound generic numeric code.
 - Float math (`sin` to `mul_add` above) gives musl libm's result bit for bit at both widths, so a program
   prints the digits C and Rust print on musl. `exp_m1` and `ln_1p` stay accurate near zero. There is no
   `gamma`, `erf`, `frexp` or Bessel function in std.
@@ -355,8 +361,7 @@ and `MemoryConsole`. `is_terminal(ConsoleStream.Stdout)` asks the covering Conso
 `read_text!` gives `string`, `stat!` an entry or `.None` when missing, and a write gives `void`.
 `Path("reports").join("q4.txt")`, `parent()`, `file_name()`, `file_stem()`, `extension()` and
 `with_extension(ext)` build and split paths; `"$path"` gives the text. A write does not create the folder: call
-`create_dir_all!` first. Tests use `MemoryFs`. A complete program is in
-[scenarios/files-and-directories.md](scenarios/files-and-directories.md).
+`create_dir_all!` first. Tests use `MemoryFs`.
 
 ## Arguments and environment
 
@@ -473,7 +478,8 @@ tests:
 ## HTTP and networking
 
 `std.http` has `get!(url)` and `post!(url, value)` (`$ Http`), `Client`, `Request`, `Response`, `Headers`,
-`Url`, `Method`, `HttpStatus`, `Cookie`; tests use `ScriptedHttp`. A server and a client are in
+`Method`, `HttpStatus`, `Cookie`; tests use `ScriptedHttp`. `std.url.Url` parses absolute and relative
+URI references, with a decoded `path` and encoded `raw_path`. A server and a client are in
 [scenarios/http-api.md](scenarios/http-api.md). `std.net` is raw sockets, `$ Net`: `connect!(host, port)`,
 `listen!`, `bind_udp!`, `lookup!(host)`. A stream has `read!(max)`, `write!(bytes)`, `close()`. Tests use
 `ScriptedNet` with `ScriptedStream`.
@@ -504,7 +510,23 @@ Concurrent work uses `!` functions with `join!`, `race!` and `map_join!`. `std.t
 `s.spawn(fn() -> T: ...)` returns a `Handle`, `handle.join()` gives the value, and `background!(fn)` runs one
 closure and waits. A thread may borrow a `Sync` struct. A `List` is not `Sync` and cannot cross.
 `std.sync.Arc` shares an owned value between threads: `Arc::new(v)`, `a.clone()`, `a.get()`,
-`Arc::strong_count(&a)`, and `Weak` through `Arc::downgrade(&a)`.
+`Arc::strong_count(&a)`, and `Weak` through `Arc::downgrade(&a)`. `Atomic[T]` holds a `bool` or an integer that
+threads change through `&`: `Atomic::[u64]::new(0)`, `a.fetch_add(1, .Relaxed)`, `a.load(.Acquire)`,
+`a.store(v, .Release)`, `a.compare_exchange(old, new, .SeqCst, .Relaxed)`; a load takes no `.Release` and a store
+no `.Acquire`. A top-level `HITS := Atomic::[u64]::new(0)` is a global every thread may reach.
+`Mutex[T]` holds plain data, integers and structs and enums of them, with a list or map as `UniqList` or
+`UniqMap`: `m.lock(fn(v: &mut T) -> R: ...)` blocks until it holds the lock and returns the body's result;
+`try_lock` gives `.None` when another thread holds it. A `List` or `string` field is rejected, naming the field. A
+thread that panics inside a lock body stops the whole program, so no other thread waits on that lock forever.
+`AsyncMutex[T]` is the lock for tasks whose body waits: `m.lock!(fn!(v: &mut T) -> R $ Clock: ...)` suspends the
+task (not its thread) until it holds the lock, the body may call `!` functions, waiters take it in arrival order,
+and `try_lock!` gives `.None` when it is held. A cancel while waiting leaves the line; one inside the body releases.
+On one thread it holds any value; threads share one only of plain data.
+`OnceLock[T]` is set once and read in place: `CELL := OnceLock::[u64]::new()`, `*CELL.get_or_init(fn() -> u64: 7)`,
+`CELL.set(v)` gives `.Err(v)` back once it is set, `CELL.get()` is `(&T)?`; threads share one only of a value with no
+`List`, `Map` or `string`. `LazyLock::new(fn() -> T: ...)` makes its value on the first `get()`, on one thread only.
+`RwLock[T]` lets many threads read at once or one write: `l.read(fn(v: &T) -> R: ...)`, `l.write(fn(v: &mut T) -> R: ...)`;
+a waiting writer turns new readers away, and threads share one only of a value with no counted buffer.
 
 ```hd
 use std.sync.Arc

@@ -51,14 +51,14 @@ skills/hd-lang/
     concurrency.md    `!`, join!, race!, std.task policies, threads
   scenarios/          one task as a complete, tested program
     cli-tool.md  stdin-filter.md  text-records.md  configuration.md
-    files-and-directories.md  http-api.md  run-commands.md  concurrent-work.md
+    http-api.md  run-commands.md  concurrent-work.md
     shared-state.md  domain-model.md  parser.md  project-layout.md  porting.md  performance.md
   reference/
     traits.md  references.md  packages.md
     diagnostics.md    each diagnostic code, what was written, the fix
     limitations.md    what hd can't do yet, and what to do instead
     explore.md        where to look when the skill has no answer
-    std/              every std item, one small file per module (scripts/gen-std-api.mjs)
+    std/              one page per std module, as `hd doc` prints it (scripts/gen-std-api.mjs)
 ```
 
 The agent reads `SKILL.md` first, then `language.md`, and opens other
@@ -74,7 +74,7 @@ node scripts/check-examples.mjs                   # uses `hd` on PATH
 HD=/path/to/hd node scripts/check-examples.mjs
 node scripts/check-examples.mjs language/         # only paths that contain a word
 node scripts/check-examples.mjs --links           # only check links and anchors
-HD=/path/to/hd node scripts/gen-std-api.mjs       # regenerate reference/std/ after std changes
+HD=/path/to/hd node scripts/gen-std-api.mjs       # regenerate reference/std/ after a release
 ```
 
 - Each `hd` block in the skill must pass `hd check`. With a `tests:` block

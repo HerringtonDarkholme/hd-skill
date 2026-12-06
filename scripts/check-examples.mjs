@@ -25,7 +25,8 @@
 //      # expect: prints TEXT    `hd FILE` prints the line TEXT
 //
 // 4. Each relative link in skills/**/*.md points at a file that exists, and
-//    a `#anchor` on a Markdown link names a heading of that file.
+//    a `#anchor` on a Markdown link names a heading of that file, or an
+//    `<a id>` in it, as `hd doc` pages write for each item.
 //
 // Cost: one pass over each Markdown file, then at most three `hd` processes
 // per example, run one at a time. Every process has a time limit.
@@ -224,7 +225,10 @@ function slug(heading) {
 
 function anchorsOf(path) {
     const text = readFileSync(path, "utf8").replace(/^```[\s\S]*?^```/gm, "");
-    return new Set([...text.matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => slug(m[1])));
+    return new Set([
+        ...[...text.matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => slug(m[1])),
+        ...[...text.matchAll(/<a id="([^"]+)"><\/a>/g)].map((m) => m[1]),
+    ]);
 }
 
 function checkLinks(path) {
@@ -261,7 +265,12 @@ if (process.argv.includes("--links")) {
     console.log(`links checked, ${failures.length} failed`);
     process.exit(failures.length ? 1 : 0);
 }
-for (const path of filesUnder(join(root, "skills"), ".md").filter(selected)) checkMarkdown(path);
+// The std pages are `hd doc` output: their hd blocks are signatures, not
+// programs, so only their links are checked.
+const stdPages = join(root, "skills/hd-lang/reference/std");
+for (const path of filesUnder(join(root, "skills"), ".md").filter(selected)) {
+    if (!path.startsWith(stdPages)) checkMarkdown(path);
+}
 for (const path of filesUnder(join(root, "checks", "mistakes"), ".hd").filter(selected)) checkMistake(path);
 
 for (const failure of failures) console.error(`FAIL ${failure}\n`);
