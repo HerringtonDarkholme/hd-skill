@@ -13,7 +13,7 @@ pub fn hex_encode(bytes: List[u8]) -> string
 ```
 
 The bytes as lowercase hex text, two digits per byte.
-See [std-encoding.hex.encode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/encoding.md#r-std-encoding.hex.encode).
+See [std-encoding.hex.encode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/encoding.md#r-std-encoding.hex.encode).
 
 <a id="hex_decode"></a>
 ## `hex_decode`
@@ -23,6 +23,6 @@ pub fn hex_decode(text: string) -> Result[List[u8], DecodeError]
 ```
 
 Reads hex text into bytes, or returns the first error.
-See [std-encoding.hex.decode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/encoding.md#r-std-encoding.hex.decode).
+See [std-encoding.hex.decode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/encoding.md#r-std-encoding.hex.decode).
 
-Reference: [std.encoding.hex](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/encoding.md)
+Reference: [std.encoding.hex](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/encoding.md)

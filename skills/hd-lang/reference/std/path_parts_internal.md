@@ -32,7 +32,7 @@ pub enum Component:
 ```
 
 One lexical path component, with UTF-8 text for prefixes and names.
-See [std-path.components.variants](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.components.variants).
+See [std-path.components.variants](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.components.variants).
 
 <a id="ranges"></a>
 ## `ranges`
@@ -56,7 +56,7 @@ pub struct Components:
 ```
 
 A lazy double-ended iterator over one path's lexical components.
-See [std-path.components.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.components.iterator).
+See [std-path.components.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.components.iterator).
 
 <a id="components"></a>
 ## `components`
@@ -109,7 +109,7 @@ pub struct Ancestors:
 ```
 
 A lazy path/parent sequence sharing one canonical text after the first value.
-See [std-path.ancestors.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.ancestors.iterator).
+See [std-path.ancestors.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.ancestors.iterator).
 
 <a id="ancestors"></a>
 ## `ancestors`
@@ -146,7 +146,7 @@ pub struct GlobError:
 ```
 
 A malformed glob pattern: the byte offset in the pattern where the fault starts, and what it is.
-See [std-path.glob-error.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.glob-error.decl).
+See [std-path.glob-error.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.glob-error.decl).
 
 <a id="GlobError.pos"></a>
 ### `GlobError.pos`
@@ -156,7 +156,7 @@ pub pos: usize
 ```
 
 The byte offset in the whole pattern: a class's `[`, or a backwards range's low end.
-See [std-path.glob-error.pos](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.glob-error.pos).
+See [std-path.glob-error.pos](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.glob-error.pos).
 
 <a id="GlobError.message"></a>
 ### `GlobError.message`
@@ -166,7 +166,7 @@ pub message: string
 ```
 
 What is wrong: `unclosed [`, `empty class`, or `range LOW-HIGH runs backwards`.
-See [std-path.glob-error.message](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.glob-error.message).
+See [std-path.glob-error.message](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.glob-error.message).
 
 <a id="parse_glob_component"></a>
 ## `parse_glob_component`
@@ -182,4 +182,4 @@ pub fn parse_glob_component(component: string, base: usize) -> Result[List[GlobP
 pub fn glob_matches(path: Path, pattern: string, windows: bool) -> Result[bool, GlobError]
 ```
 
-Reference: [std.path_parts_internal](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md)
+Reference: [std.path_parts_internal](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md)

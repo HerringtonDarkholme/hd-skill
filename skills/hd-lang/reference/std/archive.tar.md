@@ -21,7 +21,7 @@ pub enum Kind:
 ```
 
 What an entry is. Device, FIFO, sparse and contiguous entries keep their type flag in `Other`.
-See [std-archive.tar.kind](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.kind).
+See [std-archive.tar.kind](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.kind).
 
 <a id="Header"></a>
 ## `Header`
@@ -38,7 +38,7 @@ pub struct Header:
 ```
 
 One entry's metadata. Names and sizes have no length limit: the writer adds a PAX record when ustar's fields are too small.
-See [std-archive.tar.header](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.header).
+See [std-archive.tar.header](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.header).
 
 <a id="Header.new"></a>
 ### `Header.new`
@@ -48,7 +48,7 @@ pub fn new(name: string, kind: Kind, size: u64) -> Header
 ```
 
 A header with mode 0o644 for a file or 0o755 otherwise, owner 0 and time 0, so archives are reproducible.
-See [std-archive.tar.header](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.header).
+See [std-archive.tar.header](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.header).
 
 <a id="TarError"></a>
 ## `TarError`
@@ -70,7 +70,7 @@ pub enum TarError:
 ```
 
 Why a tar stream could not be read or written.
-See [std-archive.tar.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.error).
+See [std-archive.tar.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.error).
 
 <a id="Archive"></a>
 ## `Archive`
@@ -81,7 +81,7 @@ pub struct Archive[R < Read]:
 ```
 
 A tar stream read in order: `next!` moves to the next entry and returns its header; `read!` reads that entry's body.
-See [std-archive.tar.archive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.archive).
+See [std-archive.tar.archive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.archive).
 
 <a id="Archive.new"></a>
 ### `Archive.new`
@@ -91,7 +91,7 @@ pub fn new(inner: R) -> Archive[R]
 ```
 
 An archive read from `inner`, for example a `compress.Decoder` for `.tar.gz`.
-See [std-archive.tar.archive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.archive).
+See [std-archive.tar.archive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.archive).
 
 <a id="Archive.next"></a>
 ### `Archive.next`
@@ -101,7 +101,7 @@ pub fn next!(&mut self) -> Result[Header, TarError]?
 ```
 
 Skips what is left of the current body, then returns the next header, or `.None` after the last entry.
-See [std-archive.tar.next](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.next).
+See [std-archive.tar.next](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.next).
 
 <a id="Archive.into_inner"></a>
 ### `Archive.into_inner`
@@ -111,7 +111,7 @@ pub fn into_inner(self) -> R
 ```
 
 Returns `inner`, positioned after what was read.
-See [std-archive.tar.archive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.archive).
+See [std-archive.tar.archive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.archive).
 
 <a id="Archive.unpack"></a>
 ### `Archive.unpack`
@@ -121,7 +121,7 @@ pub fn unpack!(&mut self, dest: Path) -> Result[void, TarError] $ FsRead + FsWri
 ```
 
 Writes every remaining entry under `dest`. An entry whose name or link target leaves `dest` stops it with `.InsecurePath`.
-See [std-archive.tar.unpack](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.unpack).
+See [std-archive.tar.unpack](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.unpack).
 
 <a id="Builder"></a>
 ## `Builder`
@@ -132,7 +132,7 @@ pub struct Builder[W < Write]:
 ```
 
 A tar stream written in order. `finish!` writes the two end blocks and returns `inner`.
-See [std-archive.tar.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.builder).
+See [std-archive.tar.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.builder).
 
 <a id="Builder.new"></a>
 ### `Builder.new`
@@ -142,7 +142,7 @@ pub fn new(inner: W) -> Builder[W]
 ```
 
 A builder that writes into `inner`.
-See [std-archive.tar.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.builder).
+See [std-archive.tar.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.builder).
 
 <a id="Builder.append"></a>
 ### `Builder.append`
@@ -152,7 +152,7 @@ pub fn append![B < Read](&mut self, header: Header, body: &mut B) -> Result[void
 ```
 
 Writes `header`, then exactly `header.size` bytes read from `body`, padded to a block.
-See [std-archive.tar.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.append).
+See [std-archive.tar.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.append).
 
 <a id="Builder.append_dir_all"></a>
 ### `Builder.append_dir_all`
@@ -162,7 +162,7 @@ pub fn append_dir_all!(&mut self, name: string, path: Path) -> Result[void, TarE
 ```
 
 Adds the tree at `path` under `name`; regular files stream, FIFOs carry metadata, and unrepresentable kinds report an I/O error.
-See [std-archive.tar.append-typed-tree](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.append-typed-tree).
+See [std-archive.tar.append-typed-tree](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.append-typed-tree).
 
 <a id="Builder.finish"></a>
 ### `Builder.finish`
@@ -172,6 +172,6 @@ pub fn finish!(self) -> Result[W, TarError]
 ```
 
 Writes the end of the archive, flushes `inner`, and returns it.
-See [std-archive.tar.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.tar.finish).
+See [std-archive.tar.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.tar.finish).
 
-Reference: [std.archive.tar](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md)
+Reference: [std.archive.tar](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md)

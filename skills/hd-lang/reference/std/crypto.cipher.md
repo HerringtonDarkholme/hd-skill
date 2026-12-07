@@ -17,7 +17,7 @@ pub trait Block < ?Copy:
 ```
 
 An immutable block cipher writing into caller-provided storage.
-See [std-crypto-cipher.block](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.block).
+See [std-crypto-cipher.block](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.block).
 
 <a id="CipherError"></a>
 ## `CipherError`
@@ -31,7 +31,7 @@ pub enum CipherError:
 ```
 
 A rejected GCM configuration, or a message that did not authenticate.
-See [std-crypto-cipher.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.error).
+See [std-crypto-cipher.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.error).
 
 <a id="Gcm"></a>
 ## `Gcm`
@@ -42,7 +42,7 @@ pub struct Gcm[B < ?Copy & Block]:
 ```
 
 Galois/Counter Mode with a fixed nonce size and authentication tag size.
-See [std-crypto-cipher.gcm](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm).
+See [std-crypto-cipher.gcm](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm).
 
 <a id="Gcm.new"></a>
 ### `Gcm.new`
@@ -52,7 +52,7 @@ pub fn new(block: B) -> Result[Gcm[B], CipherError]
 ```
 
 Uses 12-byte nonces and 16-byte tags, as Go's NewGCM does.
-See [std-crypto-cipher.gcm.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.new).
+See [std-crypto-cipher.gcm.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.new).
 
 <a id="Gcm.with_nonce_size"></a>
 ### `Gcm.with_nonce_size`
@@ -62,7 +62,7 @@ pub fn with_nonce_size(block: B, size: usize) -> Result[Gcm[B], CipherError]
 ```
 
 Uses the given positive nonce size and 16-byte tags.
-See [std-crypto-cipher.gcm.nonce](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.nonce).
+See [std-crypto-cipher.gcm.nonce](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.nonce).
 
 <a id="Gcm.with_tag_size"></a>
 ### `Gcm.with_tag_size`
@@ -72,7 +72,7 @@ pub fn with_tag_size(block: B, size: usize) -> Result[Gcm[B], CipherError]
 ```
 
 Uses 12-byte nonces and tags between 12 and 16 bytes.
-See [std-crypto-cipher.gcm.tag](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.tag).
+See [std-crypto-cipher.gcm.tag](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.tag).
 
 <a id="Gcm.nonce_size"></a>
 ### `Gcm.nonce_size`
@@ -82,7 +82,7 @@ pub fn nonce_size(&self) -> usize
 ```
 
 The nonce size selected at construction.
-See [std-crypto-cipher.gcm.nonce-size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.nonce-size).
+See [std-crypto-cipher.gcm.nonce-size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.nonce-size).
 
 <a id="Gcm.overhead"></a>
 ### `Gcm.overhead`
@@ -92,7 +92,7 @@ pub fn overhead(&self) -> usize
 ```
 
 The number of authentication bytes appended by seal.
-See [std-crypto-cipher.gcm.overhead](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.overhead).
+See [std-crypto-cipher.gcm.overhead](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.overhead).
 
 <a id="Gcm.seal"></a>
 ### `Gcm.seal`
@@ -102,7 +102,7 @@ pub fn seal(&self, nonce: List[u8], plaintext: List[u8], associated: List[u8]) -
 ```
 
 Encrypts plaintext and appends its authentication tag.
-See [std-crypto-cipher.gcm.seal](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.seal).
+See [std-crypto-cipher.gcm.seal](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.seal).
 
 <a id="Gcm.open"></a>
 ### `Gcm.open`
@@ -117,7 +117,7 @@ pub fn open(
 ```
 
 Authenticates before allocating or decrypting any plaintext.
-See [std-crypto-cipher.gcm.open](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.open).
+See [std-crypto-cipher.gcm.open](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.gcm.open).
 
 <a id="Ctr"></a>
 ## `Ctr`
@@ -128,7 +128,7 @@ pub struct Ctr[B < ?Copy & Block]:
 ```
 
 Counter mode, retaining unused keystream bytes across calls.
-See [std-crypto-cipher.ctr](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.ctr).
+See [std-crypto-cipher.ctr](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.ctr).
 
 <a id="Ctr.new"></a>
 ### `Ctr.new`
@@ -138,7 +138,7 @@ pub fn new(block: B, iv: List[u8]) -> *mut Ctr[B]
 ```
 
 Starts with the given full-width big-endian counter.
-See [std-crypto-cipher.ctr.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.ctr.new).
+See [std-crypto-cipher.ctr.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.ctr.new).
 
 <a id="Ctr.xor_key_stream"></a>
 ### `Ctr.xor_key_stream`
@@ -148,6 +148,6 @@ pub fn xor_key_stream(*mut self, bytes: List[u8]) -> List[u8]
 ```
 
 XORs the next keystream bytes with input and advances the stream.
-See [std-crypto-cipher.ctr.xor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md#r-std-crypto-cipher.ctr.xor).
+See [std-crypto-cipher.ctr.xor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md#r-std-crypto-cipher.ctr.xor).
 
-Reference: [std.crypto.cipher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto-cipher.md)
+Reference: [std.crypto.cipher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto-cipher.md)

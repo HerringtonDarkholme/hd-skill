@@ -2,17 +2,17 @@
 
 Time: `Duration` and its suffixes, the capability `Clock`, `Timestamp`, `Instant`, and `Date`.
 
-- [`Duration`](#Duration): A distance in time, as a count of whole milliseconds, never negative.
+- [`Duration`](#Duration): A distance in time, as a count of whole nanoseconds, never negative.
 - [`ms`](#ms): The `ms` suffix: a `Duration` of that many milliseconds, as in `250ms`.
 - [`s`](#s): The `s` suffix: a `Duration` of that many seconds, as in `5s`.
-- [`minutes`](#minutes): A `Duration` of `count` minutes; the `90min` literal uses this constructor.
+- [`minutes`](#minutes): A `Duration` of `count` minutes; the `90minutes` literal calls it.
 - [`h`](#h): The `h` suffix: a `Duration` of that many hours, as in `2h`.
 - [`Clock`](#Clock): The host capability to read the clock and to wait: `now`, `monotonic`, and `sleep!`.
 - [`now`](#now): Returns the current wall-clock time as a `Timestamp`.
 - [`monotonic`](#monotonic): Returns the current reading of the monotonic clock as an `Instant`.
 - [`elapsed`](#elapsed): Returns the time that has passed on the monotonic clock since `since`.
 - [`sleep`](#sleep): Completes once `duration` has passed on the clock.
-- [`Timestamp`](#Timestamp): A point in UTC time, held as whole milliseconds since the Unix epoch.
+- [`Timestamp`](#Timestamp): A point in UTC time, preserving nanoseconds since the Unix epoch.
 - [`Date`](#Date): A calendar day in UTC, in the proleptic Gregorian calendar.
 - [`UtcOffset`](#UtcOffset): A fixed number of seconds east of UTC.
 - [`Weekday`](#Weekday): A weekday in Monday-first order.
@@ -30,8 +30,8 @@ pub struct Duration:
     # private fields omitted
 ```
 
-A distance in time, as a count of whole milliseconds, never negative.
-See [std-time.suffix.std.duration](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.suffix.std.duration).
+A distance in time, as a count of whole nanoseconds, never negative.
+See [std-time.duration.nanosecond-storage](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.nanosecond-storage).
 
 <a id="Duration.milliseconds"></a>
 ### `Duration.milliseconds`
@@ -41,7 +41,7 @@ pub fn milliseconds(count: i64) -> Duration
 ```
 
 Returns a `Duration` of that many milliseconds. A negative count panics.
-See [std-time.duration.negative-count](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.negative-count).
+See [std-time.duration.negative-count](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.negative-count).
 
 <a id="Duration.seconds"></a>
 ### `Duration.seconds`
@@ -51,7 +51,7 @@ pub fn seconds(count: i64) -> Duration
 ```
 
 Returns a `Duration` of that many seconds. A negative count panics.
-See [std-time.duration.negative-count](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.negative-count).
+See [std-time.duration.negative-count](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.negative-count).
 
 <a id="Duration.from_secs_f64"></a>
 ### `Duration.from_secs_f64`
@@ -60,9 +60,8 @@ See [std-time.duration.negative-count](https://github.com/HerringtonDarkholme/hd
 pub fn from_secs_f64(secs: f64) -> Duration
 ```
 
-Returns the duration nearest to `secs` seconds in whole milliseconds, a tie going to the even count; a negative, NaN or too large `secs` panics.
-Example: `Duration::from_secs_f64(1.5)` is 1500 ms, and `Duration::from_secs_f64(0.0625)` is 62 ms.
-See [std-time.duration.from-secs-f64](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.from-secs-f64).
+Returns the nearest nanosecond to `secs` seconds, ties to even; a negative, NaN or out-of-range input panics.
+See [std-time.duration.from-secs-f64.nanoseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.from-secs-f64.nanoseconds).
 
 <a id="Duration.checked_add"></a>
 ### `Duration.checked_add`
@@ -71,8 +70,8 @@ See [std-time.duration.from-secs-f64](https://github.com/HerringtonDarkholme/hd-
 pub fn checked_add(self, rhs: Duration) -> Duration?
 ```
 
-Adds two durations, returning none when their milliseconds overflow.
-See [std-time.duration.checked-add](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.checked-add).
+Adds two durations, returning none when their nanoseconds overflow.
+See [std-time.duration.checked-add.nanoseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.checked-add.nanoseconds).
 
 <a id="Duration.saturating_add"></a>
 ### `Duration.saturating_add`
@@ -82,7 +81,7 @@ pub fn saturating_add(self, rhs: Duration) -> Duration
 ```
 
 Adds two durations, clamping at the maximum representable duration.
-See [std-time.duration.saturating-add](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.saturating-add).
+See [std-time.duration.saturating-add.nanoseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.saturating-add.nanoseconds).
 
 <a id="Duration.checked_mul"></a>
 ### `Duration.checked_mul`
@@ -92,7 +91,7 @@ pub fn checked_mul(self, rhs: u32) -> Duration?
 ```
 
 Multiplies by a nonnegative scalar, returning none on overflow.
-See [std-time.duration.checked-mul](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.checked-mul).
+See [std-time.duration.checked-mul.nanoseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.checked-mul.nanoseconds).
 
 <a id="Duration.checked_div"></a>
 ### `Duration.checked_div`
@@ -101,8 +100,8 @@ See [std-time.duration.checked-mul](https://github.com/HerringtonDarkholme/hd-la
 pub fn checked_div(self, rhs: u32) -> Duration?
 ```
 
-Divides whole milliseconds by a scalar, returning none for zero.
-See [std-time.duration.checked-div](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.checked-div).
+Divides whole nanoseconds by a scalar, returning none for zero.
+See [std-time.duration.checked-div.nanoseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.checked-div.nanoseconds).
 
 <a id="Duration.abs_diff"></a>
 ### `Duration.abs_diff`
@@ -112,7 +111,7 @@ pub fn abs_diff(self, rhs: Duration) -> Duration
 ```
 
 The nonnegative distance between two durations.
-See [std-time.duration.abs-diff](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.abs-diff).
+See [std-time.duration.abs-diff](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.abs-diff).
 
 <a id="Duration.as_secs_f64"></a>
 ### `Duration.as_secs_f64`
@@ -121,8 +120,8 @@ See [std-time.duration.abs-diff](https://github.com/HerringtonDarkholme/hd-lang/
 pub fn as_secs_f64(self) -> f64
 ```
 
-The duration in floating-point seconds, including its millisecond fraction.
-See [std-time.duration.as-secs-f64](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.as-secs-f64).
+The duration in floating-point seconds, including its nanosecond fraction.
+See [std-time.duration.as-secs-f64.nanoseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.as-secs-f64.nanoseconds).
 
 <a id="Duration.div_duration"></a>
 ### `Duration.div_duration`
@@ -132,7 +131,7 @@ pub fn div_duration(self, rhs: Duration) -> f64
 ```
 
 The floating-point ratio of two durations, including IEEE zero-divisor results.
-See [std-time.duration.div-duration](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.div-duration).
+See [std-time.duration.div-duration.nanoseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.div-duration.nanoseconds).
 
 <a id="Duration.checked_sub"></a>
 ### `Duration.checked_sub`
@@ -142,7 +141,7 @@ pub fn checked_sub(self, rhs: Duration) -> Duration?
 ```
 
 The duration minus `rhs`, or `.None` when `rhs` is the longer one.
-See [std-time.duration.checked-sub](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.checked-sub).
+See [std-time.duration.checked-sub](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.checked-sub).
 
 <a id="Duration.saturating_sub"></a>
 ### `Duration.saturating_sub`
@@ -152,7 +151,7 @@ pub fn saturating_sub(self, rhs: Duration) -> Duration
 ```
 
 The duration minus `rhs`, or zero when `rhs` is the longer one.
-See [std-time.duration.saturating-sub](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.duration.saturating-sub).
+See [std-time.duration.saturating-sub](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.saturating-sub).
 
 <a id="Duration.as_milliseconds"></a>
 ### `Duration.as_milliseconds`
@@ -161,8 +160,108 @@ See [std-time.duration.saturating-sub](https://github.com/HerringtonDarkholme/hd
 pub fn as_milliseconds(self) -> i64
 ```
 
-The milliseconds since the origin that the instant holds.
-See [std-time.instant.as-milliseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.instant.as-milliseconds).
+Whole milliseconds in the duration, discarding a smaller fraction.
+See [std-time.duration.as-milliseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.instant.floor-milliseconds).
+
+<a id="Duration.from_micros"></a>
+### `Duration.from_micros`
+
+```hd
+pub fn from_micros(count: i64) -> Duration
+```
+
+Returns a duration of `count` microseconds; negative counts and overflow panic.
+See [std-time.duration.from-micros](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.from-micros).
+
+<a id="Duration.from_nanos"></a>
+### `Duration.from_nanos`
+
+```hd
+pub fn from_nanos(count: i64) -> Duration
+```
+
+Returns a duration of `count` nanoseconds; a negative count panics.
+See [std-time.duration.from-nanos](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.from-nanos).
+
+<a id="Duration.as_micros"></a>
+### `Duration.as_micros`
+
+```hd
+pub fn as_micros(self) -> i64
+```
+
+Whole microseconds, discarding a smaller fraction.
+See [std-time.duration.as-micros](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.as-micros).
+
+<a id="Duration.as_nanos"></a>
+### `Duration.as_nanos`
+
+```hd
+pub fn as_nanos(self) -> i64
+```
+
+The complete nanosecond count.
+See [std-time.duration.as-nanos](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.as-nanos).
+
+<a id="Duration.subsec_millis"></a>
+### `Duration.subsec_millis`
+
+```hd
+pub fn subsec_millis(self) -> u32
+```
+
+Whole milliseconds within the final second.
+See [std-time.duration.subsec](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.subsec).
+
+<a id="Duration.subsec_micros"></a>
+### `Duration.subsec_micros`
+
+```hd
+pub fn subsec_micros(self) -> u32
+```
+
+Whole microseconds within the final second.
+See [std-time.duration.subsec](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.subsec).
+
+<a id="Duration.subsec_nanos"></a>
+### `Duration.subsec_nanos`
+
+```hd
+pub fn subsec_nanos(self) -> u32
+```
+
+Nanoseconds within the final second.
+See [std-time.duration.subsec](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.subsec).
+
+<a id="Duration.is_zero"></a>
+### `Duration.is_zero`
+
+```hd
+pub fn is_zero(self) -> bool
+```
+
+True exactly for a zero duration.
+See [std-time.duration.is-zero](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.is-zero).
+
+<a id="Duration.mul_f64"></a>
+### `Duration.mul_f64`
+
+```hd
+pub fn mul_f64(self, factor: f64) -> Duration
+```
+
+Multiplies in floating-point seconds, rounding the result to nanoseconds.
+See [std-time.duration.mul-f64](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.mul-f64).
+
+<a id="Duration.div_f64"></a>
+### `Duration.div_f64`
+
+```hd
+pub fn div_f64(self, divisor: f64) -> Duration
+```
+
+Divides in floating-point seconds, rounding the result to nanoseconds.
+See [std-time.duration.div-f64](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.duration.div-f64).
 
 <a id="ms"></a>
 ## `ms`
@@ -172,7 +271,7 @@ pub fn ms(count: i64) -> Duration
 ```
 
 The `ms` suffix: a `Duration` of that many milliseconds, as in `250ms`.
-See [std-time.suffix.std.ms](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.suffix.std.ms).
+See [std-time.suffix.std.ms](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.suffix.std.ms).
 
 <a id="s"></a>
 ## `s`
@@ -182,7 +281,7 @@ pub fn s(count: i64) -> Duration
 ```
 
 The `s` suffix: a `Duration` of that many seconds, as in `5s`.
-See [std-time.suffix.std.s](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.suffix.std.s).
+See [std-time.suffix.std.s](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.suffix.std.s).
 
 <a id="minutes"></a>
 ## `minutes`
@@ -191,8 +290,8 @@ See [std-time.suffix.std.s](https://github.com/HerringtonDarkholme/hd-lang/blob/
 pub fn minutes(count: i64) -> Duration
 ```
 
-A `Duration` of `count` minutes; the `90min` literal uses this constructor.
-See [std-time.suffix.std.minutes](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.suffix.std.minutes).
+A `Duration` of `count` minutes; the `90minutes` literal calls it.
+See [std-time.suffix.std.minutes-suffix](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.suffix.std.minutes-suffix).
 
 <a id="h"></a>
 ## `h`
@@ -202,7 +301,7 @@ pub fn h(count: i64) -> Duration
 ```
 
 The `h` suffix: a `Duration` of that many hours, as in `2h`.
-See [std-time.suffix.std.h](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.suffix.std.h).
+See [std-time.suffix.std.h](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.suffix.std.h).
 
 <a id="Clock"></a>
 ## `Clock`
@@ -215,7 +314,7 @@ pub trait Clock:
 ```
 
 The host capability to read the clock and to wait: `now`, `monotonic`, and `sleep!`.
-See [std-time.clock.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.clock.decl-ref).
+See [std-time.clock.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.clock.decl-ref).
 
 <a id="now"></a>
 ## `now`
@@ -225,7 +324,7 @@ pub fn now() -> Timestamp $ Clock
 ```
 
 Returns the current wall-clock time as a `Timestamp`.
-See [std-time.helper.now](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.helper.now).
+See [std-time.helper.now](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.helper.now).
 
 <a id="monotonic"></a>
 ## `monotonic`
@@ -235,7 +334,7 @@ pub fn monotonic() -> Instant $ Clock
 ```
 
 Returns the current reading of the monotonic clock as an `Instant`.
-See [std-time.helper.monotonic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.helper.monotonic).
+See [std-time.helper.monotonic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.helper.monotonic).
 
 <a id="elapsed"></a>
 ## `elapsed`
@@ -245,7 +344,7 @@ pub fn elapsed(since: Instant) -> Duration $ Clock
 ```
 
 Returns the time that has passed on the monotonic clock since `since`.
-See [std-time.helper.elapsed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.helper.elapsed).
+See [std-time.helper.elapsed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.helper.elapsed).
 
 <a id="sleep"></a>
 ## `sleep`
@@ -255,7 +354,7 @@ pub fn sleep!(duration: Duration) -> void $ Clock
 ```
 
 Completes once `duration` has passed on the clock.
-See [std-time.helper.sleep](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.helper.sleep).
+See [std-time.helper.sleep](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.helper.sleep).
 
 <a id="Timestamp"></a>
 ## `Timestamp`
@@ -265,8 +364,8 @@ pub struct Timestamp:
     # private fields omitted
 ```
 
-A point in UTC time, held as whole milliseconds since the Unix epoch.
-See [std-time.timestamp.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.timestamp.decl).
+A point in UTC time, preserving nanoseconds since the Unix epoch.
+See [std-time.timestamp.normalized-parts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.timestamp.normalized-parts).
 
 <a id="Timestamp.from_unix_milliseconds"></a>
 ### `Timestamp.from_unix_milliseconds`
@@ -275,8 +374,8 @@ See [std-time.timestamp.decl](https://github.com/HerringtonDarkholme/hd-lang/blo
 pub fn from_unix_milliseconds(millis: i64) -> Timestamp
 ```
 
-Returns the timestamp that holds `millis` milliseconds since the Unix epoch.
-See [std-time.timestamp.api-checked](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.timestamp.api-checked).
+Returns the timestamp holding `millis` milliseconds since the Unix epoch.
+See [std-time.timestamp.api-checked](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.timestamp.api-checked).
 
 <a id="Timestamp.unix_milliseconds"></a>
 ### `Timestamp.unix_milliseconds`
@@ -285,8 +384,8 @@ See [std-time.timestamp.api-checked](https://github.com/HerringtonDarkholme/hd-l
 pub fn unix_milliseconds(self) -> i64
 ```
 
-The milliseconds since the Unix epoch that the timestamp holds.
-See [std-time.timestamp.unix-milliseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.timestamp.unix-milliseconds).
+Whole milliseconds since the epoch, flooring a smaller fraction.
+See [std-time.timestamp.floor-milliseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.timestamp.floor-milliseconds).
 
 <a id="Timestamp.checked_since"></a>
 ### `Timestamp.checked_since`
@@ -295,8 +394,8 @@ See [std-time.timestamp.unix-milliseconds](https://github.com/HerringtonDarkholm
 pub fn checked_since(self, earlier: Timestamp) -> Duration?
 ```
 
-The time from `earlier` to the timestamp, or `.None` when `earlier` is the later one.
-See [std-time.timestamp.checked-since](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.timestamp.checked-since).
+The distance from `earlier`, or none when reversed or outside Duration's range.
+See [std-time.timestamp.checked-since-nanoseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.timestamp.checked-since-nanoseconds).
 
 <a id="Timestamp.since"></a>
 ### `Timestamp.since`
@@ -305,8 +404,8 @@ See [std-time.timestamp.checked-since](https://github.com/HerringtonDarkholme/hd
 pub fn since(self, earlier: Timestamp) -> Duration
 ```
 
-The time from `earlier` to the timestamp, or zero when `earlier` is the later one.
-See [std-time.timestamp.since-saturating](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.timestamp.since-saturating).
+The distance from `earlier`, clamped to zero or Duration's maximum.
+See [std-time.timestamp.since-nanoseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.timestamp.since-nanoseconds).
 
 <a id="Timestamp.checked_add"></a>
 ### `Timestamp.checked_add`
@@ -315,8 +414,8 @@ See [std-time.timestamp.since-saturating](https://github.com/HerringtonDarkholme
 pub fn checked_add(self, duration: Duration) -> Timestamp?
 ```
 
-Moves forward by a duration, returning none outside the signed millisecond range.
-See [std-time.timestamp.checked-add](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.timestamp.checked-add).
+Moves forward, returning none only if the seconds field overflows.
+See [std-time.timestamp.checked-add.seconds-domain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.timestamp.checked-add.seconds-domain).
 
 <a id="Timestamp.checked_sub"></a>
 ### `Timestamp.checked_sub`
@@ -325,8 +424,8 @@ See [std-time.timestamp.checked-add](https://github.com/HerringtonDarkholme/hd-l
 pub fn checked_sub(self, duration: Duration) -> Timestamp?
 ```
 
-Moves backward by a duration, returning none outside the signed millisecond range.
-See [std-time.timestamp.checked-sub](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.timestamp.checked-sub).
+Moves backward, returning none only if the seconds field overflows.
+See [std-time.timestamp.checked-sub.seconds-domain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.timestamp.checked-sub.seconds-domain).
 
 <a id="Timestamp.date"></a>
 ### `Timestamp.date`
@@ -336,7 +435,7 @@ pub fn date(self) -> Date
 ```
 
 The calendar day of the timestamp in UTC.
-See [std-time.timestamp.api-checked](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.timestamp.api-checked).
+See [std-time.timestamp.api-checked](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.timestamp.api-checked).
 
 <a id="Timestamp.to_rfc3339"></a>
 ### `Timestamp.to_rfc3339`
@@ -345,8 +444,8 @@ See [std-time.timestamp.api-checked](https://github.com/HerringtonDarkholme/hd-l
 pub fn to_rfc3339(self) -> string
 ```
 
-The timestamp as RFC 3339 text in UTC.
-See [std-time.timestamp.api-checked](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.timestamp.api-checked).
+RFC 3339 text in UTC, preserving fractional precision.
+See [std-time.timestamp.api-checked](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.timestamp.api-checked).
 
 <a id="Timestamp.format"></a>
 ### `Timestamp.format`
@@ -356,7 +455,7 @@ pub fn format(self, layout: string) -> string
 ```
 
 The timestamp in UTC, using a strftime layout.
-See [std-time.format.utc](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.format.utc).
+See [std-time.format.utc](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.format.utc).
 
 <a id="Timestamp.to_datetime"></a>
 ### `Timestamp.to_datetime`
@@ -365,8 +464,8 @@ See [std-time.format.utc](https://github.com/HerringtonDarkholme/hd-lang/blob/v0
 pub fn to_datetime(self, offset: UtcOffset) -> DateTime
 ```
 
-Splits this millisecond timestamp into calendar fields at a fixed offset.
-See [std-time.datetime.to-datetime](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.to-datetime).
+Splits the timestamp into calendar fields without losing nanoseconds.
+See [std-time.datetime.to-datetime](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.to-datetime).
 
 <a id="Date"></a>
 ## `Date`
@@ -379,7 +478,7 @@ pub struct Date:
 ```
 
 A calendar day in UTC, in the proleptic Gregorian calendar.
-See [std-time.date.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.date.decl-struct).
+See [std-time.date.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.date.decl-struct).
 
 <a id="Date.year"></a>
 ### `Date.year`
@@ -389,7 +488,7 @@ pub year: i32
 ```
 
 The year, with a year 0.
-See [std-time.date.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.date.decl-struct).
+See [std-time.date.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.date.decl-struct).
 
 <a id="Date.month"></a>
 ### `Date.month`
@@ -399,7 +498,7 @@ pub month: i32
 ```
 
 The month, from 1 to 12.
-See [std-time.date.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.date.decl-struct).
+See [std-time.date.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.date.decl-struct).
 
 <a id="Date.day"></a>
 ### `Date.day`
@@ -409,7 +508,7 @@ pub day: i32
 ```
 
 The day of the month.
-See [std-time.date.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.date.decl-struct).
+See [std-time.date.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.date.decl-struct).
 
 <a id="Date.to_iso8601"></a>
 ### `Date.to_iso8601`
@@ -419,7 +518,7 @@ pub fn to_iso8601(self) -> string
 ```
 
 The date as ISO 8601 text, as `2026-10-17`.
-See [std-time.date.iso8601](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.date.iso8601).
+See [std-time.date.iso8601](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.date.iso8601).
 
 <a id="Date.from_ordinal"></a>
 ### `Date.from_ordinal`
@@ -438,7 +537,7 @@ use std.time.{Date, TimeError}
 assert_equal(Date::from_ordinal(2024, 60), .Ok(Date { year: 2024, month: 2, day: 29 }))
 assert_equal(Date::from_ordinal(2023, 366), .Err(TimeError.InvalidField("ordinal")))
 ```
-See [std-time.date.from-ordinal](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.date.from-ordinal).
+See [std-time.date.from-ordinal](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.date.from-ordinal).
 
 <a id="Date.weekday"></a>
 ### `Date.weekday`
@@ -456,7 +555,7 @@ use std.time.{Date, Weekday}
 
 assert_equal(Date { year: 2026, month: 12, day: 3 }.weekday(), Weekday.Thursday)
 ```
-See [std-time.date.weekday](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.date.weekday).
+See [std-time.date.weekday](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.date.weekday).
 
 <a id="Date.iso_week"></a>
 ### `Date.iso_week`
@@ -475,7 +574,7 @@ use std.time.Date
 assert_equal(Date { year: 2021, month: 1, day: 3 }.iso_week(), (2020, 53))
 assert_equal(Date { year: 2019, month: 12, day: 30 }.iso_week(), (2020, 1))
 ```
-See [std-time.date.iso-week](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.date.iso-week).
+See [std-time.date.iso-week](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.date.iso-week).
 
 <a id="UtcOffset"></a>
 ## `UtcOffset`
@@ -486,7 +585,7 @@ pub struct UtcOffset:
 ```
 
 A fixed number of seconds east of UTC.
-See [std-time.offset.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.offset.decl).
+See [std-time.offset.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.offset.decl).
 
 <a id="UtcOffset.utc"></a>
 ### `UtcOffset.utc`
@@ -496,7 +595,7 @@ pub fn utc() -> UtcOffset
 ```
 
 The zero offset, with no local-zone lookup.
-See [std-time.offset.utc](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.offset.utc).
+See [std-time.offset.utc](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.offset.utc).
 
 <a id="UtcOffset.from_seconds"></a>
 ### `UtcOffset.from_seconds`
@@ -506,7 +605,7 @@ pub fn from_seconds(seconds: i32) -> Result[UtcOffset, TimeError]
 ```
 
 A fixed offset strictly less than one day in either direction.
-See [std-time.offset.from-seconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.offset.from-seconds).
+See [std-time.offset.from-seconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.offset.from-seconds).
 
 <a id="Weekday"></a>
 ## `Weekday`
@@ -523,7 +622,7 @@ pub enum Weekday:
 ```
 
 A weekday in Monday-first order.
-See [std-time.weekday.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.weekday.decl).
+See [std-time.weekday.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.weekday.decl).
 
 <a id="DateTime"></a>
 ## `DateTime`
@@ -542,7 +641,7 @@ pub struct DateTime:
 ```
 
 A broken-down time in the proleptic Gregorian calendar.
-See [std-time.datetime.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.decl).
+See [std-time.datetime.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.decl).
 
 <a id="DateTime.parse"></a>
 ### `DateTime.parse`
@@ -552,7 +651,7 @@ pub fn parse(text: string, layout: string) -> Result[DateTime, ParseTimeError]
 ```
 
 Parses a broken-down time using a strftime layout.
-See [std-time.datetime.parse](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.parse).
+See [std-time.datetime.parse](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.parse).
 
 <a id="DateTime.to_timestamp"></a>
 ### `DateTime.to_timestamp`
@@ -561,8 +660,8 @@ See [std-time.datetime.parse](https://github.com/HerringtonDarkholme/hd-lang/blo
 pub fn to_timestamp(self) -> Result[Timestamp, TimeError]
 ```
 
-Converts these fields to whole Unix milliseconds, flooring the fraction.
-See [std-time.datetime.floor-milliseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.floor-milliseconds).
+Converts these fields to a timestamp without losing nanoseconds.
+See [std-time.datetime.timestamp-fraction](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.timestamp-fraction).
 
 <a id="DateTime.weekday"></a>
 ### `DateTime.weekday`
@@ -572,7 +671,7 @@ pub fn weekday(self) -> Weekday
 ```
 
 The weekday of this calendar date, with Monday first.
-See [std-time.datetime.weekday](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.weekday).
+See [std-time.datetime.weekday](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.weekday).
 
 <a id="DateTime.day_of_year"></a>
 ### `DateTime.day_of_year`
@@ -582,7 +681,7 @@ pub fn day_of_year(self) -> u16
 ```
 
 The ordinal day of the year, starting at one.
-See [std-time.datetime.day-of-year](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.day-of-year).
+See [std-time.datetime.day-of-year](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.day-of-year).
 
 <a id="DateTime.to_offset"></a>
 ### `DateTime.to_offset`
@@ -602,7 +701,7 @@ start := DateTime::parse("2026-12-31T23:30:00-0500", "%FT%T%z").unwrap()
 moved := start.to_offset(UtcOffset::from_seconds(3600).unwrap()).unwrap()
 assert_equal(moved.format("%FT%T%z"), "2027-01-01T05:30:00+0100")
 ```
-See [std-time.datetime.to-offset](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.to-offset).
+See [std-time.datetime.to-offset](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.to-offset).
 
 <a id="DateTime.to_utc"></a>
 ### `DateTime.to_utc`
@@ -621,7 +720,7 @@ use std.time.DateTime
 start := DateTime::parse("2026-01-01T00:30:00+0100", "%FT%T%z").unwrap()
 assert_equal(start.to_utc().unwrap().format("%FT%T%z"), "2025-12-31T23:30:00+0000")
 ```
-See [std-time.datetime.to-utc](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.to-utc).
+See [std-time.datetime.to-utc](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.to-utc).
 
 <a id="DateTime.add_days"></a>
 ### `DateTime.add_days`
@@ -641,7 +740,7 @@ start := DateTime::parse("2024-02-28 09:00", "%F %R").unwrap()
 assert_equal(start.add_days(1).unwrap().format("%F %R"), "2024-02-29 09:00")
 assert_equal(start.add_days(-59).unwrap().format("%F %R"), "2023-12-31 09:00")
 ```
-See [std-time.datetime.add-days](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.add-days).
+See [std-time.datetime.add-days](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.add-days).
 
 <a id="DateTime.add_months"></a>
 ### `DateTime.add_months`
@@ -661,7 +760,7 @@ start := DateTime::parse("2024-01-31 09:00", "%F %R").unwrap()
 assert_equal(start.add_months(1).unwrap().format("%F"), "2024-02-29")
 assert_equal(start.add_months(-2).unwrap().format("%F"), "2023-11-30")
 ```
-See [std-time.datetime.add-months](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.add-months).
+See [std-time.datetime.add-months](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.add-months).
 
 <a id="DateTime.days_until"></a>
 ### `DateTime.days_until`
@@ -682,7 +781,7 @@ start := DateTime::parse("2026-12-31 23:59", "%F %R").unwrap()
 assert_equal(start.days_until(DateTime::parse("2027-01-01 00:00", "%F %R").unwrap()), .Ok(1))
 assert_equal(start.days_until(DateTime::parse("2026-12-01 12:00", "%F %R").unwrap()), .Ok(-30))
 ```
-See [std-time.datetime.days-until](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.datetime.days-until).
+See [std-time.datetime.days-until](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.datetime.days-until).
 
 <a id="DateTime.format"></a>
 ### `DateTime.format`
@@ -692,7 +791,7 @@ pub fn format(self, layout: string) -> string
 ```
 
 Formats these fields using the fixed C-locale strftime directives.
-See [std-time.format.strftime](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.format.strftime).
+See [std-time.format.strftime](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.format.strftime).
 
 <a id="TimeError"></a>
 ## `TimeError`
@@ -705,7 +804,7 @@ pub enum TimeError:
 ```
 
 Why calendar components cannot be converted to a timestamp.
-See [std-time.time-error.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.time-error.decl).
+See [std-time.time-error.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.time-error.decl).
 
 <a id="ParseTimeError"></a>
 ## `ParseTimeError`
@@ -722,7 +821,7 @@ pub enum ParseTimeError:
 ```
 
 Why time text failed to parse: the kind, and the byte position.
-See [std-time.parse-error.declared-other](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.parse-error.declared-other).
+See [std-time.parse-error.declared-other](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.parse-error.declared-other).
 
 <a id="Instant"></a>
 ## `Instant`
@@ -733,7 +832,7 @@ pub struct Instant:
 ```
 
 A reading of the monotonic clock, for measuring intervals.
-See [std-time.instant.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.instant.decl).
+See [std-time.instant.normalized-parts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.instant.normalized-parts).
 
 <a id="Instant.from_milliseconds"></a>
 ### `Instant.from_milliseconds`
@@ -742,8 +841,8 @@ See [std-time.instant.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/
 pub fn from_milliseconds(millis: i64) -> Instant
 ```
 
-Returns the instant that holds `millis` milliseconds since the provider's origin.
-See [std-time.instant.api-checked](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.instant.api-checked).
+Returns the instant `millis` milliseconds from the provider's origin.
+See [std-time.instant.api-checked](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.instant.api-checked).
 
 <a id="Instant.as_milliseconds"></a>
 ### `Instant.as_milliseconds`
@@ -752,6 +851,9 @@ See [std-time.instant.api-checked](https://github.com/HerringtonDarkholme/hd-lan
 pub fn as_milliseconds(self) -> i64
 ```
 
+Whole milliseconds from the origin, flooring a smaller fraction.
+See [std-time.instant.floor-milliseconds](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.instant.floor-milliseconds).
+
 <a id="Instant.checked_since"></a>
 ### `Instant.checked_since`
 
@@ -759,8 +861,8 @@ pub fn as_milliseconds(self) -> i64
 pub fn checked_since(self, earlier: Instant) -> Duration?
 ```
 
-The time from `earlier` to the instant, or `.None` when `earlier` is the later one.
-See [std-time.instant.checked-since](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.instant.checked-since).
+The distance from `earlier`, or none when reversed or outside Duration's range.
+See [std-time.instant.checked-since](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.instant.checked-since).
 
 <a id="Instant.since"></a>
 ### `Instant.since`
@@ -769,8 +871,8 @@ See [std-time.instant.checked-since](https://github.com/HerringtonDarkholme/hd-l
 pub fn since(self, earlier: Instant) -> Duration
 ```
 
-The time from `earlier` to the instant, or zero when `earlier` is the later one.
-See [std-time.instant.since](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.instant.since).
+The distance from `earlier`, clamped to zero or Duration's maximum.
+See [std-time.instant.since](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.instant.since).
 
 <a id="Instant.checked_add"></a>
 ### `Instant.checked_add`
@@ -779,8 +881,8 @@ See [std-time.instant.since](https://github.com/HerringtonDarkholme/hd-lang/blob
 pub fn checked_add(self, duration: Duration) -> Instant?
 ```
 
-Moves forward by a duration, returning none outside the signed millisecond range.
-See [std-time.instant.checked-add](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.instant.checked-add).
+Moves forward, returning none only if the seconds field overflows.
+See [std-time.instant.checked-add.seconds-domain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.instant.checked-add.seconds-domain).
 
 <a id="Instant.checked_sub"></a>
 ### `Instant.checked_sub`
@@ -789,8 +891,8 @@ See [std-time.instant.checked-add](https://github.com/HerringtonDarkholme/hd-lan
 pub fn checked_sub(self, duration: Duration) -> Instant?
 ```
 
-Moves backward by a duration, returning none outside the signed millisecond range.
-See [std-time.instant.checked-sub](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.instant.checked-sub).
+Moves backward, returning none only if the seconds field overflows.
+See [std-time.instant.checked-sub.seconds-domain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.instant.checked-sub.seconds-domain).
 
 <a id="ManualClock"></a>
 ## `ManualClock`
@@ -801,7 +903,7 @@ pub struct ManualClock:
 ```
 
 The deterministic `Clock` provider: virtual time that a test advances.
-See [std-time.manual.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.manual.decl-ref).
+See [std-time.manual.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.manual.decl-ref).
 
 <a id="ManualClock.new"></a>
 ### `ManualClock.new`
@@ -811,6 +913,6 @@ pub fn new(start: Timestamp) -> *mut ManualClock
 ```
 
 Returns a `ManualClock` whose current time starts at `start`.
-See [std-time.manual.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md#r-std-time.manual.decl-ref).
+See [std-time.manual.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md#r-std-time.manual.decl-ref).
 
-Reference: [std.time](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/time.md)
+Reference: [std.time](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/time.md)

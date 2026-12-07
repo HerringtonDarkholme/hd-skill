@@ -13,7 +13,7 @@ pub fn sha1(bytes: List[u8]) -> Digest
 ```
 
 The 20-byte SHA-1 (FIPS 180-4) digest of `bytes`. Not for security: SHA-1 is broken for collisions.
-See [std-crypto.sha1](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.sha1).
+See [std-crypto.sha1](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha1).
 
 <a id="Sha1"></a>
 ## `Sha1`
@@ -24,7 +24,7 @@ pub struct Sha1:
 ```
 
 A SHA-1 computation fed in pieces: `update` adds bytes and `finish` returns the digest.
-See [std-crypto.sha1.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.sha1.hasher).
+See [std-crypto.sha1.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha1.hasher).
 
 <a id="Sha1.new"></a>
 ### `Sha1.new`
@@ -34,7 +34,7 @@ pub fn new() -> *mut Sha1
 ```
 
 Returns a hasher that has seen no bytes, a new object that `update` changes.
-See [std-crypto.sha1.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.sha1.hasher).
+See [std-crypto.sha1.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha1.hasher).
 
 <a id="Sha1.update"></a>
 ### `Sha1.update`
@@ -44,7 +44,7 @@ pub fn update(*mut self, bytes: List[u8]) -> *mut Sha1
 ```
 
 Adds `bytes` to the message and returns the hasher, so calls chain.
-See [std-crypto.sha1.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.sha1.hasher).
+See [std-crypto.sha1.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha1.hasher).
 
 <a id="Sha1.finish"></a>
 ### `Sha1.finish`
@@ -54,6 +54,6 @@ pub fn finish(self) -> Digest
 ```
 
 Returns the digest of every byte added so far. The hasher is unchanged, so it can take more bytes.
-See [std-crypto.sha1.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.sha1.hasher).
+See [std-crypto.sha1.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha1.hasher).
 
-Reference: [std.crypto.sha1](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md)
+Reference: [std.crypto.sha1](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md)

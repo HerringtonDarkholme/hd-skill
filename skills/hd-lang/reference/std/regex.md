@@ -20,7 +20,7 @@ pub fn escape(text: string) -> string
 ```
 
 Quote text for literal use in a regular expression.
-See [std-regex.escape.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.escape.decl).
+See [std-regex.escape.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.escape.decl).
 
 <a id="Regex"></a>
 ## `Regex`
@@ -31,7 +31,7 @@ pub struct Regex:
 ```
 
 A compiled regular expression: immutable, and every match runs in time linear in the text.
-See [std-regex.regex.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.regex.decl-struct).
+See [std-regex.regex.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.regex.decl-struct).
 
 <a id="Regex.new"></a>
 ### `Regex.new`
@@ -41,7 +41,7 @@ pub fn new(pattern: string) -> Result[Regex, RegexError]
 ```
 
 Compiles `pattern`, or returns the first error it holds.
-See [std-regex.regex.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.regex.new).
+See [std-regex.regex.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.regex.new).
 
 <a id="Regex.capture_names"></a>
 ### `Regex.capture_names`
@@ -51,7 +51,7 @@ pub fn capture_names(&self) -> List[string?]
 ```
 
 Capture names by group index, including the unnamed whole match at zero.
-See [std-regex.regex.capture-names](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.regex.capture-names).
+See [std-regex.regex.capture-names](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.regex.capture-names).
 
 <a id="Regex.pattern"></a>
 ### `Regex.pattern`
@@ -61,7 +61,7 @@ pub fn pattern(&self) -> string
 ```
 
 The pattern the regex was compiled from.
-See [std-regex.regex.pattern](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.regex.pattern).
+See [std-regex.regex.pattern](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.regex.pattern).
 
 <a id="Regex.is_match"></a>
 ### `Regex.is_match`
@@ -71,7 +71,7 @@ pub fn is_match(&self, text: string) -> bool
 ```
 
 True when the regex matches anywhere in `text`.
-See [std-regex.is-match](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.is-match).
+See [std-regex.is-match](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.is-match).
 
 <a id="Regex.find"></a>
 ### `Regex.find`
@@ -81,7 +81,7 @@ pub fn find(&self, text: string) -> Match?
 ```
 
 The leftmost match in `text`; of several starting there, the first the pattern's alternation order prefers.
-See [std-regex.find](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.find).
+See [std-regex.find](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.find).
 
 <a id="Regex.find_at"></a>
 ### `Regex.find_at`
@@ -91,7 +91,7 @@ pub fn find_at(&self, text: string, start: usize) -> Match?
 ```
 
 The first match at or after byte `start`, retaining the whole text's context.
-See [std-regex.find-at](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.find-at).
+See [std-regex.find-at](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.find-at).
 
 <a id="Regex.find_all"></a>
 ### `Regex.find_all`
@@ -101,7 +101,7 @@ pub fn find_all(&self, text: string) -> Matches
 ```
 
 Every non-overlapping match in `text`, from left to right.
-See [std-regex.find-all.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.find-all.iterator).
+See [std-regex.find-all.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.find-all.iterator).
 
 <a id="Regex.captures"></a>
 ### `Regex.captures`
@@ -111,7 +111,7 @@ pub fn captures(&self, text: string) -> Captures?
 ```
 
 The capture groups of the leftmost match, or `.None`.
-See [std-regex.captures](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.captures).
+See [std-regex.captures](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.captures).
 
 <a id="Regex.captures_at"></a>
 ### `Regex.captures_at`
@@ -121,7 +121,7 @@ pub fn captures_at(&self, text: string, start: usize) -> Captures?
 ```
 
 The first capture groups at or after byte `start`, retaining the whole text's context.
-See [std-regex.captures-at](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.captures-at).
+See [std-regex.captures-at](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.captures-at).
 
 <a id="Regex.decode"></a>
 ### `Regex.decode`
@@ -131,7 +131,7 @@ pub fn decode[T < Deserialize](self, text: string) -> Result[T, RegexError]
 ```
 
 Decodes the first match as a record through its Deserialize implementation.
-See [std-regex.decode.regex](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.decode.regex).
+See [std-regex.decode.regex](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.decode.regex).
 
 <a id="Regex.captures_all"></a>
 ### `Regex.captures_all`
@@ -141,7 +141,7 @@ pub fn captures_all(&self, text: string) -> CaptureMatches
 ```
 
 The capture groups of every non-overlapping match, from left to right.
-See [std-regex.captures-all.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.captures-all.iterator).
+See [std-regex.captures-all.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.captures-all.iterator).
 
 <a id="Regex.replace"></a>
 ### `Regex.replace`
@@ -151,7 +151,7 @@ pub fn replace[R < ?Copy & Replacer](&self, text: string, replacement: R) -> str
 ```
 
 The text with its leftmost match replaced by a template or capture callback.
-See [std-regex.replace.replacer](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.replace.replacer).
+See [std-regex.replace.replacer](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.replace.replacer).
 
 <a id="Regex.replace_all"></a>
 ### `Regex.replace_all`
@@ -161,7 +161,7 @@ pub fn replace_all[R < ?Copy & Replacer](&self, text: string, replacement: R) ->
 ```
 
 The text with every non-overlapping match replaced by a template or capture callback.
-See [std-regex.replace-all.replacer](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.replace-all.replacer).
+See [std-regex.replace-all.replacer](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.replace-all.replacer).
 
 <a id="Regex.split"></a>
 ### `Regex.split`
@@ -171,7 +171,7 @@ pub fn split(&self, text: string) -> Split
 ```
 
 The text's pieces between the matches, in order.
-See [std-regex.split.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.split.iterator).
+See [std-regex.split.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.split.iterator).
 
 <a id="Match"></a>
 ## `Match`
@@ -184,7 +184,7 @@ pub struct Match:
 ```
 
 One match of a regex in a text.
-See [std-regex.match.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.match.decl-struct).
+See [std-regex.match.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.match.decl-struct).
 
 <a id="Match.start"></a>
 ### `Match.start`
@@ -194,7 +194,7 @@ pub start: usize
 ```
 
 The byte offset where the match starts.
-See [std-regex.match.offsets](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.match.offsets).
+See [std-regex.match.offsets](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.match.offsets).
 
 <a id="Match.end"></a>
 ### `Match.end`
@@ -204,7 +204,7 @@ pub end: usize
 ```
 
 The byte offset one past the match's end.
-See [std-regex.match.offsets](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.match.offsets).
+See [std-regex.match.offsets](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.match.offsets).
 
 <a id="Match.text"></a>
 ### `Match.text`
@@ -214,7 +214,7 @@ pub text: string
 ```
 
 The matched text.
-See [std-regex.match.text](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.match.text).
+See [std-regex.match.text](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.match.text).
 
 <a id="Captures"></a>
 ## `Captures`
@@ -225,7 +225,7 @@ pub struct Captures:
 ```
 
 The capture groups of one match: group 0 is the whole match.
-See [std-regex.captures.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.captures.decl-struct).
+See [std-regex.captures.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.captures.decl-struct).
 
 <a id="Captures.len"></a>
 ### `Captures.len`
@@ -235,7 +235,7 @@ pub fn len(&self) -> usize
 ```
 
 The number of capture groups, the whole match included.
-See [std-regex.captures.len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.captures.len).
+See [std-regex.captures.len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.captures.len).
 
 <a id="Captures.get"></a>
 ### `Captures.get`
@@ -245,7 +245,7 @@ pub fn get(&self, index: usize) -> Match?
 ```
 
 The match of group `index`, or `.None` when it took no part or is out of range.
-See [std-regex.captures.get](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.captures.get).
+See [std-regex.captures.get](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.captures.get).
 
 <a id="Captures.name"></a>
 ### `Captures.name`
@@ -255,7 +255,7 @@ pub fn name(&self, name: string) -> Match?
 ```
 
 The match of the group named `name`, or `.None` when there is no such group or it took no part.
-See [std-regex.captures.name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.captures.name).
+See [std-regex.captures.name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.captures.name).
 
 <a id="Captures.decode"></a>
 ### `Captures.decode`
@@ -265,7 +265,7 @@ pub fn decode[T < Deserialize](self) -> Result[T, RegexError]
 ```
 
 Decodes this capture set as a record through its Deserialize implementation.
-See [std-regex.decode.captures](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.decode.captures).
+See [std-regex.decode.captures](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.decode.captures).
 
 <a id="RegexError"></a>
 ## `RegexError`
@@ -289,7 +289,7 @@ pub enum RegexError:
 ```
 
 Why a pattern failed to compile, a match was absent, or a group could not be decoded.
-See [std-regex.error.variants-with-decode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.error.variants-with-decode).
+See [std-regex.error.variants-with-decode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.error.variants-with-decode).
 
 <a id="Replacer"></a>
 ## `Replacer`
@@ -301,7 +301,7 @@ pub trait Replacer < ?Copy:
 ```
 
 A template string or a stateful callback that appends a match's replacement.
-See [std-regex.replacer.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.replacer.decl).
+See [std-regex.replacer.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.replacer.decl).
 
 <a id="Replacer.replace_append"></a>
 ### `Replacer.replace_append`
@@ -311,7 +311,7 @@ fn replace_append(&mut self, captures: &Captures, output: &mut StringBuilder) ->
 ```
 
 Appends the replacement for `captures`; group zero is the whole match.
-See [std-regex.replacer.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.replacer.append).
+See [std-regex.replacer.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.replacer.append).
 
 <a id="Replacer.no_expansion"></a>
 ### `Replacer.no_expansion`
@@ -321,7 +321,7 @@ fn no_expansion(&mut self) -> string?
 ```
 
 A fixed literal replacement that needs no capture groups, or `.None`.
-See [std-regex.replacer.no-expansion](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md#r-std-regex.replacer.no-expansion).
+See [std-regex.replacer.no-expansion](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md#r-std-regex.replacer.no-expansion).
 
 <a id="Matches"></a>
 ## `Matches`
@@ -353,4 +353,4 @@ pub struct Split:
 
 A lazy cursor over the pieces between non-overlapping matches.
 
-Reference: [std.regex](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/regex.md)
+Reference: [std.regex](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/regex.md)

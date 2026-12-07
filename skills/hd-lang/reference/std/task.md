@@ -40,7 +40,7 @@ pub trait Layer[W]:
 ```
 
 A configuration that wraps work and declares the resulting type.
-See [std-task.layer.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.layer.decl).
+See [std-task.layer.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.layer.decl).
 
 <a id="apply"></a>
 ## `apply`
@@ -53,7 +53,7 @@ pub fn apply![T, U, $ R, $ S, P < Layer[fn!() -> T $ R, Wrapped = fn!() -> U $ S
 ```
 
 Wraps work with a policy and invokes the returned function once.
-See [std-task.apply.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.apply.decl).
+See [std-task.apply.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.apply.decl).
 
 <a id="race"></a>
 ## `race`
@@ -63,7 +63,7 @@ pub fn race![T](tasks...: List[Suspend[T]]) -> T
 ```
 
 Drives the tasks together and returns the first one's value; the losers are cancelled. A compiler intrinsic.
-See [req.combinator.race-signature](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/11-requirements-and-suspension.md#r-req.combinator.race-signature).
+See [req.combinator.race-signature](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/11-requirements-and-suspension.md#r-req.combinator.race-signature).
 
 <a id="BlockOn"></a>
 ## `BlockOn`
@@ -76,7 +76,7 @@ pub enum BlockOn[T]:
 ```
 
 How a `block_on` drive ended: `Completed` with the suspension's value, or `Cancelled` or `Abandoned` when the suspension was cancelled and its cleanup ran to its end or was cut short.
-See [std-task.block-on.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.block-on.decl).
+See [std-task.block-on.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.block-on.decl).
 
 <a id="block_on"></a>
 ## `block_on`
@@ -86,7 +86,7 @@ pub fn block_on[T](s: Suspend[T]) -> BlockOn[T]
 ```
 
 Drives `s` from code that does not suspend, and returns how the drive ended. A compiler intrinsic.
-See [req.drive.block-on.signature](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/11-requirements-and-suspension.md#r-req.drive.block-on.signature).
+See [req.drive.block-on.signature](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/11-requirements-and-suspension.md#r-req.drive.block-on.signature).
 
 <a id="CleanupEnd"></a>
 ## `CleanupEnd`
@@ -98,7 +98,7 @@ pub enum CleanupEnd:
 ```
 
 How a job's cleanup ended: `Finished` when it ran to its end, `Abandoned` when a part of it was cut short.
-See [std-task.cleanup-end.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.cleanup-end.decl).
+See [std-task.cleanup-end.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.cleanup-end.decl).
 
 <a id="Backoff"></a>
 ## `Backoff`
@@ -112,7 +112,7 @@ pub struct Backoff:
 ```
 
 How many times to try, how long to wait, and the wait's cap.
-See [std-task.backoff.decl.defaults](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.backoff.decl.defaults).
+See [std-task.backoff.decl.defaults](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.backoff.decl.defaults).
 
 <a id="TimedOut"></a>
 ## `TimedOut`
@@ -124,7 +124,7 @@ pub struct TimedOut:
 ```
 
 The error when a TimeLimit deadline wins; cleanup says how the work’s cleanup ended.
-See [std-task.timeout.fields-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.timeout.fields-value).
+See [std-task.timeout.fields-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.timeout.fields-value).
 
 <a id="TimeLimit"></a>
 ## `TimeLimit`
@@ -135,7 +135,7 @@ pub struct TimeLimit:
 ```
 
 A deadline configuration; wrapping Result work adds Clock and converts TimedOut into its error type.
-See [std-task.policy.time-limit.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.time-limit.decl).
+See [std-task.policy.time-limit.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.time-limit.decl).
 
 <a id="Retry"></a>
 ## `Retry`
@@ -146,7 +146,7 @@ pub struct Retry:
 ```
 
 A retry configuration whose error type is selected when work is applied.
-See [std-task.policy.retry.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.retry.decl).
+See [std-task.policy.retry.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.retry.decl).
 
 <a id="Retry.when"></a>
 ### `Retry.when`
@@ -156,7 +156,7 @@ pub fn when[E, F < FnMut(E) -> bool](self, predicate: F) -> SelectiveRetry[E, F]
 ```
 
 Selects which errors allow another attempt.
-See [std-task.policy.retry.when.fn-mut](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.retry.when.fn-mut).
+See [std-task.policy.retry.when.fn-mut](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.retry.when.fn-mut).
 
 <a id="SelectiveRetry"></a>
 ## `SelectiveRetry`
@@ -167,7 +167,7 @@ pub struct SelectiveRetry[E, F < FnMut(E) -> bool = fn(E) -> bool]:
 ```
 
 A retry configuration with a predicate for one concrete error type.
-See [std-task.policy.selective-retry.decl.fn-mut](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.selective-retry.decl.fn-mut).
+See [std-task.policy.selective-retry.decl.fn-mut](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.selective-retry.decl.fn-mut).
 
 <a id="Fallback"></a>
 ## `Fallback`
@@ -178,7 +178,7 @@ pub struct Fallback[F]:
 ```
 
 A backup configuration that retains its concrete work function and row.
-See [std-task.policy.fallback.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.fallback.decl).
+See [std-task.policy.fallback.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.fallback.decl).
 
 <a id="CircuitOpen"></a>
 ## `CircuitOpen`
@@ -188,7 +188,7 @@ pub struct CircuitOpen
 ```
 
 A marker converted into the work's error type when a guard refuses it.
-See [std-task.policy.circuit-open.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.circuit-open.decl).
+See [std-task.policy.circuit-open.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.circuit-open.decl).
 
 <a id="Breaker"></a>
 ## `Breaker`
@@ -201,7 +201,7 @@ pub struct Breaker:
 ```
 
 Caller-owned state for a consecutive-failure circuit breaker.
-See [std-task.policy.breaker.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.breaker.decl).
+See [std-task.policy.breaker.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.breaker.decl).
 
 <a id="Guard"></a>
 ## `Guard`
@@ -212,7 +212,7 @@ pub struct Guard:
 ```
 
 A guard retaining shared mutable breaker state across applications.
-See [std-task.policy.guard.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.guard.decl).
+See [std-task.policy.guard.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.guard.decl).
 
 <a id="Hedge"></a>
 ## `Hedge`
@@ -223,7 +223,7 @@ pub struct Hedge:
 ```
 
 A delay configuration for racing an immediate invocation against a later copy.
-See [std-task.policy.hedge.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.hedge.decl).
+See [std-task.policy.hedge.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.hedge.decl).
 
 <a id="retry"></a>
 ## `retry`
@@ -233,7 +233,7 @@ pub fn retry(backoff: Backoff) -> Retry
 ```
 
 Builds a retry configuration without acquiring a provider.
-See [std-task.policy.retry.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.retry.builder).
+See [std-task.policy.retry.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.retry.builder).
 
 <a id="timeout"></a>
 ## `timeout`
@@ -243,7 +243,7 @@ pub fn timeout(limit: Duration, cleanup: Duration? = .None) -> TimeLimit
 ```
 
 Builds a deadline configuration without starting work.
-See [std-task.policy.timeout.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.timeout.builder).
+See [std-task.policy.timeout.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.timeout.builder).
 
 <a id="with_timeout"></a>
 ## `with_timeout`
@@ -253,7 +253,7 @@ pub fn with_timeout[I](limit: Duration, inner: I, cleanup: Duration? = .None) ->
 ```
 
 Places a deadline outside an inner policy.
-See [std-task.policy.with-timeout.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.with-timeout.builder).
+See [std-task.policy.with-timeout.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.with-timeout.builder).
 
 <a id="fallback"></a>
 ## `fallback`
@@ -266,7 +266,7 @@ pub fn fallback[T, E, $ S, F < Fn() -> Suspend[Result[T, E]] $ S & 'static, I](
 ```
 
 Places a backup outside an inner policy without starting work.
-See [std-task.policy.fallback.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.fallback.builder).
+See [std-task.policy.fallback.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.fallback.builder).
 
 <a id="guarded"></a>
 ## `guarded`
@@ -276,7 +276,7 @@ pub fn guarded(state: *mut Breaker) -> Guard
 ```
 
 Builds a guard retaining the caller's shared mutable breaker state.
-See [std-task.policy.guard.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.guard.builder).
+See [std-task.policy.guard.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.guard.builder).
 
 <a id="hedged"></a>
 ## `hedged`
@@ -286,7 +286,7 @@ pub fn hedged(delay: Duration) -> Hedge
 ```
 
 Builds a hedge configuration without acquiring a clock or starting work.
-See [std-task.policy.hedge.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.policy.hedge.builder).
+See [std-task.policy.hedge.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.policy.hedge.builder).
 
 <a id="map_join"></a>
 ## `map_join`
@@ -300,7 +300,7 @@ pub fn map_join![T < 'static, U < 'static, F < Fn(T) -> Suspend[U] $ R, $ R](
 ```
 
 Runs `work` on every item, at most `limit` at a time, and returns the values in item order.
-See [std-task.map-all.generic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.map-all.generic).
+See [std-task.map-all.generic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.map-all.generic).
 
 <a id="Sender"></a>
 ## `Sender`
@@ -311,7 +311,7 @@ pub struct Sender[T < 'static]:
 ```
 
 The sending handle of a channel; copies send into the same channel.
-See [std-task.channel.make](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.channel.make).
+See [std-task.channel.make](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.channel.make).
 
 <a id="Sender.send"></a>
 ### `Sender.send`
@@ -321,7 +321,7 @@ pub fn send!(&self, value: T) -> void
 ```
 
 Puts `value` at the back of the channel, waiting while it is full.
-See [std-task.channel.send](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.channel.send).
+See [std-task.channel.send](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.channel.send).
 
 <a id="Sender.close"></a>
 ### `Sender.close`
@@ -331,7 +331,7 @@ pub fn close(&self) -> void
 ```
 
 Closes the channel: receivers drain what it holds, then get `.None`.
-See [std-task.channel.close](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.channel.close).
+See [std-task.channel.close](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.channel.close).
 
 <a id="Receiver"></a>
 ## `Receiver`
@@ -342,7 +342,7 @@ pub struct Receiver[T < 'static]:
 ```
 
 The receiving handle of a channel; copies receive from the same channel.
-See [std-task.channel.make](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.channel.make).
+See [std-task.channel.make](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.channel.make).
 
 <a id="Receiver.recv"></a>
 ### `Receiver.recv`
@@ -352,7 +352,7 @@ pub fn recv!(&self) -> T?
 ```
 
 The item at the front of the channel, waiting while it is empty and open; `.None` once it is closed and drained.
-See [std-task.channel.recv](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.channel.recv).
+See [std-task.channel.recv](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.channel.recv).
 
 <a id="channel"></a>
 ## `channel`
@@ -362,7 +362,7 @@ pub fn channel[T < 'static](capacity: usize) -> (Sender[T], Receiver[T])
 ```
 
 A new channel that holds at most `capacity` items, as its two handles.
-See [std-task.channel.make](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md#r-std-task.channel.make).
+See [std-task.channel.make](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md#r-std-task.channel.make).
 
 <a id="Suspend"></a>
 ## `Suspend`
@@ -379,7 +379,7 @@ pub fn cancel!(self) -> CleanupEnd
 ```
 
 Stops the job, waits until its cleanup has ended, and returns how it ended.
-See [req.cancel.bang.v2](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/11-requirements-and-suspension.md#r-req.cancel.bang.v2).
+See [req.cancel.bang.v2](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/11-requirements-and-suspension.md#r-req.cancel.bang.v2).
 
 <a id="Suspend.abandon"></a>
 ### `Suspend.abandon`
@@ -389,6 +389,6 @@ pub fn abandon(self) -> void
 ```
 
 Stops the job and unwinds it at once: its `defer` blocks run, and each `dispose!` is cut short at its suspension point.
-See [req.abandon.unwind](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/11-requirements-and-suspension.md#r-req.abandon.unwind).
+See [req.abandon.unwind](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/11-requirements-and-suspension.md#r-req.abandon.unwind).
 
-Reference: [std.task](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/task.md)
+Reference: [std.task](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/task.md)

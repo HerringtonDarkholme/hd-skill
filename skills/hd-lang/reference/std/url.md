@@ -6,7 +6,7 @@ URI references (RFC 3986): parsing, components, and percent-encoding.
 - [`encode_component`](#encode_component): Percent-encodes UTF-8 text for the required URI component.
 - [`decode_component`](#decode_component): Strictly decodes percent escapes as UTF-8; a literal plus stays a plus.
 - [`Url`](#Url): Parsed URI reference.
-- [`UrlComponent`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/url.md): re-export of `std.url_internal.UrlComponent`
+- [`UrlComponent`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/url.md): re-export of `std.url_internal.UrlComponent`
 
 <a id="UrlError"></a>
 ## `UrlError`
@@ -26,7 +26,7 @@ pub fn encode_component(text: string, component: UrlComponent) -> string
 ```
 
 Percent-encodes UTF-8 text for the required URI component.
-See [std-url.component.encode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/url.md#r-std-url.component.encode).
+See [std-url.component.encode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/url.md#r-std-url.component.encode).
 
 <a id="decode_component"></a>
 ## `decode_component`
@@ -36,7 +36,7 @@ pub fn decode_component(text: string) -> Result[string, UrlError]
 ```
 
 Strictly decodes percent escapes as UTF-8; a literal plus stays a plus.
-See [std-url.component.decode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/url.md#r-std-url.component.decode).
+See [std-url.component.decode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/url.md#r-std-url.component.decode).
 
 <a id="Url"></a>
 ## `Url`
@@ -77,7 +77,7 @@ pub fn push_segment(&mut self, text: string) -> void
 ```
 
 Appends one decoded path segment, preserving existing empty segments.
-See [std-url.segment.push](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/url.md#r-std-url.segment.push).
+See [std-url.segment.push](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/url.md#r-std-url.segment.push).
 
 <a id="Url.path_segments"></a>
 ### `Url.path_segments`
@@ -87,7 +87,7 @@ pub fn path_segments(&self) -> List[string]
 ```
 
 Splits the encoded path before decoding, retaining empty segments.
-See [std-url.segment.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/url.md#r-std-url.segment.list).
+See [std-url.segment.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/url.md#r-std-url.segment.list).
 
 <a id="Url.query_as"></a>
 ### `Url.query_as`
@@ -117,4 +117,4 @@ pub fn param(&self, name: string) -> string?
 pub fn add_param[T < Display](&mut self, name: string, value: T) -> void
 ```
 
-Reference: [std.url](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/url.md)
+Reference: [std.url](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/url.md)

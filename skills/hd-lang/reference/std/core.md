@@ -19,7 +19,7 @@ pub trait Copy
 ```
 
 Marks a type whose values copy. The compiler answers it from the type's structure: every type is `Copy` but a `&mut T`, a type declared `impl !Copy`, a type parameter declared `?Copy`, and a type that holds one by value. A type parameter is `Copy` unless it is declared `?Copy`. No code implements it.
-See [ref.copy.marker](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/13-values-and-references.md#r-ref.copy.marker).
+See [ref.copy.marker](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/13-values-and-references.md#r-ref.copy.marker).
 
 <a id="Eq"></a>
 ## `Eq`
@@ -30,7 +30,7 @@ pub trait Eq < ?Copy:
 ```
 
 The one equality trait: `==` and `!=` invoke its `eq`, which must be reflexive.
-See [trait.cmp.equality](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.cmp.equality).
+See [trait.cmp.equality](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.cmp.equality).
 
 <a id="Hasher"></a>
 ## `Hasher`
@@ -51,7 +51,7 @@ pub trait Hasher:
 ```
 
 A sink that hashes the bytes written to it; its methods change it through `&mut self`.
-See [trait.hash.generic-hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.generic-hasher).
+See [trait.hash.generic-hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.generic-hasher).
 
 <a id="Hasher.write_u8"></a>
 ### `Hasher.write_u8`
@@ -61,7 +61,7 @@ fn write_u8(&mut self, value: u8) -> void
 ```
 
 Writes the byte `value`.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hasher.write_u16"></a>
 ### `Hasher.write_u16`
@@ -71,7 +71,7 @@ fn write_u16(&mut self, value: u16) -> void
 ```
 
 Writes the 2 little-endian bytes of `value`.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hasher.write_u32"></a>
 ### `Hasher.write_u32`
@@ -81,7 +81,7 @@ fn write_u32(&mut self, value: u32) -> void
 ```
 
 Writes the 4 little-endian bytes of `value`.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hasher.write_u64"></a>
 ### `Hasher.write_u64`
@@ -91,7 +91,7 @@ fn write_u64(&mut self, value: u64) -> void
 ```
 
 Writes the 8 little-endian bytes of `value`.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hasher.write_usize"></a>
 ### `Hasher.write_usize`
@@ -101,7 +101,7 @@ fn write_usize(&mut self, value: usize) -> void
 ```
 
 Writes the 4 little-endian bytes of `value`.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hasher.write_i8"></a>
 ### `Hasher.write_i8`
@@ -111,7 +111,7 @@ fn write_i8(&mut self, value: i8) -> void
 ```
 
 Writes the two's-complement bytes of `value` at its width.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hasher.write_i16"></a>
 ### `Hasher.write_i16`
@@ -121,7 +121,7 @@ fn write_i16(&mut self, value: i16) -> void
 ```
 
 Writes the two's-complement bytes of `value` at its width.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hasher.write_i32"></a>
 ### `Hasher.write_i32`
@@ -131,7 +131,7 @@ fn write_i32(&mut self, value: i32) -> void
 ```
 
 Writes the two's-complement bytes of `value` at its width.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hasher.write_i64"></a>
 ### `Hasher.write_i64`
@@ -141,7 +141,7 @@ fn write_i64(&mut self, value: i64) -> void
 ```
 
 Writes the two's-complement bytes of `value` at its width.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hasher.write_str"></a>
 ### `Hasher.write_str`
@@ -151,7 +151,7 @@ fn write_str(&mut self, text: string) -> void
 ```
 
 Writes the UTF-8 bytes of `text`, with no length, as `write` would.
-See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.typed-methods).
+See [trait.hash.typed-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.typed-methods).
 
 <a id="Hash"></a>
 ## `Hash`
@@ -162,7 +162,7 @@ pub trait Hash < ?Copy:
 ```
 
 A type whose values write their hash bytes to a `Hasher`; a map key needs it with `Eq`.
-See [trait.hash.module](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.hash.module).
+See [trait.hash.module](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.hash.module).
 
 <a id="bytes_len"></a>
 ## `bytes_len`

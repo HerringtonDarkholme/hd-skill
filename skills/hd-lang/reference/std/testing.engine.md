@@ -21,7 +21,7 @@ pub trait TestEngine:
 ```
 
 The host capability of the property engine: the host's input for one step, and the engine's answer.
-See [std-testing.runner.declares-ref.reference-values](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.runner.declares-ref.reference-values).
+See [std-testing.runner.declares-ref.reference-values](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.declares-ref.reference-values).
 
 <a id="PropertySpec"></a>
 ## `PropertySpec`
@@ -39,7 +39,7 @@ pub struct PropertySpec:
 ```
 
 A property the engine starts: its caps and example count, which its first execution reports, its base seed, its saved regression file, and what the test command says about it.
-See [std-testing.runner.engine.steps](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.runner.engine.steps).
+See [std-testing.runner.engine.steps](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.engine.steps).
 
 <a id="PropertySpec.cases"></a>
 ### `PropertySpec.cases`
@@ -131,7 +131,7 @@ pub struct CaseRecord:
 ```
 
 How one run of a case ended, as the host saw it: the request it ran, `.None` when it never asked for one; its draw buffer's bytes, header first, `.None` when the heap could not be read; whether it trapped or exited nonzero; whether it found no case left to run; its panic; its trap's frames, innermost first, each `function << 32 | offset`; its input's text; and whether it ran in an instance an earlier run had used.
-See [std-testing.prop.outcome](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.prop.outcome).
+See [std-testing.prop.outcome](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.prop.outcome).
 
 <a id="CaseRecord.skipped"></a>
 ### `CaseRecord.skipped`
@@ -152,7 +152,7 @@ pub struct BatchResult:
 ```
 
 How a batch of generated cases ended: the cases that passed, and the run that stopped it, `.None` when every case passed.
-See [std-testing.runner.engine.steps](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.runner.engine.steps).
+See [std-testing.runner.engine.steps](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.engine.steps).
 
 <a id="PropertyReport"></a>
 ## `PropertyReport`
@@ -173,7 +173,7 @@ pub struct PropertyReport:
 ```
 
 A property's report: the record the test command judges. A passing report is the property's first run's, passed; a failing one shows the kept run `run`, with its panic when `panicked`, or the stderr text alone when `run` is `.None`.
-See [std-testing.prop.generate-and-shrink](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.prop.generate-and-shrink).
+See [std-testing.prop.generate-and-shrink](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.prop.generate-and-shrink).
 
 <a id="PropertyReport.keep"></a>
 ### `PropertyReport.keep`
@@ -232,7 +232,7 @@ pub struct RunRequest:
 ```
 
 A case to run: its request, whether it needs a fresh instance, whether the host keeps the run that just ended (each kept run is numbered from 0, in order), and the report to give if the worker stops before shrinking ends.
-See [std-testing.prop.shrink-fresh](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.prop.shrink-fresh).
+See [std-testing.prop.shrink-fresh](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.prop.shrink-fresh).
 
 <a id="EngineInput"></a>
 ## `EngineInput`
@@ -245,7 +245,7 @@ pub enum EngineInput:
 ```
 
 One input of a step.
-See [std-testing.runner.engine.steps](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.runner.engine.steps).
+See [std-testing.runner.engine.steps](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.engine.steps).
 
 <a id="EngineInput.Ran"></a>
 ### `EngineInput.Ran`
@@ -276,7 +276,7 @@ pub enum EngineStep:
 ```
 
 The engine's answer: a case to run, a batch of generated cases, or the property's report.
-See [std-testing.runner.engine.steps](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.runner.engine.steps).
+See [std-testing.runner.engine.steps](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.engine.steps).
 
 <a id="EngineStep.Batch"></a>
 ### `EngineStep.Batch`
@@ -287,4 +287,4 @@ Batch(request: CaseRequest, count: usize)
 
 Run up to `count` generated cases: the `i`th is `request` with its seed and its size `i` more, and the first that does not pass stops the batch.
 
-Reference: [std.testing.engine](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md)
+Reference: [std.testing.engine](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md)

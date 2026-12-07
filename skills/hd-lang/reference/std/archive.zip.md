@@ -21,7 +21,7 @@ pub enum Method:
 ```
 
 How an entry's bytes are stored: as they are, DEFLATE, or a method this module does not read, by its number.
-See [std-archive.zip.method](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.method).
+See [std-archive.zip.method](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.method).
 
 <a id="Entry"></a>
 ## `Entry`
@@ -39,7 +39,7 @@ pub struct Entry:
 ```
 
 One entry of the central directory.
-See [std-archive.zip.entry](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.entry).
+See [std-archive.zip.entry](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.entry).
 
 <a id="Entry.is_dir"></a>
 ### `Entry.is_dir`
@@ -49,7 +49,7 @@ pub fn is_dir(&self) -> bool
 ```
 
 Whether the entry is a directory: its name ends in `/`.
-See [std-archive.zip.entry](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.entry).
+See [std-archive.zip.entry](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.entry).
 
 <a id="FileOptions"></a>
 ## `FileOptions`
@@ -62,7 +62,7 @@ pub struct FileOptions:
 ```
 
 How `Writer.start_file!` stores an entry. The default is DEFLATE, time 1980-01-01 (zip's earliest) and mode 0o644, so archives are reproducible.
-See [std-archive.zip.file-options](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.file-options).
+See [std-archive.zip.file-options](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.file-options).
 
 <a id="ZipError"></a>
 ## `ZipError`
@@ -88,7 +88,7 @@ pub enum ZipError:
 ```
 
 Why a zip could not be read or written.
-See [std-archive.zip.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.error).
+See [std-archive.zip.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.error).
 
 <a id="Archive"></a>
 ## `Archive`
@@ -99,7 +99,7 @@ pub struct Archive:
 ```
 
 A zip read through its central directory: any entry can be read, in any order, without reading the others.
-See [std-archive.zip.archive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.archive).
+See [std-archive.zip.archive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.archive).
 
 <a id="Archive.new"></a>
 ### `Archive.new`
@@ -109,7 +109,7 @@ pub fn new!(source: *mut dyn ReadAt) -> Result[Archive, ZipError]
 ```
 
 Reads the central directory at the end of `source`.
-See [std-archive.zip.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.new).
+See [std-archive.zip.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.new).
 
 <a id="Archive.open"></a>
 ### `Archive.open`
@@ -119,7 +119,7 @@ pub fn open!(path: Path) -> Result[Archive, ZipError] $ FsRead
 ```
 
 Opens the zip file at `path`. The file stays open until the archive's `using!` binding ends.
-See [std-archive.zip.open](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.open).
+See [std-archive.zip.open](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.open).
 
 <a id="Archive.entries"></a>
 ### `Archive.entries`
@@ -129,7 +129,7 @@ pub fn entries(&self) -> List[Entry]
 ```
 
 The entries, in directory order.
-See [std-archive.zip.entries](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.entries).
+See [std-archive.zip.entries](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.entries).
 
 <a id="Archive.by_name"></a>
 ### `Archive.by_name`
@@ -139,7 +139,7 @@ pub fn by_name(&self, name: string) -> Entry?
 ```
 
 The first entry named `name`, or `.None`.
-See [std-archive.zip.by-name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.by-name).
+See [std-archive.zip.by-name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.by-name).
 
 <a id="Archive.reader"></a>
 ### `Archive.reader`
@@ -149,7 +149,7 @@ pub fn reader(&self, entry: Entry) -> EntryReader
 ```
 
 A source of `entry`'s bytes, decompressed and checked against its size and CRC-32 at the end.
-See [std-archive.zip.reader](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.reader).
+See [std-archive.zip.reader](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.reader).
 
 <a id="Archive.read"></a>
 ### `Archive.read`
@@ -159,7 +159,7 @@ pub fn read!(&self, entry: Entry, max_size: usize) -> Result[List[u8], ZipError]
 ```
 
 `entry`'s bytes; `.Err(.TooLarge)` before reading when its declared size passes `max_size`.
-See [std-archive.zip.read](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.read).
+See [std-archive.zip.read](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.read).
 
 <a id="Archive.extract"></a>
 ### `Archive.extract`
@@ -169,7 +169,7 @@ pub fn extract!(&self, dest: Path) -> Result[void, ZipError] $ FsRead + FsWrite
 ```
 
 Writes every entry under `dest`. A name that leaves `dest` stops it with `.InsecurePath`.
-See [std-archive.zip.extract](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.extract).
+See [std-archive.zip.extract](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.extract).
 
 <a id="EntryReader"></a>
 ## `EntryReader`
@@ -180,7 +180,7 @@ pub struct EntryReader:
 ```
 
 The bytes of one entry. It holds a copy of the archive's source handle, so it outlives no borrow.
-See [std-archive.zip.reader](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.reader).
+See [std-archive.zip.reader](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.reader).
 
 <a id="Writer"></a>
 ## `Writer`
@@ -191,7 +191,7 @@ pub struct Writer[W < Write]:
 ```
 
 A zip written as a stream: each entry's sizes and CRC-32 follow its data, and `finish!` writes the central directory. `inner` needs no seeking.
-See [std-archive.zip.writer](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.writer).
+See [std-archive.zip.writer](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.writer).
 
 <a id="Writer.new"></a>
 ### `Writer.new`
@@ -201,7 +201,7 @@ pub fn new(inner: W) -> Writer[W]
 ```
 
 A writer into `inner`.
-See [std-archive.zip.writer](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.writer).
+See [std-archive.zip.writer](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.writer).
 
 <a id="Writer.start_file"></a>
 ### `Writer.start_file`
@@ -211,7 +211,7 @@ pub fn start_file!(&mut self, name: string, options: FileOptions) -> Result[void
 ```
 
 Ends the current entry, if any, and starts one named `name`; `write!` then gives its bytes.
-See [std-archive.zip.start-file](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.start-file).
+See [std-archive.zip.start-file](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.start-file).
 
 <a id="Writer.add_directory"></a>
 ### `Writer.add_directory`
@@ -221,7 +221,7 @@ pub fn add_directory!(&mut self, name: string) -> Result[void, ZipError]
 ```
 
 Adds a directory entry; `name` gets a trailing `/`.
-See [std-archive.zip.add-directory](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.add-directory).
+See [std-archive.zip.add-directory](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.add-directory).
 
 <a id="Writer.finish"></a>
 ### `Writer.finish`
@@ -231,6 +231,6 @@ pub fn finish!(self) -> Result[W, ZipError]
 ```
 
 Ends the last entry, writes the central directory (Zip64 when needed), flushes `inner`, and returns it.
-See [std-archive.zip.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md#r-std-archive.zip.finish).
+See [std-archive.zip.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md#r-std-archive.zip.finish).
 
-Reference: [std.archive.zip](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/archive.md)
+Reference: [std.archive.zip](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/archive.md)

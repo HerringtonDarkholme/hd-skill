@@ -14,7 +14,7 @@ pub struct With[F]:
 ```
 
 The typed fact type of `@arbitrary.with(gen)`: it holds the generator `gen`.
-See [std-testing.arbitrary.with.module-typed-struct.generic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.arbitrary.with.module-typed-struct.generic).
+See [std-testing.arbitrary.with.module-typed-struct.generic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.arbitrary.with.module-typed-struct.generic).
 
 <a id="With.gen"></a>
 ### `With.gen`
@@ -24,7 +24,7 @@ pub gen: fn(&mut Choices) -> F
 ```
 
 The generator that draws the member instead of its type's `Arbitrary`.
-See [std-testing.arbitrary.with.capture-free](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.arbitrary.with.capture-free).
+See [std-testing.arbitrary.with.capture-free](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.arbitrary.with.capture-free).
 
 <a id="with"></a>
 ## `with`
@@ -34,6 +34,6 @@ pub fn with[F, G < Fn(&mut Choices) -> F & 'static](gen: G) -> With[F]
 ```
 
 Returns the `@arbitrary.with(gen)` fact: the member is drawn by `gen` instead of its type's `Arbitrary`.
-See [std-testing.arbitrary.with.capture-free](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md#r-std-testing.arbitrary.with.capture-free).
+See [std-testing.arbitrary.with.capture-free](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.arbitrary.with.capture-free).
 
-Reference: [std.testing.arbitrary](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/testing.md)
+Reference: [std.testing.arbitrary](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md)

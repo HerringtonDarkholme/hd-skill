@@ -13,7 +13,7 @@ pub fn md5(bytes: List[u8]) -> Digest
 ```
 
 The 16-byte MD5 (RFC 1321) digest of `bytes`. Not for security: MD5 is broken for collisions.
-See [std-crypto.md5](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.md5).
+See [std-crypto.md5](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.md5).
 
 <a id="Md5"></a>
 ## `Md5`
@@ -24,7 +24,7 @@ pub struct Md5:
 ```
 
 An MD5 computation fed in pieces: `update` adds bytes and `finish` returns the digest.
-See [std-crypto.md5.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.md5.hasher).
+See [std-crypto.md5.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.md5.hasher).
 
 <a id="Md5.new"></a>
 ### `Md5.new`
@@ -34,7 +34,7 @@ pub fn new() -> *mut Md5
 ```
 
 Returns a hasher that has seen no bytes, a new object that `update` changes.
-See [std-crypto.md5.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.md5.hasher).
+See [std-crypto.md5.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.md5.hasher).
 
 <a id="Md5.update"></a>
 ### `Md5.update`
@@ -44,7 +44,7 @@ pub fn update(*mut self, bytes: List[u8]) -> *mut Md5
 ```
 
 Adds `bytes` to the message and returns the hasher, so calls chain.
-See [std-crypto.md5.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.md5.hasher).
+See [std-crypto.md5.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.md5.hasher).
 
 <a id="Md5.finish"></a>
 ### `Md5.finish`
@@ -54,6 +54,6 @@ pub fn finish(self) -> Digest
 ```
 
 Returns the digest of every byte added so far. The hasher is unchanged, so it can take more bytes.
-See [std-crypto.md5.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md#r-std-crypto.md5.hasher).
+See [std-crypto.md5.hasher](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.md5.hasher).
 
-Reference: [std.crypto.md5](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/crypto.md)
+Reference: [std.crypto.md5](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md)
