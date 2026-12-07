@@ -16,7 +16,7 @@ pub enum DecodeError:
 ```
 
 Why decoding failed: the kind, and the byte position.
-See [std-encoding.error.declared](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/encoding.md#r-std-encoding.error.declared).
+See [std-encoding.error.declared](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/encoding.md#r-std-encoding.error.declared).
 
 <a id="zeroes"></a>
 ## `zeroes`
@@ -25,4 +25,4 @@ See [std-encoding.error.declared](https://github.com/HerringtonDarkholme/hd-lang
 pub fn zeroes(count: usize) -> List[u8]
 ```
 
-Reference: [std.encoding.codec](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/encoding.md)
+Reference: [std.encoding.codec](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/encoding.md)

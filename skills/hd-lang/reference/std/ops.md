@@ -45,7 +45,7 @@ Operators: the operator and index traits, and the range types.
 - [`Tuple`](#Tuple): The empty sealed marker trait that every tuple type implements, `()` and `(A,)` included.
 - [`FnMut`](#FnMut): The static-dispatch trait implemented by every function value, for a callee that may change its captures.
 - [`Fn`](#Fn): The static-dispatch trait for a function value that changes none of its captures; it extends `FnMut`.
-- [`Copy`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/ops.md): re-export of `std.core.Copy`
+- [`Copy`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/ops.md): re-export of `std.core.Copy`
 
 <a id="NumSuffix"></a>
 ## `NumSuffix`
@@ -62,7 +62,7 @@ pub fn num_suffix[N < Num, R, $ Q]() -> NumSuffix[fn(N) -> R $ Q]
 ```
 
 Returns the `@num_suffix` marker for a suffix function of that signature.
-See [expr.literal-fn.fn-only](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.literal-fn.fn-only).
+See [expr.literal-fn.fn-only](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.literal-fn.fn-only).
 
 <a id="StrPrefix"></a>
 ## `StrPrefix`
@@ -79,7 +79,7 @@ pub fn str_prefix[T, R, $ Q]() -> StrPrefix[fn(Template[T]) -> R $ Q]
 ```
 
 Returns the `@str_prefix` marker for a prefix function of that signature.
-See [expr.literal-fn.fn-only](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.literal-fn.fn-only).
+See [expr.literal-fn.fn-only](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.literal-fn.fn-only).
 
 <a id="Template"></a>
 ## `Template`
@@ -91,7 +91,7 @@ pub struct Template[T]:
 ```
 
 The pieces of a string prefix's literal: the raw parts and the values between them, which the compiler recognizes by its qualified name.
-See [expr.literal-fn.marker](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.literal-fn.marker).
+See [expr.literal-fn.marker](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.literal-fn.marker).
 
 <a id="Template.raw_parts"></a>
 ### `Template.raw_parts`
@@ -101,7 +101,7 @@ pub raw_parts: List[string]
 ```
 
 The literal's raw text pieces, in order.
-See [expr.literal-fn.fn-only](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.literal-fn.fn-only).
+See [expr.literal-fn.fn-only](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.literal-fn.fn-only).
 
 <a id="Template.values"></a>
 ### `Template.values`
@@ -111,7 +111,7 @@ pub values: List[T]
 ```
 
 The interpolated values between the raw parts, in order.
-See [expr.literal-fn.fn-only](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.literal-fn.fn-only).
+See [expr.literal-fn.fn-only](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.literal-fn.fn-only).
 
 <a id="Add"></a>
 ## `Add`
@@ -123,7 +123,7 @@ pub trait Add[Rhs = Self]:
 ```
 
 The trait of the `+` operator: `a + b` is the call `Add::add(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="Sub"></a>
 ## `Sub`
@@ -135,7 +135,7 @@ pub trait Sub[Rhs = Self]:
 ```
 
 The trait of the binary `-` operator: `a - b` is the call `Sub::sub(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="Mul"></a>
 ## `Mul`
@@ -147,7 +147,7 @@ pub trait Mul[Rhs = Self]:
 ```
 
 The trait of the `*` operator: `a * b` is the call `Mul::mul(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="Div"></a>
 ## `Div`
@@ -159,7 +159,7 @@ pub trait Div[Rhs = Self]:
 ```
 
 The trait of the `/` operator: `a / b` is the call `Div::div(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="Rem"></a>
 ## `Rem`
@@ -171,7 +171,7 @@ pub trait Rem[Rhs = Self]:
 ```
 
 The trait of the `%` operator: `a % b` is the call `Rem::rem(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="Neg"></a>
 ## `Neg`
@@ -183,7 +183,7 @@ pub trait Neg:
 ```
 
 The trait of the unary `-` operator: `-a` is the call `Neg::neg(a)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="BitAnd"></a>
 ## `BitAnd`
@@ -195,7 +195,7 @@ pub trait BitAnd[Rhs = Self]:
 ```
 
 The trait of the `&` operator: `a & b` is the call `BitAnd::bitand(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="BitOr"></a>
 ## `BitOr`
@@ -207,7 +207,7 @@ pub trait BitOr[Rhs = Self]:
 ```
 
 The trait of the `|` operator: `a | b` is the call `BitOr::bitor(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="BitXor"></a>
 ## `BitXor`
@@ -219,7 +219,7 @@ pub trait BitXor[Rhs = Self]:
 ```
 
 The trait of the `^` operator: `a ^ b` is the call `BitXor::bitxor(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="Not"></a>
 ## `Not`
@@ -231,7 +231,7 @@ pub trait Not:
 ```
 
 The trait of the `!` operator: `!a` is the call `Not::not(a)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="Shl"></a>
 ## `Shl`
@@ -243,7 +243,7 @@ pub trait Shl[Rhs = Self]:
 ```
 
 The trait of the `<<` operator: `a << b` is the call `Shl::shl(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="Shr"></a>
 ## `Shr`
@@ -255,7 +255,7 @@ pub trait Shr[Rhs = Self]:
 ```
 
 The trait of the `>>` operator: `a >> b` is the call `Shr::shr(a, b)`.
-See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.op.trait.std).
+See [expr.op.trait.std](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.op.trait.std).
 
 <a id="Index"></a>
 ## `Index`
@@ -267,7 +267,7 @@ pub trait Index[K] < ?Copy:
 ```
 
 Lends the element place of `r[k]`. Reading copies its value; `&r[k]` borrows it.
-See [expr.index.trait.std-places](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.index.trait.std-places).
+See [expr.index.trait.std-places](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.index.trait.std-places).
 
 <a id="IndexMut"></a>
 ## `IndexMut`
@@ -278,7 +278,7 @@ pub trait IndexMut[K] < ?Copy & Index[K]:
 ```
 
 Lends a mutable element place for `&mut r[k]`, field writes, and compound assignment.
-See [expr.index.trait.mutable-place](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.index.trait.mutable-place).
+See [expr.index.trait.mutable-place](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.index.trait.mutable-place).
 
 <a id="IndexSet"></a>
 ## `IndexSet`
@@ -289,7 +289,7 @@ pub trait IndexSet[K, V < ?Copy] < ?Copy:
 ```
 
 The trait of assigning `r[k] = v`: it is the call `IndexSet::[K, V]::index_set(r, k, v)`.
-See [expr.index.trait.std-places](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.index.trait.std-places).
+See [expr.index.trait.std-places](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.index.trait.std-places).
 
 <a id="Apply"></a>
 ## `Apply`
@@ -301,7 +301,7 @@ pub trait Apply:
 ```
 
 The trait of calling a value: `v()` is the call `Apply::apply(v)`.
-See [expr.call.apply.std-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.call.apply.std-ref).
+See [expr.call.apply.std-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.call.apply.std-ref).
 
 <a id="Update"></a>
 ## `Update`
@@ -312,7 +312,7 @@ pub trait Update[V]:
 ```
 
 The trait of assigning to a call: `v() = x` is the call `Update::[V]::update(v, x)`.
-See [expr.call.apply.std-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.call.apply.std-ref).
+See [expr.call.apply.std-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.call.apply.std-ref).
 
 <a id="Disposable"></a>
 ## `Disposable`
@@ -323,7 +323,7 @@ pub trait Disposable[$ R = $()]:
 ```
 
 A value that releases what it holds synchronously when a `using` binding of it ends. `dispose` is best-effort and reports nothing. Its cleanup may require the row `R`, which defaults to the empty row.
-See [flow.using.disposable.row](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/06-control-flow.md#r-flow.using.disposable.row).
+See [flow.using.disposable.row](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/06-control-flow.md#r-flow.using.disposable.row).
 
 <a id="AsyncDisposable"></a>
 ## `AsyncDisposable`
@@ -334,7 +334,7 @@ pub trait AsyncDisposable[$ R = $()]:
 ```
 
 A value that releases what it holds when a `using!` binding of it ends. `dispose!` may suspend, is best-effort, and reports nothing. Its cleanup may require the row `R`, which defaults to the empty row.
-See [flow.using.async-disposable.row](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/06-control-flow.md#r-flow.using.async-disposable.row).
+See [flow.using.async-disposable.row](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/06-control-flow.md#r-flow.using.async-disposable.row).
 
 <a id="AutoClosing"></a>
 ## `AutoClosing`
@@ -344,7 +344,7 @@ pub trait AutoClosing
 ```
 
 Marks a guard-like value that an `@auto_closing` call registers immediately. The type also implements `Disposable` or `AsyncDisposable` to select its cleanup protocol.
-See [flow.auto-closing.marker](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/06-control-flow.md#r-flow.auto-closing.marker).
+See [flow.auto-closing.marker](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/06-control-flow.md#r-flow.auto-closing.marker).
 
 <a id="DeferGuard"></a>
 ## `DeferGuard`
@@ -355,7 +355,7 @@ pub struct DeferGuard[F < FnMut() -> void $ R & 'a, $ R, 'a]:
 ```
 
 A guard registered by `defer`; its action runs when the calling scope exits.
-See [std-ops.defer.guard](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/ops.md#r-std-ops.defer.guard).
+See [std-ops.defer.guard](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/ops.md#r-std-ops.defer.guard).
 
 <a id="defer"></a>
 ## `defer`
@@ -365,7 +365,7 @@ pub fn defer[F < FnMut() -> void $ R & 'a, $ R, 'a](action: F) -> DeferGuard[F, 
 ```
 
 Registers `action` to run when the calling scope exits.
-See [std-ops.defer.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/ops.md#r-std-ops.defer.decl).
+See [std-ops.defer.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/ops.md#r-std-ops.defer.decl).
 
 <a id="ScopeGuard"></a>
 ## `ScopeGuard`
@@ -376,7 +376,7 @@ pub struct ScopeGuard[F < FnMut() -> void $ R & 'a, $ R, 'a]:
 ```
 
 A guard that runs `action` when a `using` binding of it ends. The action may require `R` and may capture references of lifetime `'a`.
-See [std-ops.scope-guard.type.generic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/ops.md#r-std-ops.scope-guard.type.generic).
+See [std-ops.scope-guard.type.generic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/ops.md#r-std-ops.scope-guard.type.generic).
 
 <a id="on_exit"></a>
 ## `on_exit`
@@ -386,7 +386,7 @@ pub fn on_exit[F < FnMut() -> void $ R & 'a, $ R, 'a](action: F) -> ScopeGuard[F
 ```
 
 Builds a scope guard whose cleanup runs `action`.
-See [std-ops.scope-guard.on-exit.generic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/ops.md#r-std-ops.scope-guard.on-exit.generic).
+See [std-ops.scope-guard.on-exit.generic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/ops.md#r-std-ops.scope-guard.on-exit.generic).
 
 <a id="Range"></a>
 ## `Range`
@@ -399,7 +399,7 @@ pub struct Range[T]:
 ```
 
 The range `a..b` or `a..=b`: a lower and an upper bound.
-See [expr.range.declared.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.declared.struct).
+See [expr.range.declared.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.declared.struct).
 
 <a id="Range.start"></a>
 ### `Range.start`
@@ -409,7 +409,7 @@ pub start: T
 ```
 
 The range's lower bound.
-See [expr.range.value.fields](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.value.fields).
+See [expr.range.value.fields](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.value.fields).
 
 <a id="Range.end"></a>
 ### `Range.end`
@@ -419,7 +419,7 @@ pub end: T
 ```
 
 The range's upper bound.
-See [expr.range.value.fields](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.value.fields).
+See [expr.range.value.fields](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.value.fields).
 
 <a id="Range.inclusive"></a>
 ### `Range.inclusive`
@@ -429,7 +429,7 @@ pub inclusive: bool
 ```
 
 True for the `..=` form, false for the `..` form.
-See [expr.range.inclusive-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.inclusive-field).
+See [expr.range.inclusive-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.inclusive-field).
 
 <a id="Range.step_by"></a>
 ### `Range.step_by`
@@ -449,7 +449,7 @@ pub struct RangeFrom[T]:
 ```
 
 The range `a..`: a lower bound and no end.
-See [expr.range.declared.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.declared.struct).
+See [expr.range.declared.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.declared.struct).
 
 <a id="RangeFrom.start"></a>
 ### `RangeFrom.start`
@@ -459,7 +459,7 @@ pub start: T
 ```
 
 The range's lower bound.
-See [expr.range.value.fields](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.value.fields).
+See [expr.range.value.fields](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.value.fields).
 
 <a id="RangeFrom.step_by"></a>
 ### `RangeFrom.step_by`
@@ -480,7 +480,7 @@ pub struct RangeTo[T]:
 ```
 
 The range `..b` or `..=b`: an upper bound and no start.
-See [expr.range.declared.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.declared.struct).
+See [expr.range.declared.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.declared.struct).
 
 <a id="RangeTo.end"></a>
 ### `RangeTo.end`
@@ -490,7 +490,7 @@ pub end: T
 ```
 
 The range's upper bound.
-See [expr.range.value.fields](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.value.fields).
+See [expr.range.value.fields](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.value.fields).
 
 <a id="RangeTo.inclusive"></a>
 ### `RangeTo.inclusive`
@@ -500,7 +500,7 @@ pub inclusive: bool
 ```
 
 True for the `..=` form, false for the `..` form.
-See [expr.range.inclusive-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.inclusive-field).
+See [expr.range.inclusive-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.inclusive-field).
 
 <a id="RangeFull"></a>
 ## `RangeFull`
@@ -510,7 +510,7 @@ pub struct RangeFull
 ```
 
 The range `..`: the whole extent.
-See [expr.range.declared.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.range.declared.struct).
+See [expr.range.declared.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.range.declared.struct).
 
 <a id="RangeIter"></a>
 ## `RangeIter`
@@ -521,7 +521,7 @@ pub struct RangeIter[T]:
 ```
 
 The cursor of a range's `iter`: the integers from its start up to its end.
-See [flow.for.range.cursor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/06-control-flow.md#r-flow.for.range.cursor).
+See [flow.for.range.cursor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/06-control-flow.md#r-flow.for.range.cursor).
 
 <a id="RangeIter.step_by"></a>
 ### `RangeIter.step_by`
@@ -540,7 +540,7 @@ pub fn rev(self) -> Rev[Self, T]
 ```
 
 Reverses the remaining sequence without advancing or buffering it.
-See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/iter.md#r-std-iter.double-ended.rev).
+See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/iter.md#r-std-iter.double-ended.rev).
 
 <a id="RangeFromIter"></a>
 ## `RangeFromIter`
@@ -551,7 +551,7 @@ pub struct RangeFromIter[T]:
 ```
 
 The cursor of an `a..` range's `iter`: the integers from its start on, with no end.
-See [flow.for.range.cursor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/06-control-flow.md#r-flow.for.range.cursor).
+See [flow.for.range.cursor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/06-control-flow.md#r-flow.for.range.cursor).
 
 <a id="RangeFromIter.step_by"></a>
 ### `RangeFromIter.step_by`
@@ -591,7 +591,7 @@ pub trait Default:
 ```
 
 A type's default value, which `T::default()` returns.
-See [std-ops.default.trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/ops.md#r-std-ops.default.trait).
+See [std-ops.default.trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/ops.md#r-std-ops.default.trait).
 
 <a id="DefaultVariant"></a>
 ## `DefaultVariant`
@@ -608,7 +608,7 @@ pub fn default() -> DefaultVariant
 ```
 
 The marker function of `@default`: it attaches a `DefaultVariant` fact to the variant.
-See [std-ops.default.derive.marker](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/ops.md#r-std-ops.default.derive.marker).
+See [std-ops.default.derive.marker](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/ops.md#r-std-ops.default.derive.marker).
 
 <a id="Tuple"></a>
 ## `Tuple`
@@ -618,7 +618,7 @@ pub trait Tuple < ?Copy
 ```
 
 The empty sealed marker trait that every tuple type implements, `()` and `(A,)` included.
-See [fn.type.ctor.tuple-trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/07-functions.md#r-fn.type.ctor.tuple-trait).
+See [fn.type.ctor.tuple-trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/07-functions.md#r-fn.type.ctor.tuple-trait).
 
 <a id="FnMut"></a>
 ## `FnMut`
@@ -629,7 +629,7 @@ pub trait FnMut[I < ?Copy & Tuple, O < ?Copy, $ R = $()]:
 ```
 
 The static-dispatch trait implemented by every function value, for a callee that may change its captures.
-See [fn.trait.mut.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/07-functions.md#r-fn.trait.mut.decl).
+See [fn.trait.mut.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/07-functions.md#r-fn.trait.mut.decl).
 
 <a id="FnMut.call_mut"></a>
 ### `FnMut.call_mut`
@@ -649,7 +649,7 @@ pub trait Fn[I < ?Copy & Tuple, O < ?Copy, $ R = $()] < FnMut[I, O, $ R]:
 ```
 
 The static-dispatch trait for a function value that changes none of its captures; it extends `FnMut`.
-See [fn.trait.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/07-functions.md#r-fn.trait.decl).
+See [fn.trait.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/07-functions.md#r-fn.trait.decl).
 
 <a id="Fn.call"></a>
 ### `Fn.call`
@@ -660,4 +660,4 @@ fn call(&self, args: I) -> O $ R
 
 Calls this function with the parameter tuple `args`.
 
-Reference: [std.ops](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/ops.md)
+Reference: [std.ops](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/ops.md)

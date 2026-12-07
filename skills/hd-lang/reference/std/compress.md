@@ -23,7 +23,7 @@ pub enum Format:
 ```
 
 The container around the DEFLATE data: none, zlib (RFC 1950) or gzip (RFC 1952).
-See [std-compress.format](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.format).
+See [std-compress.format](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.format).
 
 <a id="Level"></a>
 ## `Level`
@@ -34,7 +34,7 @@ pub struct Level:
 ```
 
 How hard the encoder looks for matches: 0 stores, 1 is fastest, 9 is smallest. The default is 6, as in zlib, Go and Python.
-See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.level).
+See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.level).
 
 <a id="Level.new"></a>
 ### `Level.new`
@@ -44,7 +44,7 @@ pub fn new(value: u8) -> Level
 ```
 
 The level `value`, from 0 to 9. A larger value panics, as an index past the end does.
-See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.level).
+See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.level).
 
 <a id="Level.fast"></a>
 ### `Level.fast`
@@ -54,7 +54,7 @@ pub fn fast() -> Level
 ```
 
 Level 1: Go's `BestSpeed`.
-See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.level).
+See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.level).
 
 <a id="Level.best"></a>
 ### `Level.best`
@@ -64,7 +64,7 @@ pub fn best() -> Level
 ```
 
 Level 9: Go's `BestCompression`.
-See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.level).
+See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.level).
 
 <a id="Level.value"></a>
 ### `Level.value`
@@ -74,7 +74,7 @@ pub fn value(&self) -> u8
 ```
 
 The level's number.
-See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.level).
+See [std-compress.level](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.level).
 
 <a id="CompressError"></a>
 ## `CompressError`
@@ -93,7 +93,7 @@ pub enum CompressError:
 ```
 
 Why compressed data could not be decoded.
-See [std-compress.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.error).
+See [std-compress.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.error).
 
 <a id="compress"></a>
 ## `compress`
@@ -103,7 +103,7 @@ pub fn compress(bytes: List[u8], format: Format, level: Level = Level::default()
 ```
 
 `bytes` compressed in `format` at `level`. The output is not fixed: only `decompress` of it giving `bytes` back is.
-See [std-compress.compress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.compress).
+See [std-compress.compress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.compress).
 
 <a id="decompress"></a>
 ## `decompress`
@@ -117,7 +117,7 @@ pub fn decompress(
 ```
 
 `bytes` decompressed from `format`; `.Err(.TooLarge(max_size))` once the output would pass `max_size` bytes. Input after the end of the stream is an error, except more gzip members.
-See [std-compress.decompress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decompress).
+See [std-compress.decompress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decompress).
 
 <a id="Decompressor"></a>
 ## `Decompressor`
@@ -128,7 +128,7 @@ pub struct Decompressor:
 ```
 
 A DEFLATE decoder fed in pieces. It keeps input it has not used yet, and returns at most `max` bytes per call; nothing waits.
-See [std-compress.decompressor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decompressor).
+See [std-compress.decompressor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decompressor).
 
 <a id="Decompressor.new"></a>
 ### `Decompressor.new`
@@ -138,7 +138,7 @@ pub fn new(format: Format) -> Decompressor
 ```
 
 A decoder that has seen no input. It decodes one stream: one gzip member.
-See [std-compress.decompressor.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decompressor.new).
+See [std-compress.decompressor.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decompressor.new).
 
 <a id="Decompressor.decompress"></a>
 ### `Decompressor.decompress`
@@ -148,7 +148,7 @@ pub fn decompress(&mut self, input: List[u8], max: usize) -> Result[List[u8], Co
 ```
 
 Adds `input` and returns up to `max` decoded bytes. Call again with `[]` while `needs_input()` is false.
-See [std-compress.decompressor.decompress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decompressor.decompress).
+See [std-compress.decompressor.decompress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decompressor.decompress).
 
 <a id="Decompressor.needs_input"></a>
 ### `Decompressor.needs_input`
@@ -158,7 +158,7 @@ pub fn needs_input(&self) -> bool
 ```
 
 Whether every byte given so far is decoded and returned, so only more input gives more output.
-See [std-compress.decompressor.needs-input](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decompressor.needs-input).
+See [std-compress.decompressor.needs-input](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decompressor.needs-input).
 
 <a id="Decompressor.eof"></a>
 ### `Decompressor.eof`
@@ -168,7 +168,7 @@ pub fn eof(&self) -> bool
 ```
 
 Whether the end of the stream, its trailer checked, was reached.
-See [std-compress.decompressor.eof](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decompressor.eof).
+See [std-compress.decompressor.eof](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decompressor.eof).
 
 <a id="Decompressor.unused_data"></a>
 ### `Decompressor.unused_data`
@@ -178,7 +178,7 @@ pub fn unused_data(&self) -> List[u8]
 ```
 
 The input bytes after the end of the stream.
-See [std-compress.decompressor.unused-data](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decompressor.unused-data).
+See [std-compress.decompressor.unused-data](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decompressor.unused-data).
 
 <a id="Compressor"></a>
 ## `Compressor`
@@ -189,7 +189,7 @@ pub struct Compressor:
 ```
 
 A DEFLATE encoder fed in pieces. Each call returns the compressed bytes it could finish; nothing waits.
-See [std-compress.compressor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.compressor).
+See [std-compress.compressor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.compressor).
 
 <a id="Compressor.new"></a>
 ### `Compressor.new`
@@ -199,7 +199,7 @@ pub fn new(format: Format, level: Level = Level::default()) -> Compressor
 ```
 
 An encoder that has seen no input.
-See [std-compress.compressor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.compressor).
+See [std-compress.compressor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.compressor).
 
 <a id="Compressor.compress"></a>
 ### `Compressor.compress`
@@ -209,7 +209,7 @@ pub fn compress(&mut self, input: List[u8]) -> List[u8]
 ```
 
 Adds `input` and returns the compressed bytes ready so far, often none.
-See [std-compress.compressor.compress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.compressor.compress).
+See [std-compress.compressor.compress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.compressor.compress).
 
 <a id="Compressor.flush"></a>
 ### `Compressor.flush`
@@ -219,7 +219,7 @@ pub fn flush(&mut self) -> List[u8]
 ```
 
 Returns every byte owed for the input so far, ending on a byte boundary (zlib's `Z_SYNC_FLUSH`), so the reader can decode all of it now.
-See [std-compress.compressor.flush](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.compressor.flush).
+See [std-compress.compressor.flush](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.compressor.flush).
 
 <a id="Compressor.finish"></a>
 ### `Compressor.finish`
@@ -229,7 +229,7 @@ pub fn finish(&mut self) -> List[u8]
 ```
 
 Ends the stream: the last block, then the zlib or gzip trailer. A later call panics.
-See [std-compress.compressor.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.compressor.finish).
+See [std-compress.compressor.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.compressor.finish).
 
 <a id="Encoder"></a>
 ## `Encoder`
@@ -240,7 +240,7 @@ pub struct Encoder[W < Write]:
 ```
 
 A `Write` sink that compresses into `inner`. `finish!` ends the stream and returns `inner`; dropped unfinished, the stream is truncated and every decoder rejects it.
-See [std-compress.encoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.encoder).
+See [std-compress.encoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.encoder).
 
 <a id="Encoder.new"></a>
 ### `Encoder.new`
@@ -250,7 +250,7 @@ pub fn new(inner: W, format: Format, level: Level = Level::default()) -> Encoder
 ```
 
 A sink that writes `format` data at `level` into `inner`.
-See [std-compress.encoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.encoder).
+See [std-compress.encoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.encoder).
 
 <a id="Encoder.finish"></a>
 ### `Encoder.finish`
@@ -260,7 +260,7 @@ pub fn finish!(self) -> Result[W, IoError]
 ```
 
 Writes the end of the stream, flushes `inner`, and returns it.
-See [std-compress.encoder.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.encoder.finish).
+See [std-compress.encoder.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.encoder.finish).
 
 <a id="Decoder"></a>
 ## `Decoder`
@@ -271,7 +271,7 @@ pub struct Decoder[R < Read]:
 ```
 
 A `Read` source that decompresses `inner`. A decode failure is a read error, `IoError.InvalidData`.
-See [std-compress.decoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decoder).
+See [std-compress.decoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decoder).
 
 <a id="Decoder.new"></a>
 ### `Decoder.new`
@@ -281,7 +281,7 @@ pub fn new(inner: R, format: Format) -> Decoder[R]
 ```
 
 A source of the bytes `inner` holds in `format`.
-See [std-compress.decoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decoder).
+See [std-compress.decoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decoder).
 
 <a id="Decoder.into_inner"></a>
 ### `Decoder.into_inner`
@@ -291,6 +291,6 @@ pub fn into_inner(self) -> R
 ```
 
 Returns `inner`; input the decoder read ahead is dropped.
-See [std-compress.decoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md#r-std-compress.decoder).
+See [std-compress.decoder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md#r-std-compress.decoder).
 
-Reference: [std.compress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/compress.md)
+Reference: [std.compress](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/compress.md)

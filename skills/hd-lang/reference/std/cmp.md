@@ -13,7 +13,7 @@ Comparison: `PartialOrd`, `Ord` and `Ordering`, with `Eq` from `std.core`.
 - [`DeepVisits`](#DeepVisits): The pairs of references a `deep_equal` call is comparing; a pair met again counts as equal, which ends a walk around a cycle.
 - [`DeepEq`](#DeepEq): Values that `deep_equal` compares member by member, through references, ending on cycles; `@derive(DeepEq)` writes it.
 - [`deep_equal`](#deep_equal): Whether `left` and `right` are equal member by member, through references; a pair of references met again while comparing counts as equal, so a comparison of cyclic structures ends.
-- [`Eq`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md): re-export of `std.core.Eq`
+- [`Eq`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md): re-export of `std.core.Eq`
 
 <a id="Ordering"></a>
 ## `Ordering`
@@ -26,7 +26,7 @@ pub enum Ordering:
 ```
 
 How two values order: `Less`, `Equal`, or `Greater`.
-See [trait.cmp.ordering](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.cmp.ordering).
+See [trait.cmp.ordering](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.cmp.ordering).
 
 <a id="Ordering.then"></a>
 ### `Ordering.then`
@@ -36,7 +36,7 @@ pub fn then(self, other: Ordering) -> Ordering
 ```
 
 `self` unless it is `.Equal`, and `other` for `.Equal`: chains the keys of a comparator.
-See [std-cmp.ordering.then.result](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.ordering.then.result).
+See [std-cmp.ordering.then.result](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.ordering.then.result).
 
 <a id="PartialOrd"></a>
 ## `PartialOrd`
@@ -47,7 +47,7 @@ pub trait PartialOrd < ?Copy & Eq:
 ```
 
 Partial ordering: `partial_cmp` answers `.None` when the two values are unordered, as NaN is.
-See [trait.cmp.partial-ordering](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.cmp.partial-ordering).
+See [trait.cmp.partial-ordering](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.cmp.partial-ordering).
 
 <a id="Ord"></a>
 ## `Ord`
@@ -58,7 +58,7 @@ pub trait Ord < ?Copy & PartialOrd:
 ```
 
 Total ordering: `cmp` always answers, and agrees with the type's `PartialOrd`.
-See [trait.cmp.total-ordering](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.cmp.total-ordering).
+See [trait.cmp.total-ordering](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.cmp.total-ordering).
 
 <a id="min"></a>
 ## `min`
@@ -68,7 +68,7 @@ pub fn min[T < Ord](a: T, b: T) -> T
 ```
 
 The smaller of the two; the first on a tie.
-See [std-cmp.min-max.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.min-max.decl).
+See [std-cmp.min-max.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.min-max.decl).
 
 <a id="max"></a>
 ## `max`
@@ -78,7 +78,7 @@ pub fn max[T < Ord](a: T, b: T) -> T
 ```
 
 The larger of the two; the second on a tie.
-See [std-cmp.min-max.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.min-max.decl).
+See [std-cmp.min-max.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.min-max.decl).
 
 <a id="clamp"></a>
 ## `clamp`
@@ -88,7 +88,7 @@ pub fn clamp[T < Ord](value: T, low: T, high: T) -> T
 ```
 
 `value` held between `low` and `high`.
-See [std-cmp.clamp.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.clamp.decl).
+See [std-cmp.clamp.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.clamp.decl).
 
 <a id="Reverse"></a>
 ## `Reverse`
@@ -99,7 +99,7 @@ pub struct Reverse[T]:
 ```
 
 A wrapper whose order is the wrapped value's order reversed.
-See [std-cmp.reverse.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.reverse.decl-struct).
+See [std-cmp.reverse.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.reverse.decl-struct).
 
 <a id="Reverse.value"></a>
 ### `Reverse.value`
@@ -109,7 +109,7 @@ pub value: T
 ```
 
 The wrapped value.
-See [std-cmp.reverse.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.reverse.decl-struct).
+See [std-cmp.reverse.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.reverse.decl-struct).
 
 <a id="Id"></a>
 ## `Id`
@@ -120,7 +120,7 @@ pub struct Id[T]:
 ```
 
 A reference compared and hashed by the place it refers to, not by the value there, so a map keyed by `Id[T]` keys by identity.
-See [std-cmp.id.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.id.decl).
+See [std-cmp.id.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.id.decl).
 
 <a id="Id.target"></a>
 ### `Id.target`
@@ -130,7 +130,7 @@ pub target: *T
 ```
 
 The reference.
-See [std-cmp.id.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.id.decl).
+See [std-cmp.id.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.id.decl).
 
 <a id="DeepVisits"></a>
 ## `DeepVisits`
@@ -141,7 +141,7 @@ pub struct DeepVisits:
 ```
 
 The pairs of references a `deep_equal` call is comparing; a pair met again counts as equal, which ends a walk around a cycle.
-See [std-cmp.deep-equal.visits-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.deep-equal.visits-ref).
+See [std-cmp.deep-equal.visits-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.deep-equal.visits-ref).
 
 <a id="DeepEq"></a>
 ## `DeepEq`
@@ -152,7 +152,7 @@ pub trait DeepEq:
 ```
 
 Values that `deep_equal` compares member by member, through references, ending on cycles; `@derive(DeepEq)` writes it.
-See [std-cmp.deep-equal.trait-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.deep-equal.trait-ref).
+See [std-cmp.deep-equal.trait-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.deep-equal.trait-ref).
 
 <a id="deep_equal"></a>
 ## `deep_equal`
@@ -162,6 +162,6 @@ pub fn deep_equal[T < DeepEq](left: T, right: T) -> bool
 ```
 
 Whether `left` and `right` are equal member by member, through references; a pair of references met again while comparing counts as equal, so a comparison of cyclic structures ends.
-See [std-cmp.deep-equal.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md#r-std-cmp.deep-equal.decl).
+See [std-cmp.deep-equal.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md#r-std-cmp.deep-equal.decl).
 
-Reference: [std.cmp](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cmp.md)
+Reference: [std.cmp](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cmp.md)

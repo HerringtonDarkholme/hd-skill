@@ -16,7 +16,7 @@ pub struct EnsureGuard[F < Fn() -> bool & 'a, 'a]:
 ```
 
 A postcondition guard registered by `ensure`.
-See [std-contract.ensure.guard](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/contract.md#r-std-contract.ensure.guard).
+See [std-contract.ensure.guard](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/contract.md#r-std-contract.ensure.guard).
 
 <a id="ensure"></a>
 ## `ensure`
@@ -26,7 +26,7 @@ pub fn ensure[F < Fn() -> bool & 'a, 'a](message: string, condition: F) -> Ensur
 ```
 
 Registers a postcondition checked at every normal exit of the calling scope.
-See [std-contract.ensure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/contract.md#r-std-contract.ensure.decl).
+See [std-contract.ensure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/contract.md#r-std-contract.ensure.decl).
 
 <a id="require"></a>
 ## `require`
@@ -36,7 +36,7 @@ pub fn require[F < Fn() -> bool](message: string = "requirement failed", conditi
 ```
 
 Panics unless `condition` returns true.
-See [std-contract.require.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/contract.md#r-std-contract.require.decl).
+See [std-contract.require.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/contract.md#r-std-contract.require.decl).
 
 <a id="require"></a>
 ## `require`
@@ -45,4 +45,4 @@ See [std-contract.require.decl](https://github.com/HerringtonDarkholme/hd-lang/b
 pub fn require[F < Fn() -> bool](message: string = "requirement failed", condition: F) -> void
 ```
 
-Reference: [std.contract](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/contract.md)
+Reference: [std.contract](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/contract.md)

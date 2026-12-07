@@ -22,7 +22,7 @@ pub trait Display < ?Copy:
 ```
 
 The canonical text trait: string interpolation writes a value through it.
-See [expr.interp.display](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/05-expressions.md#r-expr.interp.display).
+See [expr.interp.display](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/05-expressions.md#r-expr.interp.display).
 
 <a id="Display.write"></a>
 ### `Display.write`
@@ -32,7 +32,7 @@ fn write(&self, out: &mut StringBuilder) -> void
 ```
 
 Writes the value's text to `out`; the default pushes `to_string()`.
-See [trait.display.write](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.display.write).
+See [trait.display.write](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.display.write).
 
 <a id="Debug"></a>
 ## `Debug`
@@ -43,7 +43,7 @@ pub trait Debug < ?Copy:
 ```
 
 The debug-text trait: `debug(value)` and `dbg` write a value through it, field by field.
-See [trait.debug.module](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/09-traits.md#r-trait.debug.module).
+See [trait.debug.module](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/09-traits.md#r-trait.debug.module).
 
 <a id="DebugWriter"></a>
 ## `DebugWriter`
@@ -54,7 +54,7 @@ pub struct DebugWriter:
 ```
 
 What a `Debug` implementation writes to: one of the builders, or custom text.
-See [std-format.debug.writer-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.writer-ref).
+See [std-format.debug.writer-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.writer-ref).
 
 <a id="DebugWriter.write"></a>
 ### `DebugWriter.write`
@@ -64,7 +64,7 @@ pub fn write(&mut self, text: string) -> void
 ```
 
 Writes custom text, for a value that no builder fits.
-See [std-format.debug.builder.write](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.write).
+See [std-format.debug.builder.write](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.write).
 
 <a id="DebugWriter.debug_struct"></a>
 ### `DebugWriter.debug_struct`
@@ -74,7 +74,7 @@ pub fn debug_struct(*mut self, name: string) -> DebugStruct
 ```
 
 Starts a named value with named fields.
-See [std-format.debug.builder.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.struct).
+See [std-format.debug.builder.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.struct).
 
 <a id="DebugWriter.debug_tuple"></a>
 ### `DebugWriter.debug_tuple`
@@ -84,7 +84,7 @@ pub fn debug_tuple(*mut self, name: string) -> DebugTuple
 ```
 
 Starts a named value with positional fields.
-See [std-format.debug.builder.tuple](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.tuple).
+See [std-format.debug.builder.tuple](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.tuple).
 
 <a id="DebugWriter.debug_list"></a>
 ### `DebugWriter.debug_list`
@@ -94,7 +94,7 @@ pub fn debug_list(*mut self) -> DebugList
 ```
 
 Starts a sequence.
-See [std-format.debug.builder.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.list).
+See [std-format.debug.builder.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.list).
 
 <a id="DebugWriter.debug_map"></a>
 ### `DebugWriter.debug_map`
@@ -104,7 +104,7 @@ pub fn debug_map(*mut self) -> DebugMap
 ```
 
 Starts key-value pairs.
-See [std-format.debug.builder.map](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.map).
+See [std-format.debug.builder.map](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.map).
 
 <a id="DebugStruct"></a>
 ## `DebugStruct`
@@ -115,7 +115,7 @@ pub struct DebugStruct:
 ```
 
 The builder `debug_struct` returns: `field` per field, then `finish`.
-See [std-format.debug.builder.types-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.types-value).
+See [std-format.debug.builder.types-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.types-value).
 
 <a id="DebugStruct.field"></a>
 ### `DebugStruct.field`
@@ -125,7 +125,7 @@ pub fn field[T < Debug](&mut self, name: string, value: T) -> &mut DebugStruct
 ```
 
 Adds one named field.
-See [std-format.debug.builder.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.struct).
+See [std-format.debug.builder.struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.struct).
 
 <a id="DebugStruct.finish"></a>
 ### `DebugStruct.finish`
@@ -135,7 +135,7 @@ pub fn finish(&mut self) -> void
 ```
 
 Ends the value the builder writes.
-See [std-format.debug.builder.methods-local](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.methods-local).
+See [std-format.debug.builder.methods-local](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.methods-local).
 
 <a id="DebugTuple"></a>
 ## `DebugTuple`
@@ -146,7 +146,7 @@ pub struct DebugTuple:
 ```
 
 The builder `debug_tuple` returns: `field` per field, then `finish`.
-See [std-format.debug.builder.types-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.types-value).
+See [std-format.debug.builder.types-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.types-value).
 
 <a id="DebugTuple.field"></a>
 ### `DebugTuple.field`
@@ -156,7 +156,7 @@ pub fn field[T < Debug](&mut self, value: T) -> &mut DebugTuple
 ```
 
 Adds one positional field.
-See [std-format.debug.builder.tuple](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.tuple).
+See [std-format.debug.builder.tuple](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.tuple).
 
 <a id="DebugTuple.named_field"></a>
 ### `DebugTuple.named_field`
@@ -166,7 +166,7 @@ pub fn named_field[T < Debug](&mut self, name: string, value: T) -> &mut DebugTu
 ```
 
 Adds a named argument `name=value` after the positional fields.
-See [std-format.debug.builder.named-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.named-field).
+See [std-format.debug.builder.named-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.named-field).
 
 <a id="DebugTuple.finish"></a>
 ### `DebugTuple.finish`
@@ -176,7 +176,7 @@ pub fn finish(&mut self) -> void
 ```
 
 Ends the value the builder writes.
-See [std-format.debug.builder.methods-local](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.methods-local).
+See [std-format.debug.builder.methods-local](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.methods-local).
 
 <a id="DebugList"></a>
 ## `DebugList`
@@ -187,7 +187,7 @@ pub struct DebugList:
 ```
 
 The builder `debug_list` returns: `entry` per item, then `finish`.
-See [std-format.debug.builder.types-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.types-value).
+See [std-format.debug.builder.types-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.types-value).
 
 <a id="DebugList.entry"></a>
 ### `DebugList.entry`
@@ -197,7 +197,7 @@ pub fn entry[T < Debug](&mut self, value: T) -> &mut DebugList
 ```
 
 Adds one item.
-See [std-format.debug.builder.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.list).
+See [std-format.debug.builder.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.list).
 
 <a id="DebugList.finish"></a>
 ### `DebugList.finish`
@@ -207,7 +207,7 @@ pub fn finish(&mut self) -> void
 ```
 
 Ends the value the builder writes.
-See [std-format.debug.builder.methods-local](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.methods-local).
+See [std-format.debug.builder.methods-local](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.methods-local).
 
 <a id="DebugMap"></a>
 ## `DebugMap`
@@ -218,7 +218,7 @@ pub struct DebugMap:
 ```
 
 The builder `debug_map` returns: `entry` per pair, then `finish`.
-See [std-format.debug.builder.types-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.types-value).
+See [std-format.debug.builder.types-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.types-value).
 
 <a id="DebugMap.entry"></a>
 ### `DebugMap.entry`
@@ -228,7 +228,7 @@ pub fn entry[K < Debug, V < Debug](&mut self, key: K, value: V) -> &mut DebugMap
 ```
 
 Adds one key-value pair.
-See [std-format.debug.builder.map](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.map).
+See [std-format.debug.builder.map](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.map).
 
 <a id="DebugMap.finish"></a>
 ### `DebugMap.finish`
@@ -238,7 +238,7 @@ pub fn finish(&mut self) -> void
 ```
 
 Ends the value the builder writes.
-See [std-format.debug.builder.methods-local](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.builder.methods-local).
+See [std-format.debug.builder.methods-local](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.builder.methods-local).
 
 <a id="debug"></a>
 ## `debug`
@@ -248,7 +248,7 @@ pub fn debug[T < Debug](value: T) -> string
 ```
 
 Returns the text that `Debug` writes for `value`: stable, field by field, multi-line, and consistently indented.
-See [std-format.debug.render](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md#r-std-format.debug.render).
+See [std-format.debug.render](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md#r-std-format.debug.render).
 
 <a id="dbg"></a>
 ## `dbg`
@@ -258,6 +258,6 @@ pub fn dbg[Args < Tuple](values...: Args) -> void
 ```
 
 Prints each value's debug text with its call site, for troubleshooting.
-See [module.dbg.declaration](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/10-modules.md#r-module.dbg.declaration).
+See [module.dbg.declaration](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.dbg.declaration).
 
-Reference: [std.format](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/format.md)
+Reference: [std.format](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/format.md)

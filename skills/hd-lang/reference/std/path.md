@@ -7,10 +7,10 @@ File system paths: `Path`, and the pure POSIX and Windows dialects.
 - [`absolute`](#absolute): Resolves a path against the covering Sys provider without filesystem access.
 - [`main_separator`](#main_separator): The host's preferred separator, selected lazily for a portable module.
 - [`is_separator`](#is_separator): Whether a character is a path separator in the host dialect.
-- [`Component`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.components.variants): re-export of `std.path_parts_internal.Component`
-- [`Components`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.components.iterator): re-export of `std.path_parts_internal.Components`
-- [`Ancestors`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.ancestors.iterator): re-export of `std.path_parts_internal.Ancestors`
-- [`GlobError`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.glob-error.decl): re-export of `std.path_parts_internal.GlobError`
+- [`Component`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.components.variants): re-export of `std.path_parts_internal.Component`
+- [`Components`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.components.iterator): re-export of `std.path_parts_internal.Components`
+- [`Ancestors`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.ancestors.iterator): re-export of `std.path_parts_internal.Ancestors`
+- [`GlobError`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.glob-error.decl): re-export of `std.path_parts_internal.GlobError`
 
 <a id="Dialect"></a>
 ## `Dialect`
@@ -22,7 +22,7 @@ pub enum Dialect:
 ```
 
 An explicit lexical path dialect for deterministic filesystem providers.
-See [std-path.dialect.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.dialect.decl).
+See [std-path.dialect.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.dialect.decl).
 
 <a id="Path"></a>
 ## `Path`
@@ -32,7 +32,7 @@ pub type Path(string)
 ```
 
 A file system path whose lexical operations use the runtime host dialect.
-See [std-path.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.decl).
+See [std-path.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.decl).
 
 <a id="Path.components"></a>
 ### `Path.components`
@@ -42,7 +42,7 @@ pub fn components(&self) -> Components
 ```
 
 Returns a lazy double-ended cursor over the path components.
-See [std-path.components.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.components.iterator).
+See [std-path.components.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.components.iterator).
 
 <a id="Path.ancestors"></a>
 ### `Path.ancestors`
@@ -52,7 +52,7 @@ pub fn ancestors(&self) -> Ancestors
 ```
 
 Returns the original path followed by its canonical parent chain.
-See [std-path.ancestors.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.ancestors.iterator).
+See [std-path.ancestors.iterator](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.ancestors.iterator).
 
 <a id="Path.starts_with"></a>
 ### `Path.starts_with`
@@ -62,7 +62,7 @@ pub fn starts_with(&self, base: Path) -> bool
 ```
 
 Whether base is a prefix of complete lexical components.
-See [std-path.starts-with](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.starts-with).
+See [std-path.starts-with](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.starts-with).
 
 <a id="Path.ends_with"></a>
 ### `Path.ends_with`
@@ -72,7 +72,7 @@ pub fn ends_with(&self, suffix: Path) -> bool
 ```
 
 Whether suffix is a suffix of complete lexical components.
-See [std-path.ends-with](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.ends-with).
+See [std-path.ends-with](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.ends-with).
 
 <a id="Path.matches"></a>
 ### `Path.matches`
@@ -83,7 +83,7 @@ pub fn matches(&self, pattern: string) -> Result[bool, GlobError]
 
 Whether the whole path fits a `glob!` pattern, lexically, with no file system access, or the pattern's first fault.
 Example: `Path("src/a/b.hd").matches("src/**/*.hd")` is `.Ok(true)`; `Path("a").matches("x/[a")` is `.Err(GlobError { pos: 2, message: "unclosed [" })`.
-See [std-path.matches.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.matches.decl).
+See [std-path.matches.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.matches.decl).
 
 <a id="Path.file_prefix"></a>
 ### `Path.file_prefix`
@@ -93,7 +93,7 @@ pub fn file_prefix(&self) -> string?
 ```
 
 The file name before its first non-leading dot, or none without a file name.
-See [std-path.file-prefix.value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.file-prefix.value).
+See [std-path.file-prefix.value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.file-prefix.value).
 
 <a id="Path.with_file_name"></a>
 ### `Path.with_file_name`
@@ -103,7 +103,7 @@ pub fn with_file_name(&self, name: string) -> Path
 ```
 
 Returns a path with its file name replaced through the dialect joining rules.
-See [std-path.with-file-name.value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.with-file-name.value).
+See [std-path.with-file-name.value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.with-file-name.value).
 
 <a id="Path.add_extension"></a>
 ### `Path.add_extension`
@@ -113,7 +113,7 @@ pub fn add_extension(&self, extension: string) -> Path
 ```
 
 Appends an extension to the complete file name, accepting the extension text verbatim.
-See [std-path.add-extension.value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.add-extension.value).
+See [std-path.add-extension.value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.add-extension.value).
 
 <a id="Path.join"></a>
 ### `Path.join`
@@ -123,7 +123,7 @@ pub fn join(&self, part: string) -> Path
 ```
 
 Joins `part` using the host dialect’s prefix and root replacement rules.
-See [std-path.join](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.join).
+See [std-path.join](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.join).
 
 <a id="Path.parent"></a>
 ### `Path.parent`
@@ -133,7 +133,7 @@ pub fn parent(&self) -> Path?
 ```
 
 The path without its last component, in `.Some`, or `.None` when it has none.
-See [std-path.parent](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.parent).
+See [std-path.parent](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.parent).
 
 <a id="Path.file_name"></a>
 ### `Path.file_name`
@@ -143,7 +143,7 @@ pub fn file_name(&self) -> string?
 ```
 
 The path's last component, in `.Some`, or `.None` when it has none.
-See [std-path.file-name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.file-name).
+See [std-path.file-name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.file-name).
 
 <a id="Path.extension"></a>
 ### `Path.extension`
@@ -153,7 +153,7 @@ pub fn extension(&self) -> string?
 ```
 
 The text after the last dot of the file name, in `.Some`, or `.None`.
-See [std-path.extension](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.extension).
+See [std-path.extension](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.extension).
 
 <a id="Path.file_stem"></a>
 ### `Path.file_stem`
@@ -163,7 +163,7 @@ pub fn file_stem(&self) -> string?
 ```
 
 The file name without its extension, in `.Some`, or `.None` when there is no file name.
-See [std-path.file-stem](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.file-stem).
+See [std-path.file-stem](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.file-stem).
 
 <a id="Path.with_extension"></a>
 ### `Path.with_extension`
@@ -173,7 +173,7 @@ pub fn with_extension(&self, extension: string) -> Path
 ```
 
 The path with the extension of its file name replaced by `extension`, or removed when it is empty.
-See [std-path.with-extension](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.with-extension).
+See [std-path.with-extension](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.with-extension).
 
 <a id="Path.is_absolute"></a>
 ### `Path.is_absolute`
@@ -183,7 +183,7 @@ pub fn is_absolute(&self) -> bool
 ```
 
 Whether this path has an absolute root in the host dialect.
-See [std-path.is-absolute](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.is-absolute).
+See [std-path.is-absolute](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.is-absolute).
 
 <a id="Path.normalize"></a>
 ### `Path.normalize`
@@ -193,7 +193,7 @@ pub fn normalize(&self) -> Path
 ```
 
 Lexically collapses dot and parent components without filesystem access.
-See [std-path.normalize](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.normalize).
+See [std-path.normalize](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.normalize).
 
 <a id="Path.strip_prefix"></a>
 ### `Path.strip_prefix`
@@ -203,7 +203,7 @@ pub fn strip_prefix(&self, base: Path) -> Path?
 ```
 
 The suffix after a matching component prefix, preserving its written text.
-See [std-path.strip-prefix](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.strip-prefix).
+See [std-path.strip-prefix](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.strip-prefix).
 
 <a id="Path.relative_to"></a>
 ### `Path.relative_to`
@@ -213,7 +213,7 @@ pub fn relative_to(&self, base: Path) -> Path?
 ```
 
 A lexical relative path from base, or none for incompatible roots.
-See [std-path.relative-to](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.relative-to).
+See [std-path.relative-to](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.relative-to).
 
 <a id="absolute"></a>
 ## `absolute`
@@ -223,7 +223,7 @@ pub fn absolute(path: Path) -> Result[Path, HostError] $ Sys
 ```
 
 Resolves a path against the covering Sys provider without filesystem access.
-See [std-path.absolute.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.absolute.decl).
+See [std-path.absolute.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.absolute.decl).
 
 <a id="main_separator"></a>
 ## `main_separator`
@@ -233,7 +233,7 @@ pub fn main_separator() -> char
 ```
 
 The host's preferred separator, selected lazily for a portable module.
-See [std-path.separator.runtime](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.separator.runtime).
+See [std-path.separator.runtime](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.separator.runtime).
 
 <a id="is_separator"></a>
 ## `is_separator`
@@ -243,6 +243,6 @@ pub fn is_separator(value: char) -> bool
 ```
 
 Whether a character is a path separator in the host dialect.
-See [std-path.separator.test](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md#r-std-path.separator.test).
+See [std-path.separator.test](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md#r-std-path.separator.test).
 
-Reference: [std.path](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/path.md)
+Reference: [std.path](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/path.md)

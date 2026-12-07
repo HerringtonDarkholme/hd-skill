@@ -11,7 +11,7 @@ Files: the host capabilities `FsRead` and `FsWrite`, `FsError`, `File`, and the 
 - [`File`](#File): A closable file with selected read/write access; aliases share its cursor and close state.
 - [`open`](#open): Opens the file at `path` for reading in chunks, through the covering `FsRead` provider.
 - [`OpenOptions`](#OpenOptions): Options for opening one read/write file through `FsWrite`.
-- [`FsWrite`](#FsWrite): The host capability to change the file system: `open_options!`, `write_bytes!`, `write_text!`, `append_text!`, `append_bytes!`, `create_dir_all!`, `create_dir!`, `remove_file!`, `remove_dir!`, `remove!`, `rename!`, `copy!`, `create_temp_dir!`, `remove_dir_all!`, `symlink!`, `hard_link!`, `set_permissions!`, `set_readonly!`, and `create!`.
+- [`FsWrite`](#FsWrite): The host capability to change the file system: `open_options!`, `write_bytes!`, `write_text!`, `append_text!`, `append_bytes!`, `create_dir_all!`, `create_dir!`, `remove_file!`, `remove_dir!`, `remove!`, `rename!`, `copy!`, `create_temp_dir!`, `remove_temp_dir!`, `remove_dir_all!`, `symlink!`, `hard_link!`, `set_permissions!`, `set_readonly!`, and `create!`.
 - [`FileWriter`](#FileWriter): A file opened for writing: a `Write` sink and a closable handle that a `using!` binding disposes.
 - [`create`](#create): Creates the file at `path`, or empties it, and opens it for writing in chunks, through the covering `FsWrite` provider.
 - [`TempDir`](#TempDir): A fresh temporary directory whose original tree is removed by `using!`.
@@ -63,7 +63,7 @@ pub enum FsError:
 ```
 
 Every file system operation reports one of these errors: `NotFound`, `PermissionDenied`, `AlreadyExists`, `NotADirectory`, `IsADirectory`, `InvalidUtf8`, or `Other`.
-See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
+See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
 
 <a id="EntryKind"></a>
 ## `EntryKind`
@@ -81,7 +81,7 @@ pub enum EntryKind:
 ```
 
 The classified type of a filesystem entry, keeping regular and special files distinct.
-See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
+See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
 
 <a id="FileId"></a>
 ## `FileId`
@@ -92,7 +92,7 @@ pub struct FileId:
 ```
 
 An opaque filesystem identity for equality and hashing, when a provider can report one.
-See [std-fs.file-id.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.file-id.decl).
+See [std-fs.file-id.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.file-id.decl).
 
 <a id="Entry"></a>
 ## `Entry`
@@ -113,7 +113,7 @@ pub struct Entry:
 ```
 
 The value that describes one file system entry.
-See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
+See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
 
 <a id="Entry.path"></a>
 ### `Entry.path`
@@ -123,7 +123,7 @@ pub path: Path
 ```
 
 The entry's path.
-See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
+See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
 
 <a id="Entry.kind"></a>
 ### `Entry.kind`
@@ -133,7 +133,7 @@ pub kind: EntryKind
 ```
 
 The entry's kind.
-See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
+See [std-fs.types.classified-entry-metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.types.classified-entry-metadata).
 
 <a id="Entry.size"></a>
 ### `Entry.size`
@@ -143,7 +143,7 @@ pub size: u64
 ```
 
 The file's length in bytes.
-See [std-fs.entry.size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.entry.size).
+See [std-fs.entry.size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.entry.size).
 
 <a id="Entry.modified"></a>
 ### `Entry.modified`
@@ -153,7 +153,7 @@ pub modified: Timestamp? = .None
 ```
 
 The modification time, when the provider can report it.
-See [std-fs.entry.modified](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.entry.modified).
+See [std-fs.entry.modified](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.entry.modified).
 
 <a id="Entry.mode"></a>
 ### `Entry.mode`
@@ -163,7 +163,7 @@ pub mode: u32? = .None
 ```
 
 The permission bits, `0o7777` at most, when the provider can report them; Windows synthesizes them, as Go does.
-See [std-fs.entry.mode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.entry.mode).
+See [std-fs.entry.mode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.entry.mode).
 
 <a id="Entry.name"></a>
 ### `Entry.name`
@@ -173,7 +173,7 @@ pub name: string
 ```
 
 The entry’s file name, supplied by its provider without reinterpreting its path.
-See [std-fs.entry.name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.entry.name).
+See [std-fs.entry.name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.entry.name).
 
 <a id="Entry.changed"></a>
 ### `Entry.changed`
@@ -183,7 +183,7 @@ pub changed: Timestamp? = .None
 ```
 
 The metadata-change time, never the creation or birth time; absent when unavailable.
-See [std-fs.entry.changed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.entry.changed).
+See [std-fs.entry.changed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.entry.changed).
 
 <a id="Entry.file_id"></a>
 ### `Entry.file_id`
@@ -193,7 +193,7 @@ pub file_id: FileId? = .None
 ```
 
 The identity of this entry, absent when its provider cannot report one.
-See [std-fs.entry.file-id](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.entry.file-id).
+See [std-fs.entry.file-id](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.entry.file-id).
 
 <a id="Entry.accessed"></a>
 ### `Entry.accessed`
@@ -203,7 +203,7 @@ pub accessed: Timestamp? = .None
 ```
 
 The last access time, when the provider can report it.
-See [std-fs.entry.accessed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.entry.accessed).
+See [std-fs.entry.accessed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.entry.accessed).
 
 <a id="Entry.created"></a>
 ### `Entry.created`
@@ -213,7 +213,7 @@ pub created: Timestamp? = .None
 ```
 
 The creation time, absent when the provider cannot identify a true birth time.
-See [std-fs.entry.created](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.entry.created).
+See [std-fs.entry.created](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.entry.created).
 
 <a id="Entry.readonly"></a>
 ### `Entry.readonly`
@@ -223,7 +223,7 @@ pub readonly: bool = false
 ```
 
 Whether metadata marks the entry read-only; this is not an access preflight.
-See [std-fs.entry.readonly](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.entry.readonly).
+See [std-fs.entry.readonly](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.entry.readonly).
 
 <a id="FsRead"></a>
 ## `FsRead`
@@ -241,7 +241,7 @@ pub trait FsRead:
 ```
 
 The host capability to read from the file system: `read_bytes!`, `read_text!`, `list_dir!`, `stat!`, `lstat!`, `read_link!`, `canonicalize!`, and `open!`.
-See [std-fs.read.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.read.decl).
+See [std-fs.read.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.read.decl).
 
 <a id="FileTimes"></a>
 ## `FileTimes`
@@ -252,7 +252,7 @@ pub struct FileTimes:
 ```
 
 Selects which file timestamps to change; unset fields are preserved.
-See [std-fs.file-times.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.file-times.decl).
+See [std-fs.file-times.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.file-times.decl).
 
 <a id="FileTimes.new"></a>
 ### `FileTimes.new`
@@ -290,7 +290,7 @@ pub trait File < Read & ReadAt & Write & Seek & AsyncDisposable:
 ```
 
 A closable file with selected read/write access; aliases share its cursor and close state.
-See [std-fs.open.seek-access-handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.open.seek-access-handle).
+See [std-fs.open.seek-access-handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.open.seek-access-handle).
 
 <a id="File.host_handle"></a>
 ### `File.host_handle`
@@ -300,7 +300,7 @@ fn host_handle(&self) -> u64?
 ```
 
 An opaque host resource id, not an operating-system descriptor; ordinary providers return None.
-See [std-fs.file.host-handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.file.host-handle).
+See [std-fs.file.host-handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.file.host-handle).
 
 <a id="File.set_len"></a>
 ### `File.set_len`
@@ -310,7 +310,7 @@ fn set_len!(&mut self, length: u64) -> Result[void, IoError]
 ```
 
 Changes the byte length without moving the file's cursor.
-See [std-fs.file.set-len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.file.set-len).
+See [std-fs.file.set-len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.file.set-len).
 
 <a id="File.sync_all"></a>
 ### `File.sync_all`
@@ -320,7 +320,7 @@ fn sync_all!(&mut self) -> Result[void, IoError]
 ```
 
 Synchronizes file data and metadata with its storage device.
-See [std-fs.file.sync-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.file.sync-all).
+See [std-fs.file.sync-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.file.sync-all).
 
 <a id="File.sync_data"></a>
 ### `File.sync_data`
@@ -330,7 +330,7 @@ fn sync_data!(&mut self) -> Result[void, IoError]
 ```
 
 Synchronizes file data, permitting metadata that is not needed for reading to remain buffered.
-See [std-fs.file.sync-data](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.file.sync-data).
+See [std-fs.file.sync-data](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.file.sync-data).
 
 <a id="File.metadata"></a>
 ### `File.metadata`
@@ -340,7 +340,7 @@ fn metadata!(&self) -> Result[Entry, IoError]
 ```
 
 Reads handle metadata; path and name retain the original open spelling.
-See [std-fs.file.metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.file.metadata).
+See [std-fs.file.metadata](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.file.metadata).
 
 <a id="File.set_times"></a>
 ### `File.set_times`
@@ -350,7 +350,7 @@ fn set_times!(&mut self, times: FileTimes) -> Result[void, IoError]
 ```
 
 Changes selected timestamps on a writable handle.
-See [std-fs.file-times.set](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.file-times.set).
+See [std-fs.file-times.set](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.file-times.set).
 
 <a id="File.set_modified"></a>
 ### `File.set_modified`
@@ -360,7 +360,7 @@ fn set_modified!(&mut self, time: Timestamp) -> Result[void, IoError]
 ```
 
 Changes only modification time, preserving access time.
-See [std-fs.file-times.modified](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.file-times.modified).
+See [std-fs.file-times.modified](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.file-times.modified).
 
 <a id="open"></a>
 ## `open`
@@ -370,7 +370,7 @@ pub fn open!(path: Path) -> Result[*mut dyn File, FsError] $ FsRead
 ```
 
 Opens the file at `path` for reading in chunks, through the covering `FsRead` provider.
-See [std-fs.open.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.open.decl).
+See [std-fs.open.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.open.decl).
 
 <a id="OpenOptions"></a>
 ## `OpenOptions`
@@ -382,7 +382,7 @@ pub struct OpenOptions:
 
 Options for opening one read/write file through `FsWrite`.
 The free `open!` helper with `FsRead` remains the read-only convenience.
-See [std-fs.options.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.decl).
+See [std-fs.options.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.decl).
 
 <a id="OpenOptions.new"></a>
 ### `OpenOptions.new`
@@ -392,7 +392,7 @@ pub fn new() -> *mut OpenOptions
 ```
 
 Creates reusable options with every flag disabled.
-See [std-fs.options.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.builder).
+See [std-fs.options.builder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.builder).
 
 <a id="OpenOptions.read"></a>
 ### `OpenOptions.read`
@@ -402,7 +402,7 @@ pub fn read(*mut self, enabled: bool) -> *mut OpenOptions
 ```
 
 Enables or disables reads; returns these options.
-See [std-fs.options.disabled](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.disabled).
+See [std-fs.options.disabled](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.disabled).
 
 <a id="OpenOptions.write"></a>
 ### `OpenOptions.write`
@@ -412,7 +412,7 @@ pub fn write(*mut self, enabled: bool) -> *mut OpenOptions
 ```
 
 Enables or disables ordinary writes; returns these options.
-See [std-fs.options.overwrite](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.overwrite).
+See [std-fs.options.overwrite](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.overwrite).
 
 <a id="OpenOptions.append"></a>
 ### `OpenOptions.append`
@@ -422,7 +422,7 @@ pub fn append(*mut self, enabled: bool) -> *mut OpenOptions
 ```
 
 Enables or disables writes at the current end of the file.
-See [std-fs.options.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.append).
+See [std-fs.options.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.append).
 
 <a id="OpenOptions.truncate"></a>
 ### `OpenOptions.truncate`
@@ -432,7 +432,7 @@ pub fn truncate(*mut self, enabled: bool) -> *mut OpenOptions
 ```
 
 Empties an existing file on open when enabled; requires write or append access.
-See [std-fs.options.creation-access](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.creation-access).
+See [std-fs.options.creation-access](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.creation-access).
 
 <a id="OpenOptions.create"></a>
 ### `OpenOptions.create`
@@ -442,7 +442,7 @@ pub fn create(*mut self, enabled: bool) -> *mut OpenOptions
 ```
 
 Creates a missing file when enabled; requires write or append access.
-See [std-fs.options.creation-access](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.creation-access).
+See [std-fs.options.creation-access](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.creation-access).
 
 <a id="OpenOptions.create_new"></a>
 ### `OpenOptions.create_new`
@@ -452,7 +452,7 @@ pub fn create_new(*mut self, enabled: bool) -> *mut OpenOptions
 ```
 
 Atomically creates only a new file when enabled; existing entries are errors.
-See [std-fs.options.exclusive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.exclusive).
+See [std-fs.options.exclusive](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.exclusive).
 
 <a id="OpenOptions.open"></a>
 ### `OpenOptions.open`
@@ -462,7 +462,7 @@ pub fn open!(self, path: Path) -> Result[*mut dyn File, FsError] $ FsWrite
 ```
 
 Opens through the covering `FsWrite` provider, checking each requested host grant.
-See [std-fs.options.provider](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.provider).
+See [std-fs.options.provider](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.provider).
 
 <a id="FsWrite"></a>
 ## `FsWrite`
@@ -482,6 +482,7 @@ pub trait FsWrite:
     fn copy!(&mut self, from: Path, to: Path) -> Result[void, FsError]
     fn create_temp_dir!(&mut self, prefix: string) -> Result[Path, FsError]
     fn remove_dir_all!(&mut self, path: Path) -> Result[void, FsError]
+    fn remove_temp_dir!(&mut self, path: Path) -> Result[void, FsError]
     fn append_bytes!(&mut self, path: Path, bytes: List[u8]) -> Result[void, FsError]
     fn symlink!(&mut self, target: Path, link: Path) -> Result[void, FsError]
     fn hard_link!(&mut self, original: Path, link: Path) -> Result[void, FsError]
@@ -490,8 +491,8 @@ pub trait FsWrite:
     fn create!(&mut self, path: Path) -> Result[(*mut dyn FileWriter)?, FsError]
 ```
 
-The host capability to change the file system: `open_options!`, `write_bytes!`, `write_text!`, `append_text!`, `append_bytes!`, `create_dir_all!`, `create_dir!`, `remove_file!`, `remove_dir!`, `remove!`, `rename!`, `copy!`, `create_temp_dir!`, `remove_dir_all!`, `symlink!`, `hard_link!`, `set_permissions!`, `set_readonly!`, and `create!`.
-See [std-fs.write.open-options-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write.open-options-methods).
+The host capability to change the file system: `open_options!`, `write_bytes!`, `write_text!`, `append_text!`, `append_bytes!`, `create_dir_all!`, `create_dir!`, `remove_file!`, `remove_dir!`, `remove!`, `rename!`, `copy!`, `create_temp_dir!`, `remove_temp_dir!`, `remove_dir_all!`, `symlink!`, `hard_link!`, `set_permissions!`, `set_readonly!`, and `create!`.
+See [std-fs.write.owned-temp-methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write.owned-temp-methods).
 
 <a id="FsWrite.open_options"></a>
 ### `FsWrite.open_options`
@@ -501,7 +502,17 @@ fn open_options!(*mut self, path: Path, options: OpenOptions) -> Result[*mut dyn
 ```
 
 Opens with selected flags, retaining this provider as the handle owner.
-See [std-fs.options.provider](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.options.provider).
+See [std-fs.options.provider](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.options.provider).
+
+<a id="FsWrite.remove_temp_dir"></a>
+### `FsWrite.remove_temp_dir`
+
+```hd
+fn remove_temp_dir!(&mut self, path: Path) -> Result[void, FsError]
+```
+
+Removes an owned temporary tree; custom providers default to plain removal.
+See [std-fs.temp-dir.provider-remove](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.temp-dir.provider-remove).
 
 <a id="FsWrite.set_readonly"></a>
 ### `FsWrite.set_readonly`
@@ -511,7 +522,7 @@ fn set_readonly!(&mut self, path: Path, readonly: bool) -> Result[void, FsError]
 ```
 
 Changes read-only state while preserving every other permission bit.
-See [std-fs.write.set-readonly](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write.set-readonly).
+See [std-fs.write.set-readonly](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write.set-readonly).
 
 <a id="FileWriter"></a>
 ## `FileWriter`
@@ -521,7 +532,7 @@ pub trait FileWriter < Write & AsyncDisposable
 ```
 
 A file opened for writing: a `Write` sink and a closable handle that a `using!` binding disposes.
-See [std-fs.create.handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.create.handle).
+See [std-fs.create.handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.create.handle).
 
 <a id="create"></a>
 ## `create`
@@ -531,7 +542,7 @@ pub fn create!(path: Path) -> Result[*mut dyn FileWriter, FsError] $ FsWrite
 ```
 
 Creates the file at `path`, or empties it, and opens it for writing in chunks, through the covering `FsWrite` provider.
-See [std-fs.create.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.create.decl).
+See [std-fs.create.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.create.decl).
 
 <a id="TempDir"></a>
 ## `TempDir`
@@ -553,6 +564,16 @@ pub path: Path
 
 The created directory path; editing it does not change the tree owned by this guard.
 
+<a id="TempDir.close"></a>
+### `TempDir.close`
+
+```hd
+pub fn close!(self) -> Result[void, FsError]
+```
+
+Removes the original tree and returns its first cleanup error.
+See [std-fs.temp-dir.close](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.temp-dir.close).
+
 <a id="TempDir.keep"></a>
 ### `TempDir.keep`
 
@@ -561,7 +582,7 @@ pub fn keep(self) -> Path
 ```
 
 Keeps the original created tree and disables cleanup through every alias.
-See [std-fs.temp-dir.keep](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.temp-dir.keep).
+See [std-fs.temp-dir.keep](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.temp-dir.keep).
 
 <a id="temp_dir"></a>
 ## `temp_dir`
@@ -583,7 +604,7 @@ pub struct TempFile:
 ```
 
 A named temporary file; disposal closes its original handle and removes its temporary storage.
-See [std-fs.temp-file.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.temp-file.decl).
+See [std-fs.temp-file.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.temp-file.decl).
 
 <a id="temp_file"></a>
 ## `temp_file`
@@ -593,7 +614,7 @@ pub fn temp_file!(prefix: string) -> Result[TempFile, FsError] $ FsWrite
 ```
 
 Creates a fresh named read/write temporary file through the current provider.
-See [std-fs.temp-file.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.temp-file.decl).
+See [std-fs.temp-file.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.temp-file.decl).
 
 <a id="remove_dir_all"></a>
 ## `remove_dir_all`
@@ -603,7 +624,7 @@ pub fn remove_dir_all!(path: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Removes a tree through the covering filesystem provider without following links.
-See [std-fs.helper.remove-dir-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.remove-dir-all).
+See [std-fs.helper.remove-dir-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.remove-dir-all).
 
 <a id="read_text"></a>
 ## `read_text`
@@ -613,7 +634,7 @@ pub fn read_text!(path: Path) -> Result[string, FsError] $ FsRead
 ```
 
 Returns the whole content of the file at `path` as a string.
-See [std-fs.helper.read-text](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.read-text).
+See [std-fs.helper.read-text](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.read-text).
 
 <a id="write_text"></a>
 ## `write_text`
@@ -623,7 +644,7 @@ pub fn write_text!(path: Path, text: string) -> Result[void, FsError] $ FsWrite
 ```
 
 Creates the file at `path`, or replaces its whole content.
-See [std-fs.helper.write-text](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.write-text).
+See [std-fs.helper.write-text](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.write-text).
 
 <a id="copy"></a>
 ## `copy`
@@ -633,7 +654,7 @@ pub fn copy!(from: Path, to: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Copies a file through the covering provider without reading its bytes into the program.
-See [std-fs.helper.copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.copy).
+See [std-fs.helper.copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.copy).
 
 <a id="CopyTreeError"></a>
 ## `CopyTreeError`
@@ -648,7 +669,7 @@ pub enum CopyTreeError:
 ```
 
 A filesystem failure, or a destination inside the source tree.
-See [std-fs.copy-tree.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.copy-tree.error).
+See [std-fs.copy-tree.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.copy-tree.error).
 
 <a id="copy_dir_all"></a>
 ## `copy_dir_all`
@@ -658,7 +679,7 @@ pub fn copy_dir_all!(from: Path, to: Path) -> Result[void, CopyTreeError] $ FsRe
 ```
 
 Copies a tree into a new root, preserving symbolic links and leaving partial results on failure.
-See [std-fs.copy-tree.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.copy-tree.decl).
+See [std-fs.copy-tree.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.copy-tree.decl).
 
 <a id="read_bytes"></a>
 ## `read_bytes`
@@ -668,7 +689,7 @@ pub fn read_bytes!(path: Path) -> Result[List[u8], FsError] $ FsRead
 ```
 
 Returns the whole content of the file at `path` as bytes.
-See [std-fs.helper.read-bytes](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.read-bytes).
+See [std-fs.helper.read-bytes](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.read-bytes).
 
 <a id="list_dir"></a>
 ## `list_dir`
@@ -678,7 +699,7 @@ pub fn list_dir!(path: Path) -> Result[List[Entry], FsError] $ FsRead
 ```
 
 Returns one `Entry` for each entry of the directory at `path`.
-See [std-fs.helper.list-dir](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.list-dir).
+See [std-fs.helper.list-dir](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.list-dir).
 
 <a id="stat"></a>
 ## `stat`
@@ -688,7 +709,7 @@ pub fn stat!(path: Path) -> Result[Entry?, FsError] $ FsRead
 ```
 
 Returns the `Entry` for `path`, following symlinks, or `.None` when nothing is there.
-See [std-fs.helper.stat](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.stat).
+See [std-fs.helper.stat](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.stat).
 
 <a id="lstat"></a>
 ## `lstat`
@@ -698,7 +719,7 @@ pub fn lstat!(path: Path) -> Result[Entry?, FsError] $ FsRead
 ```
 
 Returns the `Entry` for `path` itself, a symlink as a `Symlink` entry, or `.None` when nothing is there.
-See [std-fs.read.lstat](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.read.lstat).
+See [std-fs.read.lstat](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.read.lstat).
 
 <a id="read_link"></a>
 ## `read_link`
@@ -708,7 +729,7 @@ pub fn read_link!(path: Path) -> Result[Path?, FsError] $ FsRead
 ```
 
 Returns the target the symlink at `path` names, or `.None` when `path` is not a symlink.
-See [std-fs.read.read-link](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.read.read-link).
+See [std-fs.read.read-link](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.read.read-link).
 
 <a id="write_bytes"></a>
 ## `write_bytes`
@@ -718,7 +739,7 @@ pub fn write_bytes!(path: Path, bytes: List[u8]) -> Result[void, FsError] $ FsWr
 ```
 
 Creates the file at `path` from `bytes`, or replaces its whole content.
-See [std-fs.helper.write-bytes](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.write-bytes).
+See [std-fs.helper.write-bytes](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.write-bytes).
 
 <a id="append_text"></a>
 ## `append_text`
@@ -728,7 +749,7 @@ pub fn append_text!(path: Path, text: string) -> Result[void, FsError] $ FsWrite
 ```
 
 Adds `text` at the end of the file at `path`, creating the file when there is none.
-See [std-fs.helper.append-text](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.append-text).
+See [std-fs.helper.append-text](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.append-text).
 
 <a id="create_dir_all"></a>
 ## `create_dir_all`
@@ -738,7 +759,7 @@ pub fn create_dir_all!(path: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Creates the directory at `path` and every missing directory above it.
-See [std-fs.helper.create-dir-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.create-dir-all).
+See [std-fs.helper.create-dir-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.create-dir-all).
 
 <a id="create_dir"></a>
 ## `create_dir`
@@ -748,7 +769,7 @@ pub fn create_dir!(path: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Creates one directory; its parent must already exist and the path must not exist.
-See [std-fs.write.create-dir](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write.create-dir).
+See [std-fs.write.create-dir](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write.create-dir).
 
 <a id="remove_file"></a>
 ## `remove_file`
@@ -758,7 +779,7 @@ pub fn remove_file!(path: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Removes a file or symlink without removing a directory.
-See [std-fs.write.remove-file](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write.remove-file).
+See [std-fs.write.remove-file](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write.remove-file).
 
 <a id="remove_dir"></a>
 ## `remove_dir`
@@ -768,7 +789,7 @@ pub fn remove_dir!(path: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Removes one empty directory without recursively removing its contents.
-See [std-fs.write.remove-dir](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write.remove-dir).
+See [std-fs.write.remove-dir](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write.remove-dir).
 
 <a id="remove"></a>
 ## `remove`
@@ -778,7 +799,7 @@ pub fn remove!(path: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Removes the file or the empty directory at `path`.
-See [std-fs.helper.remove](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.remove).
+See [std-fs.helper.remove](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.remove).
 
 <a id="rename"></a>
 ## `rename`
@@ -788,7 +809,7 @@ pub fn rename!(from: Path, to: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Moves the entry at `from` to `to`.
-See [std-fs.helper.rename](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.helper.rename).
+See [std-fs.helper.rename](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.helper.rename).
 
 <a id="write_atomic"></a>
 ## `write_atomic`
@@ -798,7 +819,7 @@ pub fn write_atomic!(path: Path, bytes: List[u8]) -> Result[void, FsError] $ FsW
 ```
 
 Writes `bytes` to a sibling staging file, then renames it over `path`, so a reader sees the whole old file or the whole new one.
-See [std-fs.write-atomic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write-atomic).
+See [std-fs.write-atomic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write-atomic).
 
 <a id="symlink"></a>
 ## `symlink`
@@ -808,7 +829,7 @@ pub fn symlink!(target: Path, link: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Creates the symlink `link`, which names `target`, as Rust's `unix::fs::symlink(target, link)`.
-See [std-fs.write.symlink](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write.symlink).
+See [std-fs.write.symlink](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write.symlink).
 
 <a id="hard_link"></a>
 ## `hard_link`
@@ -818,7 +839,7 @@ pub fn hard_link!(original: Path, link: Path) -> Result[void, FsError] $ FsWrite
 ```
 
 Creates another filesystem name for `original`, sharing its identity and stored content.
-See [std-fs.write.hard-link](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write.hard-link).
+See [std-fs.write.hard-link](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write.hard-link).
 
 <a id="set_readonly"></a>
 ## `set_readonly`
@@ -828,7 +849,7 @@ pub fn set_readonly!(path: Path, readonly: bool) -> Result[void, FsError] $ FsWr
 ```
 
 Changes read-only metadata through FsWrite alone, preserving other permission bits.
-See [std-fs.write.set-readonly](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write.set-readonly).
+See [std-fs.write.set-readonly](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write.set-readonly).
 
 <a id="set_permissions"></a>
 ## `set_permissions`
@@ -838,7 +859,7 @@ pub fn set_permissions!(path: Path, mode: u32) -> Result[void, FsError] $ FsWrit
 ```
 
 Sets the permission bits of the entry at `path`, following symlinks, as `chmod` does; `mode` holds permission bits only.
-See [std-fs.write.set-permissions](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.write.set-permissions).
+See [std-fs.write.set-permissions](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.write.set-permissions).
 
 <a id="canonicalize"></a>
 ## `canonicalize`
@@ -848,7 +869,7 @@ pub fn canonicalize!(path: Path) -> Result[Path, FsError] $ FsRead
 ```
 
 Returns the absolute path of `path` with every symlink, `.` and `..` resolved, as `realpath` does.
-See [std-fs.read.canonicalize](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.read.canonicalize).
+See [std-fs.read.canonicalize](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.read.canonicalize).
 
 <a id="walk"></a>
 ## `walk`
@@ -858,7 +879,7 @@ pub fn walk!(root: Path) -> Result[List[Entry], FsError] $ FsRead
 ```
 
 Returns every entry below `root`, depth first, each directory's entries ordered by path text and a directory before its contents.
-See [std-fs.walk.order](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.walk.order).
+See [std-fs.walk.order](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.walk.order).
 
 <a id="glob"></a>
 ## `glob`
@@ -868,7 +889,7 @@ pub fn glob!(pattern: string) -> Result[List[Path], FsError] $ FsRead
 ```
 
 Returns the paths that match `pattern`, ordered by path text, with `*`, `?`, `[...]` inside a component and `**` for any number of directories.
-See [std-fs.glob.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.glob.decl).
+See [std-fs.glob.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.glob.decl).
 
 <a id="MemoryFs"></a>
 ## `MemoryFs`
@@ -879,7 +900,7 @@ pub struct MemoryFs:
 ```
 
 The deterministic `FsRead` and `FsWrite` provider: a file system in memory for unit tests.
-See [std-fs.memory.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.memory.decl).
+See [std-fs.memory.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.memory.decl).
 
 <a id="MemoryFs.new"></a>
 ### `MemoryFs.new`
@@ -889,7 +910,7 @@ pub fn new() -> *mut MemoryFs
 ```
 
 Returns an empty in-memory file system, as a box the providers and the test share.
-See [std-fs.memory.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.memory.new-ref).
+See [std-fs.memory.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.memory.new-ref).
 
 <a id="MemoryFs.with_dialect"></a>
 ### `MemoryFs.with_dialect`
@@ -899,7 +920,7 @@ pub fn with_dialect(dialect: Dialect) -> *mut MemoryFs
 ```
 
 Returns an empty in-memory filesystem using the explicit lexical dialect.
-See [std-fs.memory.with-dialect](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.memory.with-dialect).
+See [std-fs.memory.with-dialect](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.memory.with-dialect).
 
 <a id="MemoryFs.set_modified"></a>
 ### `MemoryFs.set_modified`
@@ -909,7 +930,7 @@ pub fn set_modified(&mut self, path: Path, time: Timestamp) -> Result[void, FsEr
 ```
 
 Scripts an existing entry's modification time without a clock.
-See [std-fs.memory.set-modified](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.memory.set-modified).
+See [std-fs.memory.set-modified](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.memory.set-modified).
 
 <a id="MemoryFs.set_kind"></a>
 ### `MemoryFs.set_kind`
@@ -919,6 +940,6 @@ pub fn set_kind(&mut self, path: Path, kind: EntryKind) -> Result[void, FsError]
 ```
 
 Scripts an existing file's metadata kind without creating a host special file.
-See [std-fs.memory.set-kind](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md#r-std-fs.memory.set-kind).
+See [std-fs.memory.set-kind](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md#r-std-fs.memory.set-kind).
 
-Reference: [std.fs](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/fs.md)
+Reference: [std.fs](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/fs.md)

@@ -35,7 +35,7 @@ pub trait Console:
 ```
 
 The host capability to write unchanged output text and error text.
-See [module.console.host-trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/10-modules.md#r-module.console.host-trait).
+See [module.console.host-trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.console.host-trait).
 
 <a id="Console.stdout"></a>
 ### `Console.stdout`
@@ -45,7 +45,7 @@ fn stdout(&mut self) -> *mut dyn Write
 ```
 
 The provider's byte writer for standard output.
-See [std-console.output.handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.output.handle).
+See [std-console.output.handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.output.handle).
 
 <a id="Console.stderr"></a>
 ### `Console.stderr`
@@ -55,7 +55,7 @@ fn stderr(&mut self) -> *mut dyn Write
 ```
 
 The provider's byte writer for standard error.
-See [std-console.output.handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.output.handle).
+See [std-console.output.handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.output.handle).
 
 <a id="Console.is_terminal"></a>
 ### `Console.is_terminal`
@@ -65,7 +65,7 @@ fn is_terminal(&self, stream: ConsoleStream) -> bool
 ```
 
 Whether this stream is a terminal; custom providers default to false.
-See [std-console.terminal.query](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.terminal.query).
+See [std-console.terminal.query](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.terminal.query).
 
 <a id="Console.terminal_size"></a>
 ### `Console.terminal_size`
@@ -75,7 +75,7 @@ fn terminal_size(&self, stream: ConsoleStream) -> Result[TerminalSize?, ConsoleE
 ```
 
 The requested stream's dimensions, when available.
-See [std-console.terminal.size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.terminal.size).
+See [std-console.terminal.size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.terminal.size).
 
 <a id="ConsoleInput"></a>
 ## `ConsoleInput`
@@ -88,7 +88,7 @@ pub trait ConsoleInput:
 ```
 
 The host capability to read a line of input.
-See [std-console.input.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.input.decl).
+See [std-console.input.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.input.decl).
 
 <a id="read_line"></a>
 ## `read_line`
@@ -98,7 +98,7 @@ pub fn read_line!() -> Result[string?, ConsoleError] $ ConsoleInput
 ```
 
 Returns the next line of input without its line ending, or `.None` at the end of input.
-See [std-console.input.read-line](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.input.read-line).
+See [std-console.input.read-line](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.input.read-line).
 
 <a id="read_all"></a>
 ## `read_all`
@@ -108,7 +108,7 @@ pub fn read_all!() -> Result[string, ConsoleError] $ ConsoleInput
 ```
 
 Returns all remaining input as text without newline translation.
-See [std-console.input.read-all-helper](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.input.read-all-helper).
+See [std-console.input.read-all-helper](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.input.read-all-helper).
 
 <a id="MemoryConsole"></a>
 ## `MemoryConsole`
@@ -125,7 +125,7 @@ pub struct MemoryConsole:
 ```
 
 The recording `Console` provider: it keeps lossless bytes and text chunks for tests.
-See [std-console.buffer.recording-provider](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.buffer.recording-provider).
+See [std-console.buffer.recording-provider](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.buffer.recording-provider).
 
 <a id="MemoryConsole.new"></a>
 ### `MemoryConsole.new`
@@ -135,7 +135,7 @@ pub fn new() -> *mut MemoryConsole
 ```
 
 Returns an empty recording provider.
-See [std-console.buffer.install-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.buffer.install-ref).
+See [std-console.buffer.install-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.buffer.install-ref).
 
 <a id="MemoryConsole.output"></a>
 ### `MemoryConsole.output`
@@ -145,7 +145,7 @@ pub fn output(&self) -> List[string]
 ```
 
 Text chunks in order; each raw byte write adds one lossily decoded chunk.
-See [std-console.buffer.output-text-sync](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.buffer.output-text-sync).
+See [std-console.buffer.output-text-sync](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.buffer.output-text-sync).
 
 <a id="MemoryConsole.error_output"></a>
 ### `MemoryConsole.error_output`
@@ -155,7 +155,7 @@ pub fn error_output(&self) -> List[string]
 ```
 
 Error chunks in order; each raw byte write adds one lossily decoded chunk.
-See [std-console.buffer.error-text-sync](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.buffer.error-text-sync).
+See [std-console.buffer.error-text-sync](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.buffer.error-text-sync).
 
 <a id="MemoryConsole.output_bytes"></a>
 ### `MemoryConsole.output_bytes`
@@ -165,7 +165,7 @@ pub fn output_bytes(&self) -> List[u8]
 ```
 
 All standard-output bytes, in write order, without text decoding.
-See [std-console.buffer.byte-views](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.buffer.byte-views).
+See [std-console.buffer.byte-views](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.buffer.byte-views).
 
 <a id="MemoryConsole.error_output_bytes"></a>
 ### `MemoryConsole.error_output_bytes`
@@ -175,7 +175,7 @@ pub fn error_output_bytes(&self) -> List[u8]
 ```
 
 All standard-error bytes, in write order, without text decoding.
-See [std-console.buffer.byte-views](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.buffer.byte-views).
+See [std-console.buffer.byte-views](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.buffer.byte-views).
 
 <a id="println"></a>
 ## `println`
@@ -185,7 +185,7 @@ pub fn println[T < Display](value: T) -> void $ Console
 ```
 
 Writes `value`'s `Display` text and a line ending to the `Console` provider that covers the call; it panics when the write fails.
-See [module.console.println-one-write-sync](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/10-modules.md#r-module.console.println-one-write-sync).
+See [module.console.println-one-write-sync](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.console.println-one-write-sync).
 
 <a id="print"></a>
 ## `print`
@@ -195,7 +195,7 @@ pub fn print[T < Display](value: T) -> void $ Console
 ```
 
 Writes Display text without a newline to the covering Console provider; it panics when the write fails.
-See [std-console.print.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.print.decl).
+See [std-console.print.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.print.decl).
 
 <a id="eprintln"></a>
 ## `eprintln`
@@ -205,7 +205,7 @@ pub fn eprintln[T < Display](value: T) -> void $ Console
 ```
 
 Like `println`, but it writes the line as error output.
-See [std-console.eprintln.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.eprintln.decl).
+See [std-console.eprintln.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.eprintln.decl).
 
 <a id="eprint"></a>
 ## `eprint`
@@ -215,7 +215,7 @@ pub fn eprint[T < Display](value: T) -> void $ Console
 ```
 
 Writes Display text to stderr without adding a newline.
-See [std-console.eprint.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.eprint.decl).
+See [std-console.eprint.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.eprint.decl).
 
 <a id="ScriptedInput"></a>
 ## `ScriptedInput`
@@ -226,7 +226,7 @@ pub struct ScriptedInput:
 ```
 
 The deterministic `ConsoleInput` provider: it answers from a list of lines, with no host access.
-See [std-console.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.scripted.decl).
+See [std-console.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.scripted.decl).
 
 <a id="ScriptedInput.new"></a>
 ### `ScriptedInput.new`
@@ -236,7 +236,7 @@ pub fn new(lines: List[string]) -> *mut ScriptedInput
 ```
 
 Returns the provider that answers `lines` in order, then the end of input.
-See [std-console.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.scripted.new-ref).
+See [std-console.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.scripted.new-ref).
 
 <a id="TerminalSize"></a>
 ## `TerminalSize`
@@ -248,7 +248,7 @@ pub struct TerminalSize:
 ```
 
 The terminal's dimensions in character cells.
-See [std-console.terminal.size-type](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.terminal.size-type).
+See [std-console.terminal.size-type](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.terminal.size-type).
 
 <a id="ConsoleStream"></a>
 ## `ConsoleStream`
@@ -261,7 +261,7 @@ pub enum ConsoleStream:
 ```
 
 The standard output, standard error, and standard input streams.
-See [module.console.error.not-granted-stream](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/10-modules.md#r-module.console.error.not-granted-stream).
+See [module.console.error.not-granted-stream](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.console.error.not-granted-stream).
 
 <a id="ConsoleError"></a>
 ## `ConsoleError`
@@ -274,7 +274,7 @@ pub enum ConsoleError:
 ```
 
 The console's heap-free errors: closed, not granted, or another failure code.
-See [module.console.error.coded-variants](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/10-modules.md#r-module.console.error.coded-variants).
+See [module.console.error.coded-variants](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.console.error.coded-variants).
 
 <a id="StdinHandle"></a>
 ## `StdinHandle`
@@ -284,7 +284,7 @@ pub trait StdinHandle < Read
 ```
 
 The input's byte reader, as a provider's `stdin` returns it.
-See [std-console.stdin.handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.stdin.handle).
+See [std-console.stdin.handle](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.stdin.handle).
 
 <a id="Stdin"></a>
 ## `Stdin`
@@ -295,7 +295,7 @@ pub struct Stdin:
 ```
 
 Standard input as a `Read` source, returned by `stdin()`.
-See [std-console.stdin.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.stdin.decl).
+See [std-console.stdin.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.stdin.decl).
 
 <a id="stdin"></a>
 ## `stdin`
@@ -305,7 +305,7 @@ pub fn stdin() -> Stdin $ ConsoleInput
 ```
 
 Returns the covering provider's input as a `Read` source of its exact bytes.
-See [std-console.stdin.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.stdin.decl).
+See [std-console.stdin.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.stdin.decl).
 
 <a id="is_terminal"></a>
 ## `is_terminal`
@@ -315,7 +315,7 @@ pub fn is_terminal(stream: ConsoleStream) -> bool $ Console
 ```
 
 Whether the covering console stream is a terminal.
-See [std-console.terminal.query](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.terminal.query).
+See [std-console.terminal.query](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.terminal.query).
 
 <a id="terminal_size"></a>
 ## `terminal_size`
@@ -325,6 +325,6 @@ pub fn terminal_size(stream: ConsoleStream) -> Result[TerminalSize?, ConsoleErro
 ```
 
 The covering provider's dimensions for the selected stream.
-See [std-console.terminal.size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md#r-std-console.terminal.size).
+See [std-console.terminal.size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md#r-std-console.terminal.size).
 
-Reference: [std.console](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/console.md)
+Reference: [std.console](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/console.md)

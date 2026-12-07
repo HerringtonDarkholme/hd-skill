@@ -5,7 +5,9 @@ The `List` methods written in hd: sums, sorting, searching, grouping and `counts
 - [`before`](#before)
 - [`counts`](#counts): How many times each element occurs.
 - [`ListDrain`](#ListDrain): A borrowed range drain that restores the unselected tail on drop.
-- [`list_reserve`](#list_reserve)
+- [`list_room`](#list_room)
+- [`ListSplice`](#ListSplice): A borrowing splice cursor; replacement is consumed when it is dropped.
+- [`ChunksExact`](#ChunksExact): A lazy cursor over full-sized snapshot views, with a separate short tail.
 - [`List`](#List)
 
 <a id="before"></a>
@@ -23,7 +25,7 @@ pub fn counts[T < Eq & Hash](items: List[T]) -> Map[T, usize]
 ```
 
 How many times each element occurs.
-See [std-collections.counts.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.counts.decl).
+See [std-collections.counts.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.counts.decl).
 
 <a id="ListDrain"></a>
 ## `ListDrain`
@@ -34,7 +36,7 @@ pub struct ListDrain[T, 'a]:
 ```
 
 A borrowed range drain that restores the unselected tail on drop.
-See [std-collections.list.drain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.drain).
+See [std-collections.list.drain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.drain).
 
 <a id="ListDrain.rev"></a>
 ### `ListDrain.rev`
@@ -44,14 +46,66 @@ pub fn rev(self) -> Rev[Self, T]
 ```
 
 Reverses the remaining sequence without advancing or buffering it.
-See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/iter.md#r-std-iter.double-ended.rev).
+See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/iter.md#r-std-iter.double-ended.rev).
 
-<a id="list_reserve"></a>
-## `list_reserve`
+<a id="list_room"></a>
+## `list_room`
 
 ```hd
-pub fn list_reserve[T](items: &mut List[T], additional: usize) -> void
+pub fn list_room[T](items: &mut List[T], extra: usize, most: usize) -> void
 ```
+
+<a id="ListSplice"></a>
+## `ListSplice`
+
+```hd
+pub struct ListSplice[T, I < ?Copy & Iterable[T], 'a]:
+    # private fields omitted
+```
+
+A borrowing splice cursor; replacement is consumed when it is dropped.
+See [std-collections.list.splice](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.splice).
+
+<a id="ListSplice.rev"></a>
+### `ListSplice.rev`
+
+```hd
+pub fn rev(self) -> Rev[Self, T]
+```
+
+Reverses the removed sequence without changing the replacement order.
+See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/iter.md#r-std-iter.double-ended.rev).
+
+<a id="ChunksExact"></a>
+## `ChunksExact`
+
+```hd
+pub struct ChunksExact[T]:
+    # private fields omitted
+```
+
+A lazy cursor over full-sized snapshot views, with a separate short tail.
+See [std-collections.list.chunks-exact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.chunks-exact).
+
+<a id="ChunksExact.remainder"></a>
+### `ChunksExact.remainder`
+
+```hd
+pub fn remainder(&self) -> ListView[T]
+```
+
+Returns the original incomplete tail, independently of cursor progress.
+See [std-collections.list.chunks-exact-remainder](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.chunks-exact-remainder).
+
+<a id="ChunksExact.rev"></a>
+### `ChunksExact.rev`
+
+```hd
+pub fn rev(self) -> Rev[Self, ListView[T]]
+```
+
+Reverses only the full chunks, preserving their internal element order.
+See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/iter.md#r-std-iter.double-ended.rev).
 
 <a id="List"></a>
 ## `List`
@@ -59,6 +113,157 @@ pub fn list_reserve[T](items: &mut List[T], additional: usize) -> void
 ```hd
 impl[T] List[T]
 ```
+
+<a id="List.swap_remove"></a>
+### `List.swap_remove`
+
+```hd
+pub fn swap_remove(&mut self, index: usize) -> T
+```
+
+Removes an element by replacing it with the last; order is not preserved.
+See [std-collections.list.swap-remove](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.swap-remove).
+
+<a id="List.splice"></a>
+### `List.splice`
+
+```hd
+pub fn splice['a, I < ?Copy & Iterable[T]](
+    &'a mut self,
+    range: Range[usize],
+    items: I,
+) -> ListSplice[T, I, 'a]
+```
+
+Replaces a range on drop and yields the removed elements in either direction.
+See [std-collections.list.splice](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.splice).
+
+<a id="List.resize_with"></a>
+### `List.resize_with`
+
+```hd
+pub fn resize_with[F < ?Copy & FnMut() -> T](&mut self, len: usize, mut make: F) -> void
+```
+
+Grows by calling make for each appended element, or truncates to len.
+See [std-collections.list.resize-with](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.resize-with).
+
+<a id="List.binary_search_by"></a>
+### `List.binary_search_by`
+
+```hd
+pub fn binary_search_by[F < ?Copy & FnMut(&T) -> Ordering](
+    &self,
+    mut compare: F,
+) -> Result[usize, usize]
+```
+
+Finds a matching index or the insertion position, with logarithmic probes.
+See [std-collections.list.binary-search-by](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.binary-search-by).
+
+<a id="List.binary_search_by_key"></a>
+### `List.binary_search_by_key`
+
+```hd
+pub fn binary_search_by_key[K < Ord, F < ?Copy & FnMut(&T) -> K](
+    &self,
+    value: &K,
+    mut key: F,
+) -> Result[usize, usize]
+```
+
+Searches an ascending key sequence using logarithmic key probes.
+See [std-collections.list.binary-search-by-key](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.binary-search-by-key).
+
+<a id="List.partition_point"></a>
+### `List.partition_point`
+
+```hd
+pub fn partition_point[F < ?Copy & FnMut(&T) -> bool](&self, mut test: F) -> usize
+```
+
+Returns the boundary between a true prefix and a false suffix.
+See [std-collections.list.partition-point](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.partition-point).
+
+<a id="List.position"></a>
+### `List.position`
+
+```hd
+pub fn position[F < ?Copy & FnMut(&T) -> bool](&self, mut test: F) -> usize?
+```
+
+Returns the first matching index, stopping at that element.
+See [std-collections.list.position](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.position).
+
+<a id="List.min_by"></a>
+### `List.min_by`
+
+```hd
+pub fn min_by[F < ?Copy & FnMut(&T, &T) -> Ordering](&self, mut compare: F) -> T?
+```
+
+Returns the first minimum under compare, or None for an empty list.
+See [std-collections.list.min-by](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.min-by).
+
+<a id="List.max_by"></a>
+### `List.max_by`
+
+```hd
+pub fn max_by[F < ?Copy & FnMut(&T, &T) -> Ordering](&self, mut compare: F) -> T?
+```
+
+Returns the last maximum under compare, or None for an empty list.
+See [std-collections.list.max-by](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.max-by).
+
+<a id="List.dedup_by_key"></a>
+### `List.dedup_by_key`
+
+```hd
+pub fn dedup_by_key[K < Eq, F < ?Copy & FnMut(&T) -> K](&mut self, mut key: F) -> void
+```
+
+Keeps the first of each consecutive equal-key run, caching the last kept key.
+See [std-collections.list.dedup-by-key](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.dedup-by-key).
+
+<a id="List.is_sorted_by_key"></a>
+### `List.is_sorted_by_key`
+
+```hd
+pub fn is_sorted_by_key[K < PartialOrd, F < ?Copy & FnMut(&T) -> K](&self, mut key: F) -> bool
+```
+
+True when successive keys are nondecreasing; unordered pairs are false.
+See [std-collections.list.is-sorted-by-key](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.is-sorted-by-key).
+
+<a id="List.chunks_exact"></a>
+### `List.chunks_exact`
+
+```hd
+pub fn chunks_exact(&self, size: usize) -> ChunksExact[T]
+```
+
+Lazily yields full-sized snapshot views; remainder returns the short tail.
+See [std-collections.list.chunks-exact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.chunks-exact).
+
+<a id="List.len"></a>
+### `List.len`
+
+```hd
+pub fn len(self) -> usize
+```
+
+Returns the number of items.
+See [std-collections.core.methods](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.core.methods).
+
+<a id="List.push"></a>
+### `List.push`
+
+```hd
+pub fn push(&mut self, value: T) -> void
+```
+
+Appends `value` after the last item.
+See [std-collections.core.changing-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.core.changing-ref).
 
 <a id="List.with_capacity"></a>
 ### `List.with_capacity`
@@ -68,7 +273,7 @@ pub fn with_capacity(capacity: usize) -> List[T]
 ```
 
 Returns an empty list with room for at least `capacity` elements.
-See [std-collections.list.with-capacity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.with-capacity).
+See [std-collections.list.with-capacity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.with-capacity).
 
 <a id="List.reserve"></a>
 ### `List.reserve`
@@ -78,7 +283,27 @@ pub fn reserve(&mut self, additional: usize) -> void
 ```
 
 Reserves room for `additional` elements without changing the length.
-See [std-collections.list.reserve](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.reserve).
+See [std-collections.list.reserve](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.reserve).
+
+<a id="List.capacity"></a>
+### `List.capacity`
+
+```hd
+pub fn capacity(&self) -> usize
+```
+
+Returns the number of elements this buffer can hold before growing.
+See [std-collections.list.capacity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.capacity).
+
+<a id="List.shrink_to_fit"></a>
+### `List.shrink_to_fit`
+
+```hd
+pub fn shrink_to_fit(&mut self) -> void
+```
+
+Tries to release excess storage while preserving every element.
+See [std-collections.list.shrink-to-fit](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.shrink-to-fit).
 
 <a id="List.truncate"></a>
 ### `List.truncate`
@@ -88,7 +313,7 @@ pub fn truncate(&mut self, len: usize) -> void
 ```
 
 Removes elements after `len`; a greater length has no effect.
-See [std-collections.list.truncate](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.truncate).
+See [std-collections.list.truncate](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.truncate).
 
 <a id="List.split_off"></a>
 ### `List.split_off`
@@ -98,7 +323,7 @@ pub fn split_off(&mut self, at: usize) -> List[T]
 ```
 
 Splits off the suffix starting at `at` into a new list.
-See [std-collections.list.split-off](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.split-off).
+See [std-collections.list.split-off](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.split-off).
 
 <a id="List.append"></a>
 ### `List.append`
@@ -108,7 +333,7 @@ pub fn append(&mut self, other: &mut List[T]) -> void
 ```
 
 Appends every element of `other`, leaving `other` empty.
-See [std-collections.list.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.append).
+See [std-collections.list.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.append).
 
 <a id="List.drain"></a>
 ### `List.drain`
@@ -118,7 +343,7 @@ pub fn drain['a](&'a mut self, range: Range[usize]) -> ListDrain[T, 'a]
 ```
 
 Borrows this list and yields the selected range, restoring the tail on drop.
-See [std-collections.list.drain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.drain).
+See [std-collections.list.drain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.drain).
 
 <a id="List.resize"></a>
 ### `List.resize`
@@ -128,7 +353,7 @@ pub fn resize(&mut self, len: usize, value: T) -> void
 ```
 
 Changes the length to `len`, copying `value` into new elements.
-See [std-collections.list.resize](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.resize).
+See [std-collections.list.resize](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.resize).
 
 <a id="List.fill"></a>
 ### `List.fill`
@@ -138,7 +363,7 @@ pub fn fill(&mut self, value: T) -> void
 ```
 
 Replaces every element with a copy of `value`.
-See [std-collections.list.fill](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.fill).
+See [std-collections.list.fill](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.fill).
 
 <a id="List.reverse"></a>
 ### `List.reverse`
@@ -148,9 +373,9 @@ pub fn reverse(&mut self) -> void
 ```
 
 Reverses the elements in place.
-See [std-collections.list.reverse](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.reverse).
+See [std-collections.list.reverse](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.reverse).
 Reverses the remaining sequence without advancing or buffering it.
-See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/iter.md#r-std-iter.double-ended.rev).
+See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/iter.md#r-std-iter.double-ended.rev).
 
 <a id="List.slice"></a>
 ### `List.slice`
@@ -160,7 +385,7 @@ pub fn slice(&self, start: usize, end: usize) -> List[T]
 ```
 
 Returns a new list containing elements from `start` up to `end`.
-See [std-collections.list.slice](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.slice).
+See [std-collections.list.slice](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.slice).
 
 <a id="List.pop"></a>
 ### `List.pop`
@@ -170,7 +395,7 @@ pub fn pop(&mut self) -> T?
 ```
 
 Removes and returns the last item, or `.None` for an empty list.
-See [module.method.list-pop](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/10-modules.md#r-module.method.list-pop).
+See [std-collections.list.pop](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.pop).
 
 <a id="List.insert"></a>
 ### `List.insert`
@@ -180,7 +405,7 @@ pub fn insert(&mut self, index: usize, value: T) -> void
 ```
 
 Puts `value` at `index` and moves the later items up one place; `index == len()` appends.
-See [module.method.list-insert](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/10-modules.md#r-module.method.list-insert).
+See [std-collections.list.insert](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.insert).
 
 <a id="List.remove"></a>
 ### `List.remove`
@@ -190,7 +415,7 @@ pub fn remove(&mut self, index: usize) -> T
 ```
 
 Removes and returns the item at `index`, moving the later items down one place.
-See [module.method.list-remove-indexed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/10-modules.md#r-module.method.list-remove-indexed).
+See [std-collections.list.remove-indexed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.remove-indexed).
 
 <a id="List.clear"></a>
 ### `List.clear`
@@ -200,7 +425,7 @@ pub fn clear(&mut self) -> void
 ```
 
 Removes every item, so `len()` is 0 after it.
-See [module.method.list-clear](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/lang/10-modules.md#r-module.method.list-clear).
+See [std-collections.list.clear](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.clear).
 
 <a id="List.map"></a>
 ### `List.map`
@@ -210,7 +435,7 @@ pub fn map[U, F < ?Copy & FnMut(&T) -> U](&self, mut transform: F) -> List[U]
 ```
 
 Returns a new list with `transform` applied to each element, in order.
-See [std-iter.method.map](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/iter.md#r-std-iter.method.map).
+See [std-iter.method.map](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/iter.md#r-std-iter.method.map).
 
 <a id="List.filter"></a>
 ### `List.filter`
@@ -220,7 +445,7 @@ pub fn filter[F < ?Copy & FnMut(&T) -> bool](&self, mut keep: F) -> List[T]
 ```
 
 Returns a new list of the elements for which `keep` is true, in list order.
-See [std-collections.access.filter](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.filter).
+See [std-collections.access.filter](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.filter).
 
 <a id="List.get"></a>
 ### `List.get`
@@ -230,7 +455,7 @@ pub fn get(&self, index: usize) -> T?
 ```
 
 Returns `.Some` of a copy of the element at `index`, or `.None` when `index` is not less than `len()`. It never panics.
-See [std-collections.access.get-copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.get-copy).
+See [std-collections.access.get-copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.get-copy).
 
 <a id="List.is_empty"></a>
 ### `List.is_empty`
@@ -240,7 +465,7 @@ pub fn is_empty(&self) -> bool
 ```
 
 True exactly when the list has no elements.
-See [std-collections.access.is-empty](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.is-empty).
+See [std-collections.access.is-empty](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.is-empty).
 
 <a id="List.take"></a>
 ### `List.take`
@@ -250,7 +475,7 @@ pub fn take(&self, count: usize) -> List[T]
 ```
 
 Returns a new list of the first `count` elements, or of every element when `count` is at least `len()`.
-See [std-collections.access.take](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.take).
+See [std-collections.access.take](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.take).
 
 <a id="List.extend"></a>
 ### `List.extend`
@@ -260,7 +485,7 @@ pub fn extend(&mut self, other: List[T]) -> void
 ```
 
 Appends each element of `other` to the list, in order, as `push` does.
-See [std-collections.access.extend](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.extend).
+See [std-collections.access.extend](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.extend).
 
 <a id="List.first"></a>
 ### `List.first`
@@ -270,7 +495,7 @@ pub fn first(&self) -> T?
 ```
 
 Returns a copy of the first element in `.Some`, or `.None` for an empty list.
-See [std-collections.access.first-last-copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.first-last-copy).
+See [std-collections.access.first-last-copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.first-last-copy).
 
 <a id="List.last"></a>
 ### `List.last`
@@ -280,7 +505,7 @@ pub fn last(&self) -> T?
 ```
 
 Returns a copy of the last element in `.Some`, or `.None` for an empty list.
-See [std-collections.access.first-last-copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.first-last-copy).
+See [std-collections.access.first-last-copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.first-last-copy).
 
 <a id="List.reversed"></a>
 ### `List.reversed`
@@ -290,9 +515,9 @@ pub fn reversed(&self) -> List[T]
 ```
 
 Returns a new list of the elements in reverse order.
-See [std-collections.access.reversed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.reversed).
+See [std-collections.access.reversed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.reversed).
 Reverses the remaining sequence without advancing or buffering it.
-See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/iter.md#r-std-iter.double-ended.rev).
+See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/iter.md#r-std-iter.double-ended.rev).
 
 <a id="List.sort_by"></a>
 ### `List.sort_by`
@@ -302,7 +527,7 @@ pub fn sort_by[F < ?Copy & FnMut(&T, &T) -> Ordering](&mut self, compare: F) -> 
 ```
 
 Sorts the list in ascending order by `compare`, in place. The sort is stable.
-See [std-collections.helper.sort-by](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.sort-by).
+See [std-collections.helper.sort-by](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.sort-by).
 
 <a id="List.sort_by_key"></a>
 ### `List.sort_by_key`
@@ -312,7 +537,7 @@ pub fn sort_by_key[K < Ord, F < ?Copy & FnMut(&T) -> K](&mut self, key: F) -> vo
 ```
 
 Sorts the list in ascending order of `key(element)` by `Ord`, in place, calling `key` once per element. The sort is stable.
-See [std-collections.helper.sort-by-key](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.sort-by-key).
+See [std-collections.helper.sort-by-key](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.sort-by-key).
 
 <a id="List.retain"></a>
 ### `List.retain`
@@ -322,7 +547,7 @@ pub fn retain[F < ?Copy & FnMut(&T) -> bool](&mut self, mut keep: F) -> void
 ```
 
 Keeps the elements for which `keep` is true, in list order, in place; `keep` runs once per element, in order.
-See [std-collections.helper.retain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.retain).
+See [std-collections.helper.retain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.retain).
 
 <a id="List.swap"></a>
 ### `List.swap`
@@ -332,7 +557,7 @@ pub fn swap(&mut self, a: usize, b: usize) -> void
 ```
 
 Exchanges the elements at `a` and `b`; either index out of range panics with `index-out-of-bounds`.
-See [std-collections.helper.swap](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.swap).
+See [std-collections.helper.swap](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.swap).
 
 <a id="List.chunks"></a>
 ### `List.chunks`
@@ -342,7 +567,7 @@ pub fn chunks(&self, size: usize) -> List[ListView[T]]
 ```
 
 Returns read-only views in consecutive pieces of `size` elements; only the last may be shorter.
-See [std-collections.list.chunks.views](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.chunks.views).
+See [std-collections.list.chunks.views](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.chunks.views).
 
 <a id="List.zip"></a>
 ### `List.zip`
@@ -352,7 +577,7 @@ pub fn zip[U](&self, other: List[U]) -> List[(T, U)]
 ```
 
 Returns a new list of pairs `(self[i], other[i])` for each index `i` of both lists, stopping at the shorter one.
-See [std-collections.access.zip](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.zip).
+See [std-collections.access.zip](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.zip).
 
 <a id="List.sorted_by_key"></a>
 ### `List.sorted_by_key`
@@ -362,7 +587,7 @@ pub fn sorted_by_key[K < Ord, F < ?Copy & FnMut(&T) -> K](&self, mut key: F) -> 
 ```
 
 Returns the elements in ascending order of `key(element)` by `Ord`, calling `key` once per element.
-See [std-collections.helper.sorted-by-key](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.sorted-by-key).
+See [std-collections.helper.sorted-by-key](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.sorted-by-key).
 
 <a id="List.group_by"></a>
 ### `List.group_by`
@@ -375,7 +600,7 @@ pub fn group_by[K < Eq & Hash, F < ?Copy & FnMut(&T) -> K](
 ```
 
 Groups the elements by `key(element)`, each group in list order.
-See [std-collections.helper.group-by](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.group-by).
+See [std-collections.helper.group-by](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.group-by).
 
 <a id="List.partition"></a>
 ### `List.partition`
@@ -385,7 +610,7 @@ pub fn partition[F < ?Copy & FnMut(&T) -> bool](&self, mut keep: F) -> (List[T],
 ```
 
 Splits the list into the elements for which `keep` is true and the rest, each in list order.
-See [std-collections.helper.partition](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.partition).
+See [std-collections.helper.partition](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.partition).
 
 <a id="List.any"></a>
 ### `List.any`
@@ -395,7 +620,7 @@ pub fn any[F < ?Copy & FnMut(&T) -> bool](&self, mut test: F) -> bool
 ```
 
 True when `test` is true for at least one element, stopping at the first.
-See [std-collections.helper.any-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.any-all).
+See [std-collections.helper.any-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.any-all).
 
 <a id="List.all"></a>
 ### `List.all`
@@ -405,7 +630,7 @@ pub fn all[F < ?Copy & FnMut(&T) -> bool](&self, mut test: F) -> bool
 ```
 
 True when `test` is true for every element, stopping at the first false.
-See [std-collections.helper.any-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.any-all).
+See [std-collections.helper.any-all](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.any-all).
 
 <a id="List.find"></a>
 ### `List.find`
@@ -415,7 +640,7 @@ pub fn find[F < ?Copy & FnMut(&T) -> bool](&self, mut test: F) -> T?
 ```
 
 Returns a copy of the first element for which `test` is true, in `.Some`, or `.None`.
-See [std-collections.helper.find-copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.find-copy).
+See [std-collections.helper.find-copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.find-copy).
 
 <a id="List.flat_map"></a>
 ### `List.flat_map`
@@ -428,7 +653,7 @@ pub fn flat_map[U, I < Iterable[U], F < ?Copy & FnMut(&T) -> I](
 ```
 
 Applies `transform` to each element and concatenates the results, in order.
-See [std-collections.helper.flat-map.iterable-borrow](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.flat-map.iterable-borrow).
+See [std-collections.helper.flat-map.iterable-borrow](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.flat-map.iterable-borrow).
 
 <a id="List.windows"></a>
 ### `List.windows`
@@ -438,7 +663,7 @@ pub fn windows(&self, size: usize) -> List[ListView[T]]
 ```
 
 Returns read-only views of every run of `size` consecutive elements, each starting one index later.
-See [std-collections.helper.windows.views](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.windows.views).
+See [std-collections.helper.windows.views](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.windows.views).
 
 <a id="List.enumerate"></a>
 ### `List.enumerate`
@@ -448,7 +673,7 @@ pub fn enumerate(&self) -> Enumerate[ListIter[T], T]
 ```
 
 A lazy snapshot of `(index, item)` pairs, starting at zero.
-See [std-iter.list.enumerate.borrow](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/iter.md#r-std-iter.list.enumerate.borrow).
+See [std-iter.list.enumerate.borrow](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/iter.md#r-std-iter.list.enumerate.borrow).
 
 <a id="List.view"></a>
 ### `List.view`
@@ -458,7 +683,7 @@ pub fn view(&self, start: usize, end: usize) -> ListView[T]
 ```
 
 A read-only window on the elements from `start` up to `end`, with no copy.
-See [std-collections.view](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.view).
+See [std-collections.view](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.view).
 
 <a id="List.span"></a>
 ### `List.span`
@@ -468,7 +693,7 @@ pub fn span['a](&'a self) -> Span[T, 'a]
 ```
 
 Returns a read-only live view of this list. The span cannot outlive the list.
-See [std-collections.span.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.span.list).
+See [std-collections.span.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.span.list).
 
 <a id="List.span_mut"></a>
 ### `List.span_mut`
@@ -478,7 +703,7 @@ pub fn span_mut['a](&'a mut self) -> SpanMut[T, 'a]
 ```
 
 Returns a mutable live view of this list. The span cannot outlive the list.
-See [std-collections.span-mut.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.span-mut.list).
+See [std-collections.span-mut.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.span-mut.list).
 
 <a id="List.sorted_by"></a>
 ### `List.sorted_by`
@@ -488,7 +713,37 @@ pub fn sorted_by[F < ?Copy & FnMut(&T, &T) -> Ordering](&self, compare: F) -> Li
 ```
 
 Returns a new list in ascending order by `compare`. The sort is stable.
-See [std-collections.access.sorted-by](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.access.sorted-by).
+See [std-collections.access.sorted-by](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.access.sorted-by).
+
+<a id="List.is_sorted"></a>
+### `List.is_sorted`
+
+```hd
+pub fn is_sorted(&self) -> bool
+```
+
+True when adjacent elements are nondecreasing, including empty lists.
+See [std-collections.list.is-sorted](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.is-sorted).
+
+<a id="List.starts_with"></a>
+### `List.starts_with`
+
+```hd
+pub fn starts_with(&self, prefix: &List[T]) -> bool
+```
+
+Tests the prefix in list order, stopping at the first difference.
+See [std-collections.list.starts-with](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.starts-with).
+
+<a id="List.ends_with"></a>
+### `List.ends_with`
+
+```hd
+pub fn ends_with(&self, suffix: &List[T]) -> bool
+```
+
+Tests the suffix in list order, stopping at the first difference.
+See [std-collections.list.ends-with](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.ends-with).
 
 <a id="List.contains"></a>
 ### `List.contains`
@@ -498,7 +753,7 @@ pub fn contains(&self, value: &T) -> bool
 ```
 
 True exactly when the list has an element equal to `value`.
-See [std-collections.helper.contains-borrowed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.contains-borrowed).
+See [std-collections.helper.contains-borrowed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.contains-borrowed).
 
 <a id="List.index_of"></a>
 ### `List.index_of`
@@ -508,7 +763,7 @@ pub fn index_of(&self, value: T) -> usize?
 ```
 
 Returns the index of the first element equal to `value` by `Eq`, in `.Some`, or `.None`.
-See [std-collections.helper.contains-borrowed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.contains-borrowed).
+See [std-collections.helper.contains-borrowed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.contains-borrowed).
 
 <a id="List.dedup"></a>
 ### `List.dedup`
@@ -518,7 +773,7 @@ pub fn dedup(&mut self) -> void
 ```
 
 Removes consecutive equal elements in place, keeping the first in each run.
-See [std-collections.helper.dedup-in-place](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.dedup-in-place).
+See [std-collections.helper.dedup-in-place](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.dedup-in-place).
 
 <a id="List.sum"></a>
 ### `List.sum`
@@ -528,7 +783,7 @@ pub fn sum(&self) -> T
 ```
 
 Returns the sum of the elements, left to right.
-See [std-collections.helper.sum](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.sum).
+See [std-collections.helper.sum](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.sum).
 
 <a id="List.binary_search"></a>
 ### `List.binary_search`
@@ -538,7 +793,7 @@ pub fn binary_search(&self, value: &T) -> Result[usize, usize]
 ```
 
 Returns a matching index, or the insertion position when absent.
-See [std-collections.list.binary-search](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.list.binary-search).
+See [std-collections.list.binary-search](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.binary-search).
 
 <a id="List.sort"></a>
 ### `List.sort`
@@ -548,7 +803,7 @@ pub fn sort(&mut self) -> void
 ```
 
 Sorts the list in ascending order by `Ord`, in place. The sort is stable.
-See [std-collections.helper.sort](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.sort).
+See [std-collections.helper.sort](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.sort).
 
 <a id="List.min"></a>
 ### `List.min`
@@ -558,7 +813,7 @@ pub fn min(&self) -> T?
 ```
 
 Returns a copy of the first smallest element by `Ord` in `.Some`, or `.None` for an empty list.
-See [std-collections.helper.min-max.copy-ties](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.min-max.copy-ties).
+See [std-collections.helper.min-max.copy-ties](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.min-max.copy-ties).
 
 <a id="List.max"></a>
 ### `List.max`
@@ -568,7 +823,7 @@ pub fn max(&self) -> T?
 ```
 
 Returns a copy of the last largest element by `Ord` in `.Some`, or `.None` for an empty list.
-See [std-collections.helper.min-max.copy-ties](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.min-max.copy-ties).
+See [std-collections.helper.min-max.copy-ties](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.min-max.copy-ties).
 
 <a id="List.sorted"></a>
 ### `List.sorted`
@@ -578,7 +833,7 @@ pub fn sorted(&self) -> List[T]
 ```
 
 Returns the elements in ascending order by `Ord`.
-See [std-collections.helper.sorted](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.sorted).
+See [std-collections.helper.sorted](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.sorted).
 
 <a id="List.unique"></a>
 ### `List.unique`
@@ -588,7 +843,7 @@ pub fn unique(&self) -> List[T]
 ```
 
 Returns the list with each element after its first occurrence dropped, in list order.
-See [std-collections.helper.unique](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.unique).
+See [std-collections.helper.unique](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.unique).
 
 <a id="List.min_by_key"></a>
 ### `List.min_by_key`
@@ -598,7 +853,7 @@ pub fn min_by_key[K < Ord, F < ?Copy & FnMut(&T) -> K](&self, mut key: F) -> T?
 ```
 
 Returns a copy of the first element with the smallest `key` by `Ord` in `.Some`, or `.None` for an empty list.
-See [std-collections.helper.by-key.copy-ties](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.by-key.copy-ties).
+See [std-collections.helper.by-key.copy-ties](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.by-key.copy-ties).
 
 <a id="List.max_by_key"></a>
 ### `List.max_by_key`
@@ -608,7 +863,7 @@ pub fn max_by_key[K < Ord, F < ?Copy & FnMut(&T) -> K](&self, mut key: F) -> T?
 ```
 
 Returns a copy of the last element with the largest `key` by `Ord` in `.Some`, or `.None` for an empty list.
-See [std-collections.helper.by-key.copy-ties](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md#r-std-collections.helper.by-key.copy-ties).
+See [std-collections.helper.by-key.copy-ties](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.helper.by-key.copy-ties).
 
 <a id="List.join"></a>
 ### `List.join`
@@ -618,6 +873,6 @@ pub fn join(&self, separator: string) -> string
 ```
 
 Joins each element's Display text with `separator` between elements.
-See [std-text.join.list-home](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/text.md#r-std-text.join.list-home).
+See [std-text.join.list-home](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/text.md#r-std-text.join.list-home).
 
-Reference: [std.collections.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/collections.md)
+Reference: [std.collections.list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md)

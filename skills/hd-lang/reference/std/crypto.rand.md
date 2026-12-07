@@ -2,5 +2,5 @@
 
 Secure random bytes from the host's `Random` provider.
 
-- [`fill`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/random.md#r-std-random.fill-free): re-export of `std.random.fill`
+- [`fill`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/random.md#r-std-random.fill-free): re-export of `std.random.fill`
 

@@ -32,7 +32,7 @@ pub enum NetError:
 ```
 
 Every failure of a lookup or a socket, as one error enum.
-See [std-net.error.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#net-errors).
+See [std-net.error.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#net-errors).
 
 <a id="Net"></a>
 ## `Net`
@@ -46,7 +46,7 @@ pub trait Net:
 ```
 
 The host capability trait: DNS lookup, TCP, and UDP.
-See [std-net.trait.decl-composed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.trait.decl-composed).
+See [std-net.trait.decl-composed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.trait.decl-composed).
 
 <a id="lookup"></a>
 ## `lookup`
@@ -56,7 +56,7 @@ pub fn lookup!(host: string) -> Result[List[string], NetError] $ Net
 ```
 
 Resolves `host` through the covering `Net` provider.
-See [std-net.helper.lookup.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.helper.lookup.decl).
+See [std-net.helper.lookup.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.helper.lookup.decl).
 
 <a id="connect"></a>
 ## `connect`
@@ -66,7 +66,7 @@ pub fn connect!(host: string, port: u16) -> Result[*mut dyn TcpStream, NetError]
 ```
 
 Connects through the covering `Net` provider.
-See [std-net.helper.connect.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.helper.connect.decl).
+See [std-net.helper.connect.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.helper.connect.decl).
 
 <a id="listen"></a>
 ## `listen`
@@ -76,7 +76,7 @@ pub fn listen!(host: string, port: u16) -> Result[*mut dyn TcpListener, NetError
 ```
 
 Listens through the covering `Net` provider.
-See [std-net.helper.listen.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.helper.listen.decl).
+See [std-net.helper.listen.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.helper.listen.decl).
 
 <a id="bind_udp"></a>
 ## `bind_udp`
@@ -86,7 +86,7 @@ pub fn bind_udp!(host: string, port: u16) -> Result[*mut dyn UdpSocket, NetError
 ```
 
 Binds a UDP socket through the covering `Net` provider.
-See [std-net.helper.bind-udp.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.helper.bind-udp.decl).
+See [std-net.helper.bind-udp.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.helper.bind-udp.decl).
 
 <a id="TcpStream"></a>
 ## `TcpStream`
@@ -102,7 +102,7 @@ pub trait TcpStream < AsyncDisposable:
 ```
 
 A TCP stream: a closable handle that a `using!` binding disposes.
-See [std-net.handles.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.handles.decl-ref).
+See [std-net.handles.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.handles.decl-ref).
 
 <a id="TcpListener"></a>
 ## `TcpListener`
@@ -116,7 +116,7 @@ pub trait TcpListener < AsyncDisposable:
 ```
 
 A TCP listener: a closable handle that a `using!` binding disposes.
-See [std-net.handles.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.handles.decl-ref).
+See [std-net.handles.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.handles.decl-ref).
 
 <a id="Datagram"></a>
 ## `Datagram`
@@ -129,7 +129,7 @@ pub struct Datagram:
 ```
 
 One UDP datagram with its sender.
-See [std-net.handles.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.handles.decl-ref).
+See [std-net.handles.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.handles.decl-ref).
 
 <a id="UdpSocket"></a>
 ## `UdpSocket`
@@ -144,7 +144,7 @@ pub trait UdpSocket < AsyncDisposable:
 ```
 
 A UDP socket: a closable handle that a `using!` binding disposes.
-See [std-net.handles.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.handles.decl-ref).
+See [std-net.handles.decl-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.handles.decl-ref).
 
 <a id="ScriptedStream"></a>
 ## `ScriptedStream`
@@ -155,7 +155,7 @@ pub struct ScriptedStream:
 ```
 
 A scripted TCP stream: it returns its chunks in order and records what is written.
-See [std-net.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.decl).
+See [std-net.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.decl).
 
 <a id="ScriptedStream.new"></a>
 ### `ScriptedStream.new`
@@ -165,7 +165,7 @@ pub fn new(reads: List[List[u8]]) -> *mut ScriptedStream
 ```
 
 Returns a stream that returns the chunks of `reads` in order, one per `read!`.
-See [std-net.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.new-ref).
+See [std-net.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.new-ref).
 
 <a id="ScriptedStream.failing"></a>
 ### `ScriptedStream.failing`
@@ -175,7 +175,7 @@ pub fn failing(reads: List[List[u8]], error: NetError) -> *mut ScriptedStream
 ```
 
 Returns a stream that returns the chunks of `reads`, then fails every `read!` and `write!` with `error`.
-See [std-net.scripted.failing](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.failing).
+See [std-net.scripted.failing](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.failing).
 
 <a id="ScriptedStream.written"></a>
 ### `ScriptedStream.written`
@@ -185,7 +185,7 @@ pub fn written(&self) -> List[u8]
 ```
 
 Every byte written to the stream, in order.
-See [std-net.scripted.write](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.write).
+See [std-net.scripted.write](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.write).
 
 <a id="ScriptedStream.timeout"></a>
 ### `ScriptedStream.timeout`
@@ -195,7 +195,7 @@ pub fn timeout(&self) -> Duration?
 ```
 
 The timeout that `set_timeout` stored last, or `.None` before any call.
-See [std-net.scripted.timeout](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.timeout).
+See [std-net.scripted.timeout](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.timeout).
 
 <a id="ScriptedStream.nodelay"></a>
 ### `ScriptedStream.nodelay`
@@ -205,7 +205,7 @@ pub fn nodelay(&self) -> bool
 ```
 
 Whether `set_nodelay` last turned nodelay on; `false` before any call.
-See [std-net.scripted.options](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.options).
+See [std-net.scripted.options](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.options).
 
 <a id="ScriptedStream.keepalive"></a>
 ### `ScriptedStream.keepalive`
@@ -215,7 +215,7 @@ pub fn keepalive(&self) -> Duration?
 ```
 
 The idle time `set_keepalive` stored last, or `.None` before any call or after `.None`.
-See [std-net.scripted.options](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.options).
+See [std-net.scripted.options](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.options).
 
 <a id="ScriptedStream.is_closed"></a>
 ### `ScriptedStream.is_closed`
@@ -225,7 +225,7 @@ pub fn is_closed(&self) -> bool
 ```
 
 Whether the stream is closed.
-See [std-net.scripted.closed-error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.closed-error).
+See [std-net.scripted.closed-error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.closed-error).
 
 <a id="ScriptedListener"></a>
 ## `ScriptedListener`
@@ -236,7 +236,7 @@ pub struct ScriptedListener:
 ```
 
 A scripted TCP listener: it accepts its streams in order.
-See [std-net.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.decl).
+See [std-net.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.decl).
 
 <a id="ScriptedListener.new"></a>
 ### `ScriptedListener.new`
@@ -246,7 +246,7 @@ pub fn new(connections: List[*mut ScriptedStream]) -> *mut ScriptedListener
 ```
 
 Returns a listener that accepts the streams of `connections` in order.
-See [std-net.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.new-ref).
+See [std-net.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.new-ref).
 
 <a id="ScriptedListener.failing"></a>
 ### `ScriptedListener.failing`
@@ -269,7 +269,7 @@ pub fn timeout(&self) -> Duration?
 ```
 
 The timeout that `set_timeout` stored last, or `.None` before any call.
-See [std-net.scripted.timeout](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.timeout).
+See [std-net.scripted.timeout](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.timeout).
 
 <a id="ScriptedListener.set_local_address"></a>
 ### `ScriptedListener.set_local_address`
@@ -279,7 +279,7 @@ pub fn set_local_address(&mut self, host: string, port: u16) -> void
 ```
 
 Makes `local_address()` return `.Ok((host, port))`.
-See [std-net.scripted.local-address](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.local-address).
+See [std-net.scripted.local-address](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.local-address).
 
 <a id="ScriptedListener.is_closed"></a>
 ### `ScriptedListener.is_closed`
@@ -289,7 +289,7 @@ pub fn is_closed(&self) -> bool
 ```
 
 Whether the listener is closed.
-See [std-net.scripted.closed-error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.closed-error).
+See [std-net.scripted.closed-error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.closed-error).
 
 <a id="ScriptedUdp"></a>
 ## `ScriptedUdp`
@@ -300,7 +300,7 @@ pub struct ScriptedUdp:
 ```
 
 A scripted UDP socket: it receives its datagrams in order and records what is sent.
-See [std-net.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.decl).
+See [std-net.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.decl).
 
 <a id="ScriptedUdp.new"></a>
 ### `ScriptedUdp.new`
@@ -310,7 +310,7 @@ pub fn new(incoming: List[Datagram]) -> *mut ScriptedUdp
 ```
 
 Returns a socket that receives the datagrams of `incoming` in order.
-See [std-net.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.new-ref).
+See [std-net.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.new-ref).
 
 <a id="ScriptedUdp.failing"></a>
 ### `ScriptedUdp.failing`
@@ -330,7 +330,7 @@ pub fn timeout(&self) -> Duration?
 ```
 
 The timeout that `set_timeout` stored last, or `.None` before any call.
-See [std-net.scripted.timeout](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.timeout).
+See [std-net.scripted.timeout](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.timeout).
 
 <a id="ScriptedUdp.set_local_address"></a>
 ### `ScriptedUdp.set_local_address`
@@ -340,7 +340,7 @@ pub fn set_local_address(&mut self, host: string, port: u16) -> void
 ```
 
 Makes `local_address()` return `.Ok((host, port))`.
-See [std-net.scripted.local-address](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.local-address).
+See [std-net.scripted.local-address](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.local-address).
 
 <a id="ScriptedUdp.sent"></a>
 ### `ScriptedUdp.sent`
@@ -350,7 +350,7 @@ pub fn sent(&self) -> List[Datagram]
 ```
 
 Every datagram sent, with its destination, in order.
-See [std-net.scripted.udp](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.udp).
+See [std-net.scripted.udp](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.udp).
 
 <a id="ScriptedUdp.is_closed"></a>
 ### `ScriptedUdp.is_closed`
@@ -360,7 +360,7 @@ pub fn is_closed(&self) -> bool
 ```
 
 Whether the socket is closed.
-See [std-net.scripted.closed-error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.closed-error).
+See [std-net.scripted.closed-error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.closed-error).
 
 <a id="ScriptedNet"></a>
 ## `ScriptedNet`
@@ -371,7 +371,7 @@ pub struct ScriptedNet:
 ```
 
 The deterministic `Net` provider: it answers from what the test added, records every call, and opens no socket.
-See [std-net.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.decl).
+See [std-net.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.decl).
 
 <a id="ScriptedNet.new"></a>
 ### `ScriptedNet.new`
@@ -381,7 +381,7 @@ pub fn new() -> *mut ScriptedNet
 ```
 
 Returns a provider with nothing scripted.
-See [std-net.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.new-ref).
+See [std-net.scripted.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.new-ref).
 
 <a id="ScriptedNet.add_host"></a>
 ### `ScriptedNet.add_host`
@@ -391,7 +391,7 @@ pub fn add_host(&mut self, host: string, addresses: List[string]) -> void
 ```
 
 Answers each `lookup!(host)` with `addresses`.
-See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.setup-ref).
+See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.setup-ref).
 
 <a id="ScriptedNet.add_connection"></a>
 ### `ScriptedNet.add_connection`
@@ -401,7 +401,7 @@ pub fn add_connection(&mut self, address: string, stream: *mut ScriptedStream) -
 ```
 
 Queues `stream` for one `connect!` of `address` (`host:port`).
-See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.setup-ref).
+See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.setup-ref).
 
 <a id="ScriptedNet.fail_connection"></a>
 ### `ScriptedNet.fail_connection`
@@ -411,7 +411,7 @@ pub fn fail_connection(&mut self, address: string, error: NetError) -> void
 ```
 
 Queues `error` for one `connect!` of `address` (`host:port`).
-See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.setup-ref).
+See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.setup-ref).
 
 <a id="ScriptedNet.add_listener"></a>
 ### `ScriptedNet.add_listener`
@@ -421,7 +421,7 @@ pub fn add_listener(&mut self, address: string, listener: *mut ScriptedListener)
 ```
 
 Queues `listener` for one `listen!` of `address` (`host:port`).
-See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.setup-ref).
+See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.setup-ref).
 
 <a id="ScriptedNet.add_udp"></a>
 ### `ScriptedNet.add_udp`
@@ -431,7 +431,7 @@ pub fn add_udp(&mut self, address: string, socket: *mut ScriptedUdp) -> void
 ```
 
 Queues `socket` for one `bind_udp!` of `address` (`host:port`).
-See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.setup-ref).
+See [std-net.scripted.setup-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.setup-ref).
 
 <a id="ScriptedNet.received"></a>
 ### `ScriptedNet.received`
@@ -441,6 +441,6 @@ pub fn received(&self) -> List[string]
 ```
 
 The address of every call, in order, the failed ones included; a lookup records the host alone.
-See [std-net.scripted.received-connect](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md#r-std-net.scripted.received-connect).
+See [std-net.scripted.received-connect](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md#r-std-net.scripted.received-connect).
 
-Reference: [std.net](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/net.md)
+Reference: [std.net](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/net.md)

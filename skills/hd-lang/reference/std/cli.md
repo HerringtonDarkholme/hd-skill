@@ -130,7 +130,7 @@ pub fn flag(self, name: string) -> bool
 ```
 
 True when the flag `name` was present.
-See [std-cli.parsed.flag-presence](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.parsed.flag-presence).
+See [std-cli.parsed.flag-presence](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.parsed.flag-presence).
 
 <a id="Parsed.value"></a>
 ### `Parsed.value`
@@ -140,7 +140,7 @@ pub fn value(self, name: string) -> string?
 ```
 
 The value of the option `name`, in `.Some`, or `.None` when it was absent.
-See [std-cli.parsed.named-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.parsed.named-value).
+See [std-cli.parsed.named-value](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.parsed.named-value).
 
 <a id="Parsed.values"></a>
 ### `Parsed.values`
@@ -159,7 +159,7 @@ pub fn value_as[T < Parse[Error = E], E < Display](self, name: string) -> Result
 ```
 
 The value of the option `name` read as a `T`: `.None` when absent, an error naming the option when unreadable.
-See [std-cli.parsed.value-as](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.parsed.value-as).
+See [std-cli.parsed.value-as](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.parsed.value-as).
 
 <a id="CliError"></a>
 ## `CliError`
@@ -178,7 +178,7 @@ pub enum CliError:
 
 Why parsing failed: an unknown option, a missing value or positional, an unexpected value, or a value that does not read as its type.
 Help holds the command's usage text and stops parsing immediately.
-See [std-cli.error.required-argument](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.error.required-argument).
+See [std-cli.error.required-argument](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.error.required-argument).
 
 <a id="CliError.exit_code"></a>
 ### `CliError.exit_code`
@@ -188,7 +188,7 @@ pub fn exit_code(self) -> ExitCode
 ```
 
 Help exits successfully; a usage error exits with status 2.
-See [std-cli.error.exit-code-help](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.error.exit-code-help).
+See [std-cli.error.exit-code-help](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.error.exit-code-help).
 
 <a id="CliError.exit"></a>
 ### `CliError.exit`
@@ -198,7 +198,7 @@ pub fn exit(self) -> ExitCode $ Console
 ```
 
 Writes help to stdout or a usage error to stderr, then returns its status.
-See [std-cli.error.exit-help](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.error.exit-help).
+See [std-cli.error.exit-help](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.error.exit-help).
 
 <a id="Cli"></a>
 ## `Cli`
@@ -213,7 +213,7 @@ pub trait Cli:
 ```
 
 A type read from command-line declarations and parsed values.
-See [std-cli.typed.trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.typed.trait).
+See [std-cli.typed.trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.typed.trait).
 
 <a id="Short"></a>
 ## `Short`
@@ -224,7 +224,7 @@ pub struct Short[F < Cli]:
 ```
 
 A field's short option spelling; its long name stays unchanged.
-See [std-cli.short.fact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.short.fact).
+See [std-cli.short.fact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.short.fact).
 
 <a id="short"></a>
 ## `short`
@@ -234,7 +234,7 @@ pub fn short[F < Cli](letter: char) -> Short[F]
 ```
 
 Declares a short option for a CLI-readable field.
-See [std-cli.short.constructor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.short.constructor).
+See [std-cli.short.constructor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.short.constructor).
 
 <a id="Positional"></a>
 ## `Positional`
@@ -244,7 +244,7 @@ pub struct Positional[F < Cli]
 ```
 
 Marks a CLI-readable field as positional.
-See [std-cli.positional.fact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.positional.fact).
+See [std-cli.positional.fact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.positional.fact).
 
 <a id="positional"></a>
 ## `positional`
@@ -254,7 +254,7 @@ pub fn positional[F < Cli]() -> Positional[F]
 ```
 
 Declares a positional field, in declaration order.
-See [std-cli.positional.constructor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.positional.constructor).
+See [std-cli.positional.constructor](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.positional.constructor).
 
 <a id="Args"></a>
 ## `Args`
@@ -266,7 +266,7 @@ pub trait Args:
 ```
 
 The host capability to read the process's arguments.
-See [std-cli.args.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.args.decl).
+See [std-cli.args.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.args.decl).
 
 <a id="args"></a>
 ## `args`
@@ -276,7 +276,7 @@ pub fn args() -> List[string] $ Args
 ```
 
 The process's arguments after the program name.
-See [std-cli.args.helper](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.args.helper).
+See [std-cli.args.helper](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.args.helper).
 
 <a id="ScriptedArgs"></a>
 ## `ScriptedArgs`
@@ -287,7 +287,7 @@ pub struct ScriptedArgs:
 ```
 
 The deterministic `Args` provider: a fixed list of arguments, with no host access.
-See [std-cli.scripted-args.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.scripted-args.decl).
+See [std-cli.scripted-args.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.scripted-args.decl).
 
 <a id="ScriptedArgs.new"></a>
 ### `ScriptedArgs.new`
@@ -297,6 +297,6 @@ pub fn new(program: string, values: List[string]) -> ScriptedArgs
 ```
 
 Returns the provider whose arguments are `program` then `values`.
-See [std-cli.scripted-args.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md#r-std-cli.scripted-args.new).
+See [std-cli.scripted-args.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md#r-std-cli.scripted-args.new).
 
-Reference: [std.cli](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.8/spec/std/cli.md)
+Reference: [std.cli](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/cli.md)
