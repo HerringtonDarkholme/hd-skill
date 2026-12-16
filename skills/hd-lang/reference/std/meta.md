@@ -42,12 +42,12 @@ What the compiler knows about code: domain markers, function facts, type identit
 ## `Marker`
 
 ```hd
-pub trait Marker < ?Copy
+pub trait Marker
 ```
 
 A trait with no members that says what may cross into one kind of domain.
 A trait that names it as a supertrait is a marker.
-See [module.marker.definition](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.marker.definition).
+See [module.marker.definition](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.marker.definition).
 
 <a id="Send"></a>
 ## `Send`
@@ -57,7 +57,7 @@ pub trait Send < Marker
 ```
 
 A value that may be copied, moved or lent to another thread of the same memory.
-See [module.marker.send](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.marker.send).
+See [module.marker.send](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.marker.send).
 
 <a id="Sync"></a>
 ## `Sync`
@@ -68,7 +68,7 @@ pub trait Sync < Marker
 
 A value that threads may read at once: it holds no counted buffer, so
 reading it changes no count.
-See [module.marker.sync](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.marker.sync).
+See [module.marker.sync](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.marker.sync).
 
 <a id="Wire"></a>
 ## `Wire`
@@ -78,7 +78,7 @@ pub trait Wire < Marker
 ```
 
 A value that crosses into separate memory as a self-contained tree.
-See [module.marker.wire](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.marker.wire).
+See [module.marker.wire](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.marker.wire).
 
 <a id="facts_of"></a>
 ## `facts_of`
@@ -88,7 +88,7 @@ pub fn facts_of[F](f: F) -> Facts
 ```
 
 The facts attached to the module-level function `f`; a compiler intrinsic.
-See [annot.facts-of.declared](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.facts-of.declared).
+See [annot.facts-of.declared](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.facts-of.declared).
 
 <a id="Target"></a>
 ## `Target`
@@ -108,7 +108,7 @@ pub enum Target:
 ```
 
 The kind of declaration a fact value may be attached to.
-See [annot.target.declarations](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.target.declarations).
+See [annot.target.declarations](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.target.declarations).
 
 <a id="Annotate"></a>
 ## `Annotate`
@@ -126,7 +126,7 @@ pub kinds: List[Target]
 ```
 
 The target kinds the fact type allows.
-See [annot.target.declarations](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.target.declarations).
+See [annot.target.declarations](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.target.declarations).
 
 <a id="annotate"></a>
 ## `annotate`
@@ -136,18 +136,18 @@ pub fn annotate[T = &dyn Any](kinds...: List[Target]) -> Annotate
 ```
 
 The `@annotate` decorator: it attaches an `Annotate` fact listing the target `kinds`.
-See [annot.target.declarations](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.target.declarations).
+See [annot.target.declarations](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.target.declarations).
 
 <a id="Inspectable"></a>
 ## `Inspectable`
 
 ```hd
-pub trait Inspectable < ?Copy:
+pub trait Inspectable:
     fn runtime_type(&self) -> TypeId
 ```
 
 The sealed trait of types with a runtime identity, which the compiler supplies.
-See [module.prelude.inspect-reference-api](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.prelude.inspect-reference-api).
+See [module.prelude.inspect-reference-api](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.prelude.inspect-reference-api).
 
 <a id="TypeId"></a>
 ## `TypeId`
@@ -158,7 +158,7 @@ pub struct TypeId:
 ```
 
 The runtime identity of an inspectable type.
-See [module.prelude.inspect-reference-api](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.prelude.inspect-reference-api).
+See [module.prelude.inspect-reference-api](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.prelude.inspect-reference-api).
 
 <a id="TypeId.of"></a>
 ### `TypeId.of`
@@ -174,31 +174,41 @@ The `TypeId` of `T`.
 
 ```hd
 pub struct Facts:
-    pub items: List[*dyn Inspectable]
+    pub items: *List[*dyn Inspectable]
 ```
 
 The facts attached to one type, member, variant, or module-level function, in source order.
-See [annot.structure.reference-facts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.reference-facts).
+See [annot.structure.reference-facts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.reference-facts).
 
 <a id="Facts.items"></a>
 ### `Facts.items`
 
 ```hd
-pub items: List[*dyn Inspectable]
+pub items: *List[*dyn Inspectable]
 ```
 
-The fact values.
-See [annot.structure.reference-facts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.reference-facts).
+The fact values, shared by every copy of this `Facts`.
+See [annot.structure.reference-facts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.reference-facts).
 
 <a id="Facts.find"></a>
 ### `Facts.find`
 
 ```hd
-pub fn find[F < Inspectable](self) -> F?
+pub fn find[F < Copy & Inspectable](&self) -> F?
 ```
 
 Returns the fact whose concrete type is `F`, or `.None`.
-See [annot.structure.find-exact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.find-exact).
+See [annot.structure.find-exact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.find-exact).
+
+<a id="Facts.find_ref"></a>
+### `Facts.find_ref`
+
+```hd
+pub fn find_ref[F < Inspectable](&self) -> (&F)?
+```
+
+Returns a reference to the fact whose concrete type is `F`, or `.None`.
+See [annot.structure.find-exact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.find-exact).
 
 <a id="Member"></a>
 ## `Member`
@@ -215,7 +225,7 @@ pub struct Member:
 ```
 
 What the compiler tells a template about one member: name, position, facts, doc comment, and shape.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="Member.name"></a>
 ### `Member.name`
@@ -225,7 +235,7 @@ pub name: string
 ```
 
 The member's declared name.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="Member.position"></a>
 ### `Member.position`
@@ -235,7 +245,7 @@ pub position: usize
 ```
 
 The member's position in its type.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="Member.facts"></a>
 ### `Member.facts`
@@ -245,7 +255,7 @@ pub facts: Facts
 ```
 
 The member's facts.
-See [annot.structure.reference-facts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.reference-facts).
+See [annot.structure.reference-facts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.reference-facts).
 
 <a id="Member.doc"></a>
 ### `Member.doc`
@@ -255,7 +265,7 @@ pub doc: string?
 ```
 
 The member's doc comment, in `.Some`, or `.None`.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="Member.embedded"></a>
 ### `Member.embedded`
@@ -265,7 +275,7 @@ pub embedded: bool
 ```
 
 Whether the member is embedded.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="Member.positional"></a>
 ### `Member.positional`
@@ -275,7 +285,7 @@ pub positional: bool
 ```
 
 Whether the member is positional.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="Member.self_ref"></a>
 ### `Member.self_ref`
@@ -285,7 +295,7 @@ pub self_ref: SelfRef
 ```
 
 How the member's type refers to the type being derived, which the compiler computes.
-See [annot.structure.self-ref-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.self-ref-field).
+See [annot.structure.self-ref-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.self-ref-field).
 
 <a id="VariantInfo"></a>
 ## `VariantInfo`
@@ -306,7 +316,7 @@ pub struct VariantInfo:
 ```
 
 What the compiler tells a template about one variant.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="VariantInfo.name"></a>
 ### `VariantInfo.name`
@@ -316,7 +326,7 @@ pub name: string
 ```
 
 The variant's name.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="VariantInfo.index"></a>
 ### `VariantInfo.index`
@@ -326,7 +336,7 @@ pub index: usize
 ```
 
 The variant's index in its enum.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="VariantInfo.facts"></a>
 ### `VariantInfo.facts`
@@ -336,7 +346,7 @@ pub facts: Facts
 ```
 
 The variant's facts.
-See [annot.structure.reference-facts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.reference-facts).
+See [annot.structure.reference-facts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.reference-facts).
 
 <a id="VariantInfo.doc"></a>
 ### `VariantInfo.doc`
@@ -346,7 +356,7 @@ pub doc: string?
 ```
 
 The variant's doc comment, in `.Some`, or `.None`.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="VariantInfo.type_doc"></a>
 ### `VariantInfo.type_doc`
@@ -365,7 +375,7 @@ pub of_data: bool
 ```
 
 Whether the variant belongs to a data type.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="VariantInfo.positional"></a>
 ### `VariantInfo.positional`
@@ -375,7 +385,7 @@ pub positional: usize = 0
 ```
 
 The variant's number of positional payload members.
-See [annot.variant.member-counts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.variant.member-counts).
+See [annot.variant.member-counts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.variant.member-counts).
 
 <a id="VariantInfo.named"></a>
 ### `VariantInfo.named`
@@ -385,7 +395,7 @@ pub named: usize = 0
 ```
 
 The variant's number of named payload members.
-See [annot.variant.member-counts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.variant.member-counts).
+See [annot.variant.member-counts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.variant.member-counts).
 
 <a id="VariantInfo.included_positional"></a>
 ### `VariantInfo.included_positional`
@@ -395,7 +405,7 @@ pub included_positional: usize = 0
 ```
 
 The positional payload members included in this derivation's view.
-See [annot.variant.included-positional](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.variant.included-positional).
+See [annot.variant.included-positional](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.variant.included-positional).
 
 <a id="VariantInfo.shared"></a>
 ### `VariantInfo.shared`
@@ -405,7 +415,7 @@ pub shared: List[(string, *dyn Inspectable)]
 ```
 
 The facts the variants share.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="VariantInfo.self_ref"></a>
 ### `VariantInfo.self_ref`
@@ -415,7 +425,7 @@ pub self_ref: SelfRef
 ```
 
 How the variant's fields refer to the type being derived, which the compiler computes.
-See [annot.structure.self-ref-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.self-ref-field).
+See [annot.structure.self-ref-field](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.self-ref-field).
 
 <a id="SelfRef"></a>
 ## `SelfRef`
@@ -428,29 +438,29 @@ pub enum SelfRef:
 ```
 
 How a member or variant refers to the type being derived: `Absent`, `Optional`, or `Required`.
-See [annot.structure.self-ref-enum](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.self-ref-enum).
+See [annot.structure.self-ref-enum](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.self-ref-enum).
 
 <a id="Field"></a>
 ## `Field`
 
 ```hd
-pub type Field[HdS < ?Copy, HdF < ?Copy] = *FieldRecord[HdS, HdF]
+pub type Field[HdS, HdF] = *FieldRecord[HdS, HdF]
 ```
 
 A member's handle: a reference to its `FieldRecord`, which holds its `Member` information plus the calls a template needs.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="FieldRecord"></a>
 ## `FieldRecord`
 
 ```hd
-pub struct FieldRecord[HdS < ?Copy, HdF < ?Copy]:
+pub struct FieldRecord[HdS, HdF]:
     pub info: Member
     # private fields omitted
 ```
 
 What a member's handle refers to: its `Member` information plus the calls a template needs.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="FieldRecord.info"></a>
 ### `FieldRecord.info`
@@ -460,7 +470,7 @@ pub info: Member
 ```
 
 The member's information.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="FieldRecord.get"></a>
 ### `FieldRecord.get`
@@ -470,7 +480,7 @@ pub fn get['a](&self, s: &'a HdS) -> &'a HdF
 ```
 
 Reads the member's value from `s`.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="FieldRecord.has_default"></a>
 ### `FieldRecord.has_default`
@@ -480,7 +490,7 @@ pub fn has_default(&self) -> bool
 ```
 
 Whether the member has a default value.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="FieldRecord.default"></a>
 ### `FieldRecord.default`
@@ -490,39 +500,39 @@ pub fn default(&self) -> HdF?
 ```
 
 The member's default value, in `.Some`, or `.None`.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="FieldRecord.fact"></a>
 ### `FieldRecord.fact`
 
 ```hd
-pub fn fact[HdM < Inspectable](&self) -> HdM?
+pub fn fact[HdM < Copy & Inspectable](&self) -> HdM?
 ```
 
 The member's fact whose concrete type is `HdM`, or `.None`.
-See [annot.structure.find-exact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.find-exact).
+See [annot.structure.find-exact](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.find-exact).
 
 <a id="Variant"></a>
 ## `Variant`
 
 ```hd
-pub type Variant[HdS < ?Copy] = *VariantRecord[HdS]
+pub type Variant[HdS] = *VariantRecord[HdS]
 ```
 
 A variant's handle: a reference to its `VariantRecord`, which holds its `VariantInfo` plus the check that a value holds it.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="VariantRecord"></a>
 ## `VariantRecord`
 
 ```hd
-pub struct VariantRecord[HdS < ?Copy]:
+pub struct VariantRecord[HdS]:
     pub info: VariantInfo
     # private fields omitted
 ```
 
 What a variant's handle refers to: its `VariantInfo` plus the check that a value holds it.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="VariantRecord.info"></a>
 ### `VariantRecord.info`
@@ -532,7 +542,7 @@ pub info: VariantInfo
 ```
 
 The variant's information.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="VariantRecord.holds"></a>
 ### `VariantRecord.holds`
@@ -542,51 +552,51 @@ pub fn holds(&self, s: &HdS) -> bool
 ```
 
 Whether `s` holds this variant.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="Key"></a>
 ## `Key`
 
 ```hd
-pub type Key[HdS < ?Copy] = *KeyRecord[HdS]
+pub type Key[HdS] = *KeyRecord[HdS]
 ```
 
 A found member's key: a reference to its `KeyRecord`.
-See [annot.structure.members.key-entry](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.members.key-entry).
+See [annot.structure.members.key-entry](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.members.key-entry).
 
 <a id="KeyRecord"></a>
 ## `KeyRecord`
 
 ```hd
-pub struct KeyRecord[HdS < ?Copy]:
+pub struct KeyRecord[HdS]:
     pub info: Member
     # private fields omitted
 ```
 
 What a member's key refers to: the member's information and target type.
-See [annot.structure.members.key-entry](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.members.key-entry).
+See [annot.structure.members.key-entry](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.members.key-entry).
 
 <a id="Members"></a>
 ## `Members`
 
 ```hd
-pub type Members[HdS < ?Copy] = *MembersRecord[HdS]
+pub type Members[HdS] = *MembersRecord[HdS]
 ```
 
 The members of the type being derived: a reference to their `MembersRecord`.
-See [annot.structure.members.at-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.members.at-option).
+See [annot.structure.members.at-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.members.at-option).
 
 <a id="MembersRecord"></a>
 ## `MembersRecord`
 
 ```hd
-pub struct MembersRecord[HdS < ?Copy]:
+pub struct MembersRecord[HdS]:
     pub infos: List[Member]
     # private fields omitted
 ```
 
 What a member directory refers to: the members, which a template looks up by position or by a match.
-See [annot.structure.members.at-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.members.at-option).
+See [annot.structure.members.at-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.members.at-option).
 
 <a id="MembersRecord.infos"></a>
 ### `MembersRecord.infos`
@@ -596,7 +606,7 @@ pub infos: List[Member]
 ```
 
 The members' information, in order.
-See [annot.structure.members.at-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.members.at-option).
+See [annot.structure.members.at-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.members.at-option).
 
 <a id="MembersRecord.id"></a>
 ### `MembersRecord.id`
@@ -606,7 +616,7 @@ pub fn id(&self) -> usize
 ```
 
 The directory's id: one `usize` per member directory in the program, the same at every use of it, which a reader keys its per-type tables by.
-See [annot.structure.members.id](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.members.id).
+See [annot.structure.members.id](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.members.id).
 
 <a id="MembersRecord.at"></a>
 ### `MembersRecord.at`
@@ -616,7 +626,7 @@ pub fn at(&self, position: usize) -> Key[HdS]?
 ```
 
 The key of the member at `position`, or `.None`.
-See [annot.structure.members.at-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.members.at-option).
+See [annot.structure.members.at-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.members.at-option).
 
 <a id="MembersRecord.find"></a>
 ### `MembersRecord.find`
@@ -626,45 +636,45 @@ pub fn find(&self, matches: fn(Member) -> bool) -> Key[HdS]?
 ```
 
 The key of the first member that `matches` accepts, or `.None`.
-See [annot.structure.members.find-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.members.find-option).
+See [annot.structure.members.find-option](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.members.find-option).
 
 <a id="Walker"></a>
 ## `Walker`
 
 ```hd
-pub trait Walker[S < ?Copy] < ?Copy:
+pub trait Walker[S, 's]:
     type Error
     fn data_variant(&mut self, v: Variant[S]) -> Result[void, Self::Error]
     fn variant(&mut self, v: Variant[S]) -> Result[void, Self::Error]
-    fn data_member[F < ?Copy](&mut self, h: Field[S, F], value: &F) -> Result[void, Self::Error]
-    fn member[F < ?Copy](&mut self, h: Field[S, F], value: &F) -> Result[void, Self::Error]
-    fn rest[T](&mut self, h: Field[S, List[T]], items: &List[T]) -> Result[void, Self::Error]
+    fn data_member[F](&mut self, h: Field[S, F], value: &'s F) -> Result[void, Self::Error]
+    fn member[F](&mut self, h: Field[S, F], value: &'s F) -> Result[void, Self::Error]
+    fn rest[T](&mut self, h: Field[S, List[T]], items: &'s List[T]) -> Result[void, Self::Error]
 ```
 
 The protocol that walks a value variant and member by member.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="Describer"></a>
 ## `Describer`
 
 ```hd
-pub trait Describer[S < ?Copy] < ?Copy:
+pub trait Describer[S]:
     type Error
     fn variant(&mut self, v: Variant[S]) -> Result[void, Self::Error]
-    fn member[F < ?Copy](&mut self, h: Field[S, F]) -> Result[void, Self::Error]
+    fn member[F](&mut self, h: Field[S, F]) -> Result[void, Self::Error]
 ```
 
 The protocol that describes a type variant and member by member, without a value.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="Source"></a>
 ## `Source`
 
 ```hd
-pub trait Source[S < ?Copy] < ?Copy:
+pub trait Source[S]:
     type Error
     fn data_variant(&mut self, choice: Variant[S]) -> Result[Variant[S], Self::Error]
-    fn variant(&mut self, choices: List[Variant[S]]) -> Result[Variant[S], Self::Error]
+    fn variant(&mut self, choices: &List[Variant[S]]) -> Result[Variant[S], Self::Error]
     fn next(&mut self, members: Members[S]) -> Result[Key[S]?, Self::Error]
     fn data_member[F](&mut self, h: Field[S, F], previous: F?) -> Result[F, Self::Error]
     fn member[F](&mut self, h: Field[S, F], previous: F?) -> Result[F, Self::Error]
@@ -672,7 +682,7 @@ pub trait Source[S < ?Copy] < ?Copy:
 ```
 
 The protocol that builds a value: it chooses a variant and supplies each member.
-See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.structure.decl).
+See [annot.structure.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.structure.decl).
 
 <a id="FillsDefaults"></a>
 ## `FillsDefaults`
@@ -682,7 +692,7 @@ pub struct FillsDefaults
 ```
 
 A source implementation's fact: `build` fills each member that declares a default from that default.
-See [annot.impl-fact.fills-defaults](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.impl-fact.fills-defaults).
+See [annot.impl-fact.fills-defaults](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.impl-fact.fills-defaults).
 
 <a id="fills_defaults"></a>
 ## `fills_defaults`
@@ -692,7 +702,7 @@ pub fn fills_defaults() -> FillsDefaults
 ```
 
 Marks a source implementation whose `build` fills each member that declares a default from it.
-See [annot.impl-fact.fills-defaults.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.impl-fact.fills-defaults.decl).
+See [annot.impl-fact.fills-defaults.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.impl-fact.fills-defaults.decl).
 
 <a id="Skips"></a>
 ## `Skips`
@@ -702,7 +712,7 @@ pub struct Skips[F]
 ```
 
 A walker's, describer's, or source's fact: a member that carries a fact of type `F` is omitted.
-See [annot.impl-fact.skips](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.impl-fact.skips).
+See [annot.impl-fact.skips](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.impl-fact.skips).
 
 <a id="skips"></a>
 ## `skips`
@@ -712,7 +722,7 @@ pub fn skips[F]() -> Skips[F]
 ```
 
 Marks a walker, describer, or source implementation that omits each member carrying a fact of type `F`.
-See [annot.impl-fact.skips.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/14-annotations.md#r-annot.impl-fact.skips.decl).
+See [annot.impl-fact.skips.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/14-annotations.md#r-annot.impl-fact.skips.decl).
 
 <a id="Location"></a>
 ## `Location`
@@ -727,7 +737,7 @@ pub struct Location:
 
 Where a call begins in source: the file as diagnostics name it, and the
 1-based line and column, counted in characters.
-See [fn.caller.location](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/07-functions.md#r-fn.caller.location).
+See [fn.caller.location](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/07-functions.md#r-fn.caller.location).
 
 <a id="Location.caller"></a>
 ### `Location.caller`
@@ -737,7 +747,7 @@ pub fn caller() -> Location
 ```
 
 The location of the call of the enclosing `@track_caller` function.
-See [fn.caller.accessor.location](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/07-functions.md#r-fn.caller.accessor.location).
+See [fn.caller.accessor.location](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/07-functions.md#r-fn.caller.accessor.location).
 
 <a id="Location.caller_args"></a>
 ### `Location.caller_args`
@@ -748,7 +758,7 @@ pub fn caller_args() -> List[CallArg]
 
 The source text and span of each argument of the call of the
 enclosing `@track_caller` function; empty when they are unknown.
-See [fn.caller.accessor.args](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/07-functions.md#r-fn.caller.accessor.args).
+See [fn.caller.accessor.args](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/07-functions.md#r-fn.caller.accessor.args).
 
 <a id="Location.in_root_package"></a>
 ### `Location.in_root_package`
@@ -758,7 +768,7 @@ pub fn in_root_package(self) -> bool
 ```
 
 Whether the call site is in the user's own code.
-See [fn.caller.root-package](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/07-functions.md#r-fn.caller.root-package).
+See [fn.caller.root-package](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/07-functions.md#r-fn.caller.root-package).
 
 <a id="CallArg"></a>
 ## `CallArg`
@@ -773,7 +783,7 @@ pub struct CallArg:
 
 One argument of a call: its source text, where it starts and ends, and
 its name when it is a named argument.
-See [fn.caller.accessor.args](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/07-functions.md#r-fn.caller.accessor.args).
+See [fn.caller.accessor.args](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/07-functions.md#r-fn.caller.accessor.args).
 
 <a id="CallArg.name"></a>
 ### `CallArg.name`
@@ -782,5 +792,5 @@ See [fn.caller.accessor.args](https://github.com/HerringtonDarkholme/hd-lang/blo
 pub name: string?
 ```
 
-See [fn.caller.accessor.args.name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/07-functions.md#r-fn.caller.accessor.args.name).
+See [fn.caller.accessor.args.name](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/07-functions.md#r-fn.caller.accessor.args.name).
 

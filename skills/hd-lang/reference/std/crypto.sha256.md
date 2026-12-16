@@ -9,11 +9,11 @@ The SHA-256 hash of bytes, per FIPS 180-4.
 ## `sha256`
 
 ```hd
-pub fn sha256(bytes: List[u8]) -> Digest
+pub fn sha256(bytes: &List[u8]) -> Digest
 ```
 
 The 32-byte SHA-256 digest of `bytes`, as FIPS 180-4 defines it.
-See [std-crypto.sha256](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha256).
+See [std-crypto.sha256](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/crypto.md#r-std-crypto.sha256).
 
 <a id="Sha256"></a>
 ## `Sha256`
@@ -24,7 +24,7 @@ pub struct Sha256:
 ```
 
 A SHA-256 computation fed in pieces: `update` adds bytes and `finish` returns the digest.
-See [std-crypto.sha256.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha256.decl-struct).
+See [std-crypto.sha256.decl-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/crypto.md#r-std-crypto.sha256.decl-struct).
 
 <a id="Sha256.new"></a>
 ### `Sha256.new`
@@ -34,7 +34,7 @@ pub fn new() -> *mut Sha256
 ```
 
 Returns a hasher that has seen no bytes, a new object that `update` changes.
-See [std-crypto.sha256.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha256.new-ref).
+See [std-crypto.sha256.new-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/crypto.md#r-std-crypto.sha256.new-ref).
 
 <a id="Sha256.hmac"></a>
 ### `Sha256.hmac`
@@ -44,26 +44,26 @@ pub fn hmac(key: List[u8]) -> *mut Sha256
 ```
 
 Returns a hasher whose `finish` gives HMAC-SHA256 of the message under `key`.
-See [std-crypto.hmac-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.hmac-ref).
+See [std-crypto.hmac-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/crypto.md#r-std-crypto.hmac-ref).
 
 <a id="Sha256.update"></a>
 ### `Sha256.update`
 
 ```hd
-pub fn update(*mut self, bytes: List[u8]) -> *mut Sha256
+pub fn update(*mut self, bytes: &List[u8]) -> *mut Sha256
 ```
 
 Adds `bytes` to the message and returns the hasher, so calls chain.
-See [std-crypto.sha256.update-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha256.update-ref).
+See [std-crypto.sha256.update-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/crypto.md#r-std-crypto.sha256.update-ref).
 
 <a id="Sha256.finish"></a>
 ### `Sha256.finish`
 
 ```hd
-pub fn finish(self) -> Digest
+pub fn finish(&self) -> Digest
 ```
 
 Returns the digest of every byte added so far, or the HMAC-SHA256 under the key of `hmac`. The hasher is unchanged, so it can take more bytes.
-See [std-crypto.sha256.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md#r-std-crypto.sha256.finish).
+See [std-crypto.sha256.finish](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/crypto.md#r-std-crypto.sha256.finish).
 
-Reference: [std.crypto.sha256](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/crypto.md)
+Reference: [std.crypto.sha256](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/crypto.md)

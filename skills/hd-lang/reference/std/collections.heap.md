@@ -14,7 +14,7 @@ pub struct Heap[T < Ord]:
 ```
 
 A max-heap: `pop` and `peek` see a largest element.
-See [std-collections.heap.collect-surface](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.collect-surface).
+See [std-collections.heap.surface-borrowed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.surface-borrowed).
 
 <a id="Heap.new"></a>
 ### `Heap.new`
@@ -24,7 +24,7 @@ pub fn new() -> Heap[T]
 ```
 
 Returns an empty heap.
-See [std-collections.heap.len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.len).
+See [std-collections.heap.len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.len).
 
 <a id="Heap.with_capacity"></a>
 ### `Heap.with_capacity`
@@ -34,7 +34,7 @@ pub fn with_capacity(capacity: usize) -> Heap[T]
 ```
 
 Returns an empty heap with room for at least `capacity` elements.
-See [std-collections.heap.with-capacity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.with-capacity).
+See [std-collections.heap.with-capacity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.with-capacity).
 
 <a id="Heap.reserve"></a>
 ### `Heap.reserve`
@@ -44,7 +44,7 @@ pub fn reserve(&mut self, additional: usize) -> void
 ```
 
 Reserves room for `additional` elements, preserving heap order.
-See [std-collections.heap.reserve](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.reserve).
+See [std-collections.heap.reserve](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.reserve).
 
 <a id="Heap.capacity"></a>
 ### `Heap.capacity`
@@ -54,7 +54,7 @@ pub fn capacity(&self) -> usize
 ```
 
 Returns the number of elements this storage can hold before growing.
-See [std-collections.heap.capacity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.capacity).
+See [std-collections.heap.capacity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.capacity).
 
 <a id="Heap.len"></a>
 ### `Heap.len`
@@ -64,7 +64,7 @@ pub fn len(&self) -> usize
 ```
 
 Returns the number of elements.
-See [std-collections.heap.len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.len).
+See [std-collections.heap.len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.len).
 
 <a id="Heap.is_empty"></a>
 ### `Heap.is_empty`
@@ -74,7 +74,7 @@ pub fn is_empty(&self) -> bool
 ```
 
 True exactly when the heap has no elements.
-See [std-collections.heap.len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.len).
+See [std-collections.heap.len](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.len).
 
 <a id="Heap.push"></a>
 ### `Heap.push`
@@ -84,7 +84,7 @@ pub fn push(&mut self, value: T) -> void
 ```
 
 Adds `value` to the heap.
-See [std-collections.heap.push](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.push).
+See [std-collections.heap.push](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.push).
 
 <a id="Heap.pop"></a>
 ### `Heap.pop`
@@ -94,17 +94,17 @@ pub fn pop(&mut self) -> T?
 ```
 
 Removes a largest element by `Ord` and returns it in `.Some`. On an empty heap, it returns `.None`.
-See [std-collections.heap.pop](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.pop).
+See [std-collections.heap.pop](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.pop).
 
 <a id="Heap.peek"></a>
 ### `Heap.peek`
 
 ```hd
-pub fn peek(&self) -> T?
+pub fn peek(&self) -> (&T)?
 ```
 
-Returns a copy of a largest element without removing it, or `.None` when the heap is empty.
-See [std-collections.heap.peek-copy](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.peek-copy).
+Returns a reference to a largest element without removing it, or `.None` when the heap is empty.
+See [std-collections.heap.peek-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.peek-ref).
 
 <a id="Heap.to_sorted_list"></a>
 ### `Heap.to_sorted_list`
@@ -114,7 +114,7 @@ pub fn to_sorted_list(&self) -> List[T]
 ```
 
 Returns a new list of every element in ascending order by `Ord`, and leaves the heap unchanged.
-See [std-collections.heap.sorted](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.sorted).
+See [std-collections.heap.sorted-clone](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.sorted-clone).
 
 <a id="Heap.clear"></a>
 ### `Heap.clear`
@@ -124,18 +124,18 @@ pub fn clear(&mut self) -> void
 ```
 
 Removes every element, keeping the storage.
-See [std-collections.heap.clear](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.clear).
+See [std-collections.heap.clear](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.clear).
 
 <a id="Heap.extend"></a>
 ### `Heap.extend`
 
 ```hd
-pub fn extend[I < ?Copy & Iterable[T]](&mut self, other: I) -> void
+pub fn extend[I < Iterable[T]](&mut self, other: I) -> void
 ```
 
 Adds each element of `other`, in O(added * log(len)) or O(len)
 comparisons, whichever is fewer.
-See [std-collections.heap.extend](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.extend).
+See [std-collections.heap.extend](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.extend).
 
 <a id="Heap.append"></a>
 ### `Heap.append`
@@ -146,18 +146,18 @@ pub fn append(&mut self, other: &mut Heap[T]) -> void
 
 Moves every element of `other` into this heap, leaving `other` empty;
 the smaller heap's elements are the ones added.
-See [std-collections.heap.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.append).
+See [std-collections.heap.append](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.append).
 
 <a id="Heap.retain"></a>
 ### `Heap.retain`
 
 ```hd
-pub fn retain[F < ?Copy & FnMut(&T) -> bool](&mut self, mut keep: F) -> void
+pub fn retain[F < FnMut(&T) -> bool](&mut self, mut keep: F) -> void
 ```
 
 Keeps the elements for which `keep` is true and removes the rest;
 `keep` runs once per element, in an unspecified order.
-See [std-collections.heap.retain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.retain).
+See [std-collections.heap.retain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.retain).
 
 <a id="Heap.drain"></a>
 ### `Heap.drain`
@@ -168,7 +168,7 @@ pub fn drain(&mut self) -> HeapDrain[T]
 
 Removes every element and returns a cursor over them, in an
 unspecified order; the heap keeps its capacity.
-See [std-collections.heap.drain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.drain).
+See [std-collections.heap.drain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.drain).
 
 <a id="Heap.into_list"></a>
 ### `Heap.into_list`
@@ -178,7 +178,17 @@ pub fn into_list(self) -> List[T]
 ```
 
 Returns the heap's elements as a list, in an unspecified order.
-See [std-collections.heap.into-list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.into-list).
+See [std-collections.heap.into-list](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.into-list).
+
+<a id="Heap.iter"></a>
+### `Heap.iter`
+
+```hd
+pub fn iter['a](&'a self) -> SpanIter[T, 'a]
+```
+
+Borrows every element in deterministic storage order, without removing it.
+See [std-collections.heap.iter.borrowed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.iter.borrowed).
 
 <a id="HeapDrain"></a>
 ## `HeapDrain`
@@ -189,7 +199,7 @@ pub struct HeapDrain[T]:
 ```
 
 The cursor `Heap.drain` returns: the removed elements, in an unspecified order.
-See [std-collections.heap.drain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.drain).
+See [std-collections.heap.drain](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.drain).
 
 <a id="HeapDrain.rev"></a>
 ### `HeapDrain.rev`
@@ -199,6 +209,6 @@ pub fn rev(self) -> Rev[Self, T]
 ```
 
 Reverses the remaining sequence without advancing or buffering it.
-See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/iter.md#r-std-iter.double-ended.rev).
+See [std-iter.double-ended.rev](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/iter.md#r-std-iter.double-ended.rev).
 
-Reference: [std.collections.heap](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md)
+Reference: [std.collections.heap](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md)

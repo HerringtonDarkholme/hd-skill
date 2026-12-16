@@ -50,7 +50,7 @@ HTTP: the host capability `Http`, `get!`, `Request`, `Response`, and the test pr
 - [`WireIncoming`](#WireIncoming): An admitted request in wire form.
 - [`WireServer`](#WireServer): What a host implements so `serve!` runs on it.
 - [`ScriptedServer`](#ScriptedServer): The deterministic `HttpServer`: it admits the queued requests in order, records each response with its whole body, and stops when the queue is empty and no request is in progress.
-- [`FormError`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md): re-export of `std.url_internal.FormError`
+- [`FormError`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md): re-export of `std.url_internal.FormError`
 
 <a id="HttpStatus"></a>
 ## `HttpStatus`
@@ -209,7 +209,7 @@ pub fn pipe(capacity: usize = 16) -> (BodySink, Body)
 ```
 
 A body whose bytes are what the returned sink writes, sent as they are written; each `write!` waits while `capacity` chunks are unread.
-See [std-http.body.pipe](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.body.pipe).
+See [std-http.body.pipe](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.body.pipe).
 
 <a id="Body.reader"></a>
 ### `Body.reader`
@@ -219,7 +219,7 @@ pub fn reader(&self) -> Result[BodyReader, BodyError]
 ```
 
 Claims the body and reads it in chunks, with no size limit; any copy's later read returns `BodyError.Used`.
-See [std-http.body.reader](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.body.reader).
+See [std-http.body.reader](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.body.reader).
 
 <a id="Body.bytes"></a>
 ### `Body.bytes`
@@ -258,7 +258,7 @@ pub struct BodySink:
 ```
 
 The writing end of a pipe body. Each `write!` waits while `capacity` chunks are unread, so a slow client slows the writer.
-See [std-http.body.sink](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.body.sink).
+See [std-http.body.sink](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.body.sink).
 
 <a id="BodySink.close"></a>
 ### `BodySink.close`
@@ -268,7 +268,7 @@ pub fn close(&mut self) -> void
 ```
 
 Ends the body. A pipe body in a response also ends when every `wait_until` work of its request has ended.
-See [std-http.body.sink-close](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.body.sink-close).
+See [std-http.body.sink-close](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.body.sink-close).
 
 <a id="BodyReader"></a>
 ## `BodyReader`
@@ -279,7 +279,7 @@ pub struct BodyReader:
 ```
 
 A body read chunk by chunk: an upload, or a pipe body read by a test or a client.
-See [std-http.body.reader](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.body.reader).
+See [std-http.body.reader](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.body.reader).
 
 <a id="BodyError"></a>
 ## `BodyError`
@@ -525,7 +525,7 @@ pub enum Method:
 ```
 
 An HTTP method: a standard one, or `Other(name)`.
-See [std-http.types.parsed-messages](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.types.parsed-messages).
+See [std-http.types.parsed-messages](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.types.parsed-messages).
 
 <a id="Request"></a>
 ## `Request`
@@ -876,7 +876,7 @@ pub enum HttpError:
 ```
 
 Why a request failed, including transport, content-decoding and response-size failures.
-See [std-http.error.decl-unsupported-setting](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.error.decl-unsupported-setting).
+See [std-http.error.decl-unsupported-setting](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.error.decl-unsupported-setting).
 
 <a id="HttpError.is_transient"></a>
 ### `HttpError.is_transient`
@@ -886,7 +886,7 @@ pub fn is_transient(&self) -> bool
 ```
 
 Whether a timeout, connection failure or retryable status may succeed on retry.
-See [std-http.error.transient-borrowed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.error.transient-borrowed).
+See [std-http.error.transient-borrowed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.error.transient-borrowed).
 
 <a id="DnsResolver"></a>
 ## `DnsResolver`
@@ -897,7 +897,7 @@ pub struct DnsResolver:
 ```
 
 A validated list of literal DNS server addresses for a derived host provider.
-See [std-http.settings.dns-servers](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.dns-servers).
+See [std-http.settings.dns-servers](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.dns-servers).
 
 <a id="dns_servers"></a>
 ## `dns_servers`
@@ -907,7 +907,7 @@ pub fn dns_servers(servers: List[string]) -> Result[DnsResolver, HttpConfigError
 ```
 
 Validates each server as a literal IPv4 or IPv6 address.
-See [std-http.settings.dns-servers](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.dns-servers).
+See [std-http.settings.dns-servers](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.dns-servers).
 
 <a id="Certificate"></a>
 ## `Certificate`
@@ -918,7 +918,7 @@ pub struct Certificate:
 ```
 
 One PEM certificate that extends the host's trusted roots.
-See [std-http.settings.certificate](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.certificate).
+See [std-http.settings.certificate](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.certificate).
 
 <a id="Certificate.from_pem"></a>
 ### `Certificate.from_pem`
@@ -928,7 +928,7 @@ pub fn from_pem(pem: string) -> Result[Certificate, HttpConfigError]
 ```
 
 Checks that the text is exactly one PEM `CERTIFICATE` block.
-See [std-http.settings.certificate](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.certificate).
+See [std-http.settings.certificate](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.certificate).
 
 <a id="Identity"></a>
 ## `Identity`
@@ -939,7 +939,7 @@ pub struct Identity:
 ```
 
 A PEM client certificate chain and its PEM private key, for mutual TLS.
-See [std-http.settings.identity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.identity).
+See [std-http.settings.identity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.identity).
 
 <a id="Identity.from_pem"></a>
 ### `Identity.from_pem`
@@ -952,7 +952,7 @@ pub fn from_pem(
 ```
 
 Checks a PEM certificate chain and one PEM private key.
-See [std-http.settings.identity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.identity).
+See [std-http.settings.identity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.identity).
 
 <a id="HttpConfigError"></a>
 ## `HttpConfigError`
@@ -965,7 +965,7 @@ pub enum HttpConfigError:
 ```
 
 Why a transport setting could not be constructed.
-See [std-http.settings.config-error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.config-error).
+See [std-http.settings.config-error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.config-error).
 
 <a id="Http"></a>
 ## `Http`
@@ -982,7 +982,7 @@ pub trait Http:
 ```
 
 The host capability to send an HTTP request and complete with the whole response.
-See [std-http.trait.decl-borrowed-request](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.trait.decl-borrowed-request).
+See [std-http.trait.decl-borrowed-request](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.trait.decl-borrowed-request).
 
 <a id="Http.resolver"></a>
 ### `Http.resolver`
@@ -992,7 +992,7 @@ fn resolver(&self, _resolver: DnsResolver) -> *mut dyn Http
 ```
 
 A new provider that resolves host names with these DNS servers.
-See [std-http.settings.resolver](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.resolver).
+See [std-http.settings.resolver](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.resolver).
 
 <a id="Http.tls"></a>
 ### `Http.tls`
@@ -1002,7 +1002,7 @@ fn tls(&self, roots: List[Certificate] = [], identity: Identity? = .None) -> *mu
 ```
 
 A new provider whose TLS adds these trusted roots and presents this client identity.
-See [std-http.settings.tls.extend](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.tls.extend).
+See [std-http.settings.tls.extend](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.tls.extend).
 
 <a id="Http.connect_timeout"></a>
 ### `Http.connect_timeout`
@@ -1012,7 +1012,7 @@ fn connect_timeout(&self, _limit: Duration) -> *mut dyn Http
 ```
 
 A new provider that bounds DNS lookup and TCP connection on each redirect hop.
-See [std-http.settings.phase-timeouts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.phase-timeouts).
+See [std-http.settings.phase-timeouts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.phase-timeouts).
 
 <a id="Http.tls_handshake_timeout"></a>
 ### `Http.tls_handshake_timeout`
@@ -1022,7 +1022,7 @@ fn tls_handshake_timeout(&self, _limit: Duration) -> *mut dyn Http
 ```
 
 A new provider that bounds the TLS handshake on each HTTPS redirect hop.
-See [std-http.settings.phase-timeouts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.phase-timeouts).
+See [std-http.settings.phase-timeouts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.phase-timeouts).
 
 <a id="Http.response_header_timeout"></a>
 ### `Http.response_header_timeout`
@@ -1032,7 +1032,7 @@ fn response_header_timeout(&self, _limit: Duration) -> *mut dyn Http
 ```
 
 A new provider that bounds the wait for complete response headers on each redirect hop.
-See [std-http.settings.phase-timeouts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.phase-timeouts).
+See [std-http.settings.phase-timeouts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.phase-timeouts).
 
 <a id="Http.body_read_timeout"></a>
 ### `Http.body_read_timeout`
@@ -1042,7 +1042,7 @@ fn body_read_timeout(&self, _limit: Duration) -> *mut dyn Http
 ```
 
 A new provider that bounds reading the whole response body on each redirect hop.
-See [std-http.settings.phase-timeouts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.settings.phase-timeouts).
+See [std-http.settings.phase-timeouts](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.settings.phase-timeouts).
 
 <a id="request_from_wire"></a>
 ## `request_from_wire`
@@ -1052,7 +1052,7 @@ pub fn request_from_wire(request: WireRequest) -> Result[Request, HttpError]
 ```
 
 Host adapter: builds a public incoming message from its byte DTO.
-See [std-http.wire.request-from](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.wire.request-from).
+See [std-http.wire.request-from](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.wire.request-from).
 
 <a id="response_to_wire"></a>
 ## `response_to_wire`
@@ -1062,7 +1062,7 @@ pub fn response_to_wire(response: &Response) -> Result[WireResponse, HttpError]
 ```
 
 Host adapter: validates fields, then claims the outgoing body once.
-See [std-http.wire.response-to](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.wire.response-to).
+See [std-http.wire.response-to](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.wire.response-to).
 
 <a id="get"></a>
 ## `get`
@@ -1072,7 +1072,7 @@ pub fn get!(url: string) -> Result[Response, HttpError] $ Http
 ```
 
 Sends a GET and checks its response for a 400–599 failure.
-See [std-http.helper.get.parsed-response](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.helper.get.parsed-response).
+See [std-http.helper.get.parsed-response](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.helper.get.parsed-response).
 
 <a id="post"></a>
 ## `post`
@@ -1090,7 +1090,7 @@ pub struct ScriptedHttp:
 ```
 
 A deterministic Http provider with queued replies and a log of received requests.
-See [std-http.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted.decl).
+See [std-http.scripted.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted.decl).
 
 <a id="ScriptedHttp.new"></a>
 ### `ScriptedHttp.new`
@@ -1100,7 +1100,7 @@ pub fn new() -> *mut ScriptedHttp
 ```
 
 Returns a new provider with no replies or received requests.
-See [std-http.scripted.new-empty](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted.new-empty).
+See [std-http.scripted.new-empty](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted.new-empty).
 
 <a id="ScriptedHttp.reply"></a>
 ### `ScriptedHttp.reply`
@@ -1110,7 +1110,7 @@ pub fn reply(&mut self, url: string, result: Result[Response, HttpError]) -> voi
 ```
 
 Appends a result to this URL's reply queue.
-See [std-http.scripted.reply-captured](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted.reply-captured).
+See [std-http.scripted.reply-captured](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted.reply-captured).
 
 <a id="ScriptedHttp.received"></a>
 ### `ScriptedHttp.received`
@@ -1120,7 +1120,7 @@ pub fn received(&self) -> List[Request]
 ```
 
 The received requests in order, including requests without a reply.
-See [std-http.scripted.received-bodies](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted.received-bodies).
+See [std-http.scripted.received-bodies](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted.received-bodies).
 
 <a id="WireIdentity"></a>
 ## `WireIdentity`
@@ -1132,7 +1132,7 @@ pub struct WireIdentity:
 ```
 
 A wire request's PEM certificate chain and PEM private key.
-See [std-http.wire.identity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.wire.identity).
+See [std-http.wire.identity](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.wire.identity).
 
 <a id="WireRequest"></a>
 ## `WireRequest`
@@ -1154,7 +1154,7 @@ pub struct WireRequest:
 ```
 
 The request bytes and transport settings exchanged with a host.
-See [std-http.wire.request](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.wire.request).
+See [std-http.wire.request](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.wire.request).
 
 <a id="WireResponse"></a>
 ## `WireResponse`
@@ -1168,7 +1168,7 @@ pub struct WireResponse:
 ```
 
 The response bytes exchanged with a host.
-See [std-http.wire.response](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.wire.response).
+See [std-http.wire.response](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.wire.response).
 
 <a id="WireHttpError"></a>
 ## `WireHttpError`
@@ -1192,7 +1192,7 @@ pub enum WireHttpError:
 ```
 
 A host transport failure, including its typed payload.
-See [std-http.wire.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.wire.error).
+See [std-http.wire.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.wire.error).
 
 <a id="WireHttp"></a>
 ## `WireHttp`
@@ -1203,7 +1203,7 @@ pub trait WireHttp:
 ```
 
 The host-supplied HTTP transport over wire request and response values.
-See [std-http.wire.host](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.wire.host).
+See [std-http.wire.host](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.wire.host).
 
 <a id="ServerError"></a>
 ## `ServerError`
@@ -1218,7 +1218,7 @@ pub enum ServerError:
 ```
 
 Why `serve!` stopped, or why a provider could not answer.
-See [std-http.server.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.server.error).
+See [std-http.server.error](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.server.error).
 
 <a id="ServerLimits"></a>
 ## `ServerLimits`
@@ -1235,7 +1235,7 @@ pub struct ServerLimits:
 ```
 
 The server's bounds. The provider enforces each before or around the handler; a deploy platform may lower them.
-See [std-http.limits.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.limits.decl).
+See [std-http.limits.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.limits.decl).
 
 <a id="ServerLimits.concurrency"></a>
 ### `ServerLimits.concurrency`
@@ -1310,7 +1310,7 @@ pub struct RequestId:
 ```
 
 One request's identity: the provider's generation and a sequence number, so a late answer never reaches a later request.
-See [std-http.server.request-id](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.server.request-id).
+See [std-http.server.request-id](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.server.request-id).
 
 <a id="Incoming"></a>
 ## `Incoming`
@@ -1324,7 +1324,7 @@ pub struct Incoming:
 ```
 
 An admitted request. Its body holds what the provider has read, up to `limits.body`; the rest streams.
-See [std-http.server.incoming](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.server.incoming).
+See [std-http.server.incoming](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.server.incoming).
 
 <a id="Incoming.budget"></a>
 ### `Incoming.budget`
@@ -1346,7 +1346,7 @@ pub enum CancelReason:
 ```
 
 Why the provider asks a request to stop.
-See [std-http.server.cancel-reason](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.server.cancel-reason).
+See [std-http.server.cancel-reason](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.server.cancel-reason).
 
 <a id="RequestEnd"></a>
 ## `RequestEnd`
@@ -1359,7 +1359,7 @@ pub enum RequestEnd:
 ```
 
 How a request ended: `Failed` tells the provider to cut a streamed body short, and `Abandoned` that a cleanup was cut short.
-See [std-http.server.request-end](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.server.request-end).
+See [std-http.server.request-end](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.server.request-end).
 
 <a id="RequestProviders"></a>
 ## `RequestProviders`
@@ -1372,7 +1372,7 @@ pub struct RequestProviders:
 ```
 
 The outgoing providers a host binds for one request.
-See [std-http.server.providers](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.server.providers).
+See [std-http.server.providers](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.server.providers).
 
 <a id="HttpServer"></a>
 ## `HttpServer`
@@ -1390,7 +1390,7 @@ pub trait HttpServer:
 ```
 
 The server capability that `serve!` drives. Node and Wasmtime provide it; `ScriptedServer` is the fake.
-See [std-http.server.trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.server.trait).
+See [std-http.server.trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.server.trait).
 
 <a id="HttpServer.start"></a>
 ### `HttpServer.start`
@@ -1475,7 +1475,7 @@ pub trait RequestInfo:
 ```
 
 The context of the request being handled, which `serve!` provides to each handler call.
-See [std-http.request-info.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.request-info.decl).
+See [std-http.request-info.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.request-info.decl).
 
 <a id="RequestInfo.client_address"></a>
 ### `RequestInfo.client_address`
@@ -1515,7 +1515,7 @@ pub fn serve![$ R](
 
 Serves requests with `handler` until the provider stops: at most `limits.concurrency` at once, each with its own `RequestInfo`.
 Returns `.Ok` after a graceful stop has drained every admitted request.
-See [std-http.serve.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.serve.decl).
+See [std-http.serve.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.serve.decl).
 
 <a id="WireIncoming"></a>
 ## `WireIncoming`
@@ -1531,7 +1531,7 @@ pub struct WireIncoming:
 ```
 
 An admitted request in wire form. `request.body` holds the bytes read so far; `more` says further bytes wait behind `read!`.
-See [std-http.wire-server.incoming](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.wire-server.incoming).
+See [std-http.wire-server.incoming](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.wire-server.incoming).
 
 <a id="WireIncoming.scoped"></a>
 ### `WireIncoming.scoped`
@@ -1565,7 +1565,7 @@ pub trait WireServer:
 ```
 
 What a host implements so `serve!` runs on it. Node and Wasmtime implement it in hd's hosts; hd-server-sdk implements it for Vercel and Cloudflare.
-See [std-http.wire-server.trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.wire-server.trait).
+See [std-http.wire-server.trait](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.wire-server.trait).
 
 <a id="ScriptedServer"></a>
 ## `ScriptedServer`
@@ -1576,7 +1576,7 @@ pub struct ScriptedServer:
 ```
 
 The deterministic `HttpServer`: it admits the queued requests in order, records each response with its whole body, and stops when the queue is empty and no request is in progress.
-See [std-http.scripted-server.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted-server.decl).
+See [std-http.scripted-server.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted-server.decl).
 
 <a id="ScriptedServer.new"></a>
 ### `ScriptedServer.new`
@@ -1586,7 +1586,7 @@ pub fn new() -> *mut ScriptedServer
 ```
 
 A fake server whose limits run on a new `ManualClock` that starts at the Unix epoch.
-See [std-http.scripted-server.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted-server.new).
+See [std-http.scripted-server.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted-server.new).
 
 <a id="ScriptedServer.with_clock"></a>
 ### `ScriptedServer.with_clock`
@@ -1596,7 +1596,7 @@ pub fn with_clock(clock: *mut dyn Clock) -> *mut ScriptedServer
 ```
 
 A fake server whose limits run on `clock`; a test shares the clock it gives its handlers.
-See [std-http.scripted-server.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted-server.new).
+See [std-http.scripted-server.new](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted-server.new).
 
 <a id="ScriptedServer.send"></a>
 ### `ScriptedServer.send`
@@ -1606,7 +1606,7 @@ pub fn send(&mut self, request: Request, client_address: string? = .None) -> voi
 ```
 
 Sends one request, as if it came from `client_address`. Before `serve!` it waits in the queue; while serving, it gets 503 with `Retry-After: 1` when `concurrency` requests are admitted and unfinished, or a stop has begun.
-See [std-http.scripted-server.send](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted-server.send).
+See [std-http.scripted-server.send](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted-server.send).
 
 <a id="ScriptedServer.stop"></a>
 ### `ScriptedServer.stop`
@@ -1616,7 +1616,7 @@ pub fn stop(&mut self) -> void
 ```
 
 Begins a graceful stop, as SIGTERM does: `accept!` returns `.None`, queued requests get 503, and requests still in progress after `limits.drain` are cancelled with `Stopping`.
-See [std-http.scripted-server.stop](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted-server.stop).
+See [std-http.scripted-server.stop](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted-server.stop).
 
 <a id="ScriptedServer.responses"></a>
 ### `ScriptedServer.responses`
@@ -1626,6 +1626,6 @@ pub fn responses(&self) -> List[Response]
 ```
 
 The responses, in the order of the requests, each with a fresh body; a request with no response yet has none.
-See [std-http.scripted-server.responses](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md#r-std-http.scripted-server.responses).
+See [std-http.scripted-server.responses](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md#r-std-http.scripted-server.responses).
 
-Reference: [std.http](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/http.md)
+Reference: [std.http](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/http.md)

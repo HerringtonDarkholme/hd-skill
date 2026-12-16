@@ -1,39 +1,36 @@
 # Module `std.collections`
 
-Collections: the `List` helpers, `UniqList`, `UniqMap`, `Set`, `Deque`, `Heap`, spans and views.
+Collections: `List`, `Map`, `Set`, `Deque`, `Heap` and spans.
 
-- [`UniqList`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-list.type): re-export of `std.collections.uniq_list.UniqList`
-- [`UniqListIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-list.iter): re-export of `std.collections.uniq_list.UniqListIter`
-- [`UniqListDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-list.drain): re-export of `std.collections.uniq_list.UniqListDrain`
-- [`UniqListIntoIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-list.into-iter): re-export of `std.collections.uniq_list.UniqListIntoIter`
-- [`UniqMap`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-map.type): re-export of `std.collections.uniq_map.UniqMap`
-- [`UniqMapIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-map.iter): re-export of `std.collections.uniq_map.UniqMapIter`
-- [`UniqMapKeys`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-map.keys): re-export of `std.collections.uniq_map.UniqMapKeys`
-- [`UniqMapValues`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-map.values): re-export of `std.collections.uniq_map.UniqMapValues`
-- [`UniqMapDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-map.drain): re-export of `std.collections.uniq_map.UniqMapDrain`
-- [`UniqMapIntoIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.uniq-map.into-iter): re-export of `std.collections.uniq_map.UniqMapIntoIter`
-- [`counts`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.counts.decl): re-export of `std.collections.list.counts`
-- [`ListDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.drain): re-export of `std.collections.list.ListDrain`
-- [`ListSplice`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.splice): re-export of `std.collections.list.ListSplice`
-- [`ChunksExact`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.list.chunks-exact): re-export of `std.collections.list.ChunksExact`
-- [`Span`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.span.type): re-export of `std.collections.span.Span`
-- [`SpanMut`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.span-mut.type): re-export of `std.collections.span.SpanMut`
-- [`SpanIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.span.cursor): re-export of `std.collections.span.SpanIter`
-- [`MapKeys`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.map.keys.cursor-type): re-export of `std.collections.map.MapKeys`
-- [`MapValues`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.map.values.cursor-type): re-export of `std.collections.map.MapValues`
-- [`MapDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.map.drain): re-export of `std.collections.map.MapDrain`
-- [`ListView`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.view.type): re-export of `std.collections.view.ListView`
-- [`ListViewIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.view.iter): re-export of `std.collections.view.ListViewIter`
-- [`Deque`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.deque.collect-surface): re-export of `std.collections.deque.Deque`
-- [`DequeDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.deque.drain): re-export of `std.collections.deque.DequeDrain`
-- [`DequeIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.deque.iter): re-export of `std.collections.deque.DequeIter`
-- [`Set`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.set.operation-surface.parity): re-export of `std.collections.set.Set`
-- [`SetIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.set.iter): re-export of `std.collections.set.SetIter`
-- [`Union`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.set.union.type): re-export of `std.collections.set.Union`
-- [`Intersection`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.set.intersection.type): re-export of `std.collections.set.Intersection`
-- [`Difference`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.set.difference.type): re-export of `std.collections.set.Difference`
-- [`SymmetricDifference`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.set.symmetric-difference.type): re-export of `std.collections.set.SymmetricDifference`
-- [`SetDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.set.drain.type): re-export of `std.collections.set.SetDrain`
-- [`Heap`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.collect-surface): re-export of `std.collections.heap.Heap`
-- [`HeapDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/collections.md#r-std-collections.heap.drain): re-export of `std.collections.heap.HeapDrain`
+- [`List`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.list.type): re-export of `std.collections.list.List`
+- [`ListIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.list.iter): re-export of `std.collections.list.ListIter`
+- [`ListIterMut`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.list.iter-mut): re-export of `std.collections.list.ListIterMut`
+- [`ListDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.list.drain): re-export of `std.collections.list.ListDrain`
+- [`ListIntoIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.list.into-iter): re-export of `std.collections.list.ListIntoIter`
+- [`counts`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.list.counts): re-export of `std.collections.list.counts`
+- [`list_extend_run`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.list.literal): re-export of `std.collections.list.list_extend_run`
+- [`Map`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.map.type): re-export of `std.collections.map.Map`
+- [`MapIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.map.iter-key-refs): re-export of `std.collections.map.MapIter`
+- [`MapIterMut`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.map.iter-mut-key-refs): re-export of `std.collections.map.MapIterMut`
+- [`MapKeys`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.map.keys.ref-cursor): re-export of `std.collections.map.MapKeys`
+- [`MapValues`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.map.values.cursor): re-export of `std.collections.map.MapValues`
+- [`MapDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.map.drain): re-export of `std.collections.map.MapDrain`
+- [`MapIntoIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.map.into-iter): re-export of `std.collections.map.MapIntoIter`
+- [`Span`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.span.type): re-export of `std.collections.span.Span`
+- [`SpanMut`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.span-mut.type): re-export of `std.collections.span.SpanMut`
+- [`SpanIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.span.cursor): re-export of `std.collections.span.SpanIter`
+- [`Deque`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.deque.collect-surface): re-export of `std.collections.deque.Deque`
+- [`DequeBorrowIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.deque.iter.borrow): re-export of `std.collections.deque.DequeBorrowIter`
+- [`DequeDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.deque.drain): re-export of `std.collections.deque.DequeDrain`
+- [`DequeIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.deque.iter): re-export of `std.collections.deque.DequeIter`
+- [`Set`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.set.operation-surface.parity): re-export of `std.collections.set.Set`
+- [`SetIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.set.iter): re-export of `std.collections.set.SetIter`
+- [`SetIntoIter`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.set.iter.consume): re-export of `std.collections.set.SetIntoIter`
+- [`Union`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.set.union.ref-type): re-export of `std.collections.set.Union`
+- [`Intersection`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.set.intersection.ref-type): re-export of `std.collections.set.Intersection`
+- [`Difference`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.set.difference.ref-type): re-export of `std.collections.set.Difference`
+- [`SymmetricDifference`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.set.symmetric-difference.ref-type): re-export of `std.collections.set.SymmetricDifference`
+- [`SetDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.set.drain.type): re-export of `std.collections.set.SetDrain`
+- [`Heap`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.surface-borrowed): re-export of `std.collections.heap.Heap`
+- [`HeapDrain`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/collections.md#r-std-collections.heap.drain): re-export of `std.collections.heap.HeapDrain`
 
