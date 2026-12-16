@@ -74,7 +74,7 @@ tests:
         clock := ManualClock::new(Timestamp::from_unix_milliseconds(0))
         $.with(Pager=pager, Disks=box(ScriptedDisks { full: ["/data"] }), Clock=clock):
             check_all(["/", "/data"])
-        assert_equal(pager.lines, ["[infra] 1970-01-01T00:00:00Z /data is 99% full"])
+        assert_equal(&pager.lines, &["[infra] 1970-01-01T00:00:00Z /data is 99% full"])
 ```
 
 ```output

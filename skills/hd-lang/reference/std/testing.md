@@ -18,8 +18,8 @@ Testing: `it`, `it_each`, `it_prop`, assertions, snapshots, and the runner capab
 - [`temp_dir`](#temp_dir): Returns the absolute path of a fresh, empty directory that belongs to the running test case alone.
 - [`skip`](#skip): Ends the running test with an ignored outcome and the given reason.
 - [`commands`](#commands): Draws a bounded command history while advancing a pure model.
-- [`With`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.arbitrary.with.module-typed-struct.generic): re-export of `std.testing.arbitrary.With`
-- [`with`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.arbitrary.with.capture-free): re-export of `std.testing.arbitrary.with`
+- [`With`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.arbitrary.with.module-typed-struct.generic): re-export of `std.testing.arbitrary.With`
+- [`with`](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.arbitrary.with.capture-free): re-export of `std.testing.arbitrary.with`
 
 <a id="TestRunner"></a>
 ## `TestRunner`
@@ -34,7 +34,7 @@ pub trait TestRunner:
 ```
 
 The host capability of the test runner: it reports the run and answers the checks of a test case.
-See [std-testing.runner.declares-ref.reference-values](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.declares-ref.reference-values).
+See [std-testing.runner.declares-ref.reference-values](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.runner.declares-ref.reference-values).
 
 <a id="CaseRequest"></a>
 ## `CaseRequest`
@@ -49,7 +49,7 @@ pub struct CaseRequest:
 ```
 
 The case an execution instance runs, which the property engine chose.
-See [std-testing.runner.case-type-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.case-type-struct).
+See [std-testing.runner.case-type-struct](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.runner.case-type-struct).
 
 <a id="CaseRequest.example"></a>
 ### `CaseRequest.example`
@@ -59,7 +59,7 @@ pub example: usize?
 ```
 
 The index of the example that the case runs, or `.None` for a generated case.
-See [std-testing.runner.case.example](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.case.example).
+See [std-testing.runner.case.example](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.runner.case.example).
 
 <a id="CaseRequest.seed"></a>
 ### `CaseRequest.seed`
@@ -69,7 +69,7 @@ pub seed: i64
 ```
 
 The seed of the case's fresh draws.
-See [std-testing.runner.case.seed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.case.seed).
+See [std-testing.runner.case.seed](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.runner.case.seed).
 
 <a id="CaseRequest.size"></a>
 ### `CaseRequest.size`
@@ -79,7 +79,7 @@ pub size: i32
 ```
 
 How far the case's fresh draws reach, which grows from case to case.
-See [std-testing.runner.case.size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.case.size).
+See [std-testing.runner.case.size](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.runner.case.size).
 
 <a id="CaseRequest.replay"></a>
 ### `CaseRequest.replay`
@@ -89,7 +89,7 @@ pub replay: List[i64]
 ```
 
 The recorded draws that the case replays or shrinks, in order; empty for a fresh case.
-See [std-testing.runner.case.replay](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.case.replay).
+See [std-testing.runner.case.replay](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.runner.case.replay).
 
 <a id="CaseRequest.mode"></a>
 ### `CaseRequest.mode`
@@ -99,7 +99,7 @@ pub mode: i32
 ```
 
 How the case reads `replay`: 0 draws fresh, 1 guided by node keys, 2 exactly, node by node.
-See [std-testing.runner.case.mode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.case.mode).
+See [std-testing.runner.case.mode](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.runner.case.mode).
 
 <a id="TestExecution"></a>
 ## `TestExecution`
@@ -112,7 +112,7 @@ pub trait TestExecution:
 ```
 
 The host capability of a property test's execution instance: it reads the case to run and exposes the case's draws.
-See [std-testing.runner.declares-ref.reference-values](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.runner.declares-ref.reference-values).
+See [std-testing.runner.declares-ref.reference-values](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.runner.declares-ref.reference-values).
 
 <a id="Choices"></a>
 ## `Choices`
@@ -123,7 +123,13 @@ pub struct Choices:
 ```
 
 The source of one case's drawn values, which the runner records so it can replay and shrink the case.
-See [std-testing.choices.declare-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.declare-ref).
+A case has limits of 256 draws or 16,384 draw-buffer bytes. An overrun drops
+the case without running the property body, and the result reports it.
+Twenty overruns before ten valid cases fail the generation health check.
+For long inputs, draw a seed and expand it with a deterministic generator.
+After half the draw limit, recursive members and their containers stop growing.
+The limit cannot be changed through `Choices`.
+See [std-testing.choices.declare-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.declare-ref).
 
 <a id="Choices.int"></a>
 ### `Choices.int`
@@ -133,7 +139,7 @@ pub fn int[N < Integer](&mut self, range: Range[N]) -> N
 ```
 
 Draws an integer of `range`.
-See [std-testing.choices.int-range](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.int-range).
+See [std-testing.choices.int-range](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.int-range).
 
 <a id="Choices.float"></a>
 ### `Choices.float`
@@ -143,7 +149,7 @@ pub fn float[F < Float](&mut self, range: Range[F]) -> F
 ```
 
 Draws a finite float of `range`.
-See [std-testing.choices.float-range](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.float-range).
+See [std-testing.choices.float-range](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.float-range).
 
 <a id="Choices.bool"></a>
 ### `Choices.bool`
@@ -153,17 +159,17 @@ pub fn bool(&mut self) -> bool
 ```
 
 Draws a `bool`.
-See [std-testing.choices.bool](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.bool).
+See [std-testing.choices.bool](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.bool).
 
 <a id="Choices.choose"></a>
 ### `Choices.choose`
 
 ```hd
-pub fn choose[T](&mut self, items: List[T]) -> T
+pub fn choose[T](&mut self, mut items: List[T]) -> T
 ```
 
 Draws one of `items`; earlier items shrink first.
-See [std-testing.choices.choose](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.choose).
+See [std-testing.choices.choose](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.choose).
 
 <a id="Choices.list"></a>
 ### `Choices.list`
@@ -173,13 +179,13 @@ pub fn list[T](&mut self, max: usize, item: fn(&mut Choices) -> T) -> List[T]
 ```
 
 Draws at most `max` items, each drawn by `item`.
-See [std-testing.choices.list-max-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.list-max-ref).
+See [std-testing.choices.list-max-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.list-max-ref).
 
 <a id="Choices.map"></a>
 ### `Choices.map`
 
 ```hd
-pub fn map[K < Eq & Hash, V](
+pub fn map[K < Copy & Eq & Hash, V](
     &mut self,
     max: usize,
     key: fn(&mut Choices) -> K,
@@ -188,7 +194,7 @@ pub fn map[K < Eq & Hash, V](
 ```
 
 Draws at most `max` entries, each key drawn by `key` and its value by `value`.
-See [std-testing.choices.map-max-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.map-max-ref).
+See [std-testing.choices.map-max-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.map-max-ref).
 
 <a id="Choices.string"></a>
 ### `Choices.string`
@@ -198,7 +204,7 @@ pub fn string(&mut self, max_chars: usize) -> string
 ```
 
 Draws a string of at most `max_chars` chars.
-See [std-testing.choices.string-max-chars](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.string-max-chars).
+See [std-testing.choices.string-max-chars](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.string-max-chars).
 
 <a id="Choices.assume"></a>
 ### `Choices.assume`
@@ -208,7 +214,7 @@ pub fn assume(&mut self, ok: bool) -> bool
 ```
 
 Discards the case when `ok` is false, and returns `ok`.
-See [std-testing.choices.assume](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.assume).
+See [std-testing.choices.assume](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.assume).
 
 <a id="Choices.draw"></a>
 ### `Choices.draw`
@@ -218,7 +224,7 @@ pub fn draw[T < Arbitrary](&mut self) -> T
 ```
 
 Draws `T::arbitrary(self)`, the type's default generator.
-See [std-testing.choices.draw](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.choices.draw).
+See [std-testing.choices.draw](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.choices.draw).
 
 <a id="Arbitrary"></a>
 ## `Arbitrary`
@@ -229,7 +235,7 @@ pub trait Arbitrary:
 ```
 
 A type's default generator, which `it_prop` and `Choices.draw` use.
-See [std-testing.arbitrary](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.arbitrary).
+See [std-testing.arbitrary](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.arbitrary).
 
 <a id="it_each"></a>
 ## `it_each`
@@ -246,13 +252,13 @@ pub fn it_each[A, T < Termination, $ R](
 ```
 
 Registers one test case for each element of `rows`, named `name[i]`, which runs `body` with that element.
-See [module.testing.reg.calls-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.testing.reg.calls-ref).
+See [module.testing.reg.calls-clone-input](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.testing.reg.calls-clone-input).
 
 <a id="it_prop"></a>
 ## `it_prop`
 
 ```hd
-pub fn it_prop[T < Arbitrary & Debug, R < Termination, $ Q](
+pub fn it_prop[T < Arbitrary & Clone & Debug, R < Termination, $ Q](
     name: string,
     ignore: string? = .None,
     expect_panic: string? = .None,
@@ -265,13 +271,15 @@ pub fn it_prop[T < Arbitrary & Debug, R < Termination, $ Q](
 ```
 
 Registers one property test case, whose inputs `T`'s `Arbitrary` draws.
-See [module.testing.reg.calls-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.testing.reg.calls-ref).
+After half the draw limit, derived recursive members take their simplest
+values, and containers in those members stop at their next continuation.
+See [module.testing.reg.calls-clone-input](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.testing.reg.calls-clone-input).
 
 <a id="it_prop_with"></a>
 ## `it_prop_with`
 
 ```hd
-pub fn it_prop_with[T < Debug, R < Termination, $ Q](
+pub fn it_prop_with[T < Clone & Debug, R < Termination, $ Q](
     name: string,
     gen: fn(&mut Choices) -> T,
     ignore: string? = .None,
@@ -285,7 +293,11 @@ pub fn it_prop_with[T < Debug, R < Termination, $ Q](
 ```
 
 Registers one property test case, whose inputs `gen` draws.
-See [module.testing.reg.calls-ref](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.testing.reg.calls-ref).
+Each generated case has limits of 256 draws or 16,384 draw-buffer bytes. An overrun drops
+that case; the result names the dropped count and limits. Twenty overruns
+before ten valid cases fail the test. Draw a seed and expand it into a
+long input when the input needs more than 256 choices.
+See [module.testing.reg.calls-clone-input](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.testing.reg.calls-clone-input).
 
 <a id="assert"></a>
 ## `assert`
@@ -295,7 +307,7 @@ pub fn assert(condition: bool, reason: string = "") -> void
 ```
 
 A false `condition` is a failed assertion: a checked runtime panic that shows a nonempty `reason`.
-See [module.testing.assert-panic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.testing.assert-panic).
+See [module.testing.assert-panic](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.testing.assert-panic).
 
 <a id="assert_equal"></a>
 ## `assert_equal`
@@ -305,7 +317,7 @@ pub fn assert_equal[T < Eq & Debug](actual: T, expected: T, reason: string = "")
 ```
 
 Compares two values and fails the assertion when they are unequal.
-See [module.testing.assertions.signatures](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/lang/10-modules.md#r-module.testing.assertions.signatures).
+See [module.testing.assertions.signatures](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/lang/10-modules.md#r-module.testing.assertions.signatures).
 
 <a id="snapshot"></a>
 ## `snapshot`
@@ -315,7 +327,7 @@ pub fn snapshot(text: string, expect: string = "") -> void
 ```
 
 Compares `text` with `expect`, the expected text written in the source; a difference is a failed assertion.
-See [std-testing.snapshot](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.snapshot).
+See [std-testing.snapshot](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.snapshot).
 
 <a id="snapshot_file"></a>
 ## `snapshot_file`
@@ -325,7 +337,7 @@ pub fn snapshot_file(text: string) -> void $ TestRunner
 ```
 
 Compares `text` with the snapshot file the runner names from the running test case; a mismatch or a missing file is a failed assertion.
-See [std-testing.snapshot-file](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.snapshot-file).
+See [std-testing.snapshot-file](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.snapshot-file).
 
 <a id="hd_run"></a>
 ## `hd_run`
@@ -335,7 +347,7 @@ pub fn hd_run!(command: Command) -> ProcessOutput $ Process
 ```
 
 Runs `command` and returns the program's output and exit status.
-See [std-testing.hd-run.command-runs](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.hd-run.command-runs).
+See [std-testing.hd-run.command-runs](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.hd-run.command-runs).
 
 <a id="temp_dir"></a>
 ## `temp_dir`
@@ -345,7 +357,7 @@ pub fn temp_dir() -> Path $ TestRunner
 ```
 
 Returns the absolute path of a fresh, empty directory that belongs to the running test case alone.
-See [std-testing.temp-dir.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.temp-dir.decl).
+See [std-testing.temp-dir.decl](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.temp-dir.decl).
 
 <a id="skip"></a>
 ## `skip`
@@ -355,13 +367,13 @@ pub fn skip(reason: string) -> never $ TestRunner
 ```
 
 Ends the running test with an ignored outcome and the given reason.
-See [std-testing.skip.outcome](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.skip.outcome).
+See [std-testing.skip.outcome](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.skip.outcome).
 
 <a id="commands"></a>
 ## `commands`
 
 ```hd
-pub fn commands[M, C](
+pub fn commands[M, C < Copy](
     c: &mut Choices,
     max: usize,
     initial: M,
@@ -373,7 +385,7 @@ pub fn commands[M, C](
 Draws a bounded command history while advancing a pure model.
 `next` chooses a command valid for its model, or returns `.None` to stop.
 Replay regenerates the model and commands from the same choices.
-See [std-testing.commands.declare](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md#r-std-testing.commands.declare).
+See [std-testing.commands.declare](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md#r-std-testing.commands.declare).
 
 The same recipe can be written directly with `Choices` and `it_prop_with`:
 
@@ -399,4 +411,4 @@ tests:
     )
 ```
 
-Reference: [std.testing](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/testing.md)
+Reference: [std.testing](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/testing.md)

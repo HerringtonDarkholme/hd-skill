@@ -120,8 +120,8 @@ enum CallError:
 impl From[CircuitOpen] for CallError:           # `CircuitOpen` has no `Error` of its own
     fn from(error: CircuitOpen) -> CallError: .Open
 
-fn is_busy(error: CallError) -> bool:
-    error == .Busy
+fn is_busy(error: &CallError) -> bool:
+    *error == .Busy
 
 fn ask!(replies: *mut List[Result[string, CallError]]) -> Result[string, CallError]:
     replies.remove(0)
@@ -279,7 +279,7 @@ pub fn main!() -> void $ Console:
 
 Pick a lock by what the holder does while it holds it. `Mutex` is for
 threads with short bodies: `lock` blocks the thread, its body cannot
-wait, and it holds plain data (a list or map as `UniqList` or `UniqMap`).
+wait, and it holds plain data (numbers, and lists and maps of them).
 `AsyncMutex` is for tasks whose body waits while it holds the lock, such
 as frames written to one connection: `lock!` suspends the task, not its
 thread, the body is a `fn!` that may call `!` functions, and waiters take

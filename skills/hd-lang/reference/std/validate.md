@@ -123,7 +123,7 @@ Records one value problem at the current path.
 ## `Validate`
 
 ```hd
-pub trait Validate:
+pub trait Validate < Inspectable:
     fn collect(&self, context: &mut ValidationContext) -> void
     fn record(&self, context: &mut ValidationContext) -> void
     fn validated(self, max_errors: usize = 64) -> Result[Self, ValidationError]
@@ -133,11 +133,7 @@ pub trait Validate:
     fn equal_to(&self, other: &Self) -> bool?
     fn unique_items(&self) -> bool?
     fn path_name(&self) -> string?
-    fn apply_attached[S < ?Copy](
-        &self,
-        field: Field[S, Self],
-        context: &mut ValidationContext,
-    ) -> void
+    fn apply_attached[S](&self, field: Field[S, Self], context: &mut ValidationContext) -> void
 ```
 
 A value that can validate itself and its nested values.
@@ -395,7 +391,7 @@ A hyphenated 8-4-4-4-12 hexadecimal UUID.
 ## `one_of`
 
 ```hd
-pub fn one_of[F < Eq](values: List[F], message: string? = .None) -> OneOf[F]
+pub fn one_of[F < Copy & Eq & 'static](values: List[F], message: string? = .None) -> OneOf[F]
 ```
 
 Membership in the listed values.

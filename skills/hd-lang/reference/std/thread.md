@@ -16,28 +16,28 @@ pub struct Scope['s]:
 ```
 
 The threads of one `scope` call, whose closures may borrow for `'s`.
-See [std-thread.scope](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/thread.md#r-std-thread.scope).
+See [std-thread.scope](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/thread.md#r-std-thread.scope).
 
 <a id="Scope.spawn"></a>
 ### `Scope.spawn`
 
 ```hd
-pub fn spawn[T < ?Copy & Send](&mut self, code: fn() -> T + Send & 's) -> Handle[T]
+pub fn spawn[T < Send](&mut self, code: fn() -> T + Send & 's) -> Handle[T]
 ```
 
 Starts a thread that runs `code`, which may borrow for `'s`, and gives its handle.
-See [std-thread.spawn](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/thread.md#r-std-thread.spawn).
+See [std-thread.spawn](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/thread.md#r-std-thread.spawn).
 
 <a id="Handle"></a>
 ## `Handle`
 
 ```hd
-pub struct Handle[T < ?Copy & Send]:
+pub struct Handle[T < Send]:
     # private fields omitted
 ```
 
 A thread a `Scope` started, which gives the value its closure returned.
-See [std-thread.join](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/thread.md#r-std-thread.join).
+See [std-thread.join](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/thread.md#r-std-thread.join).
 
 <a id="Handle.join"></a>
 ### `Handle.join`
@@ -47,26 +47,26 @@ pub fn join(self) -> T
 ```
 
 Waits for the thread to end and gives the value its closure returned.
-See [std-thread.join](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/thread.md#r-std-thread.join).
+See [std-thread.join](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/thread.md#r-std-thread.join).
 
 <a id="scope"></a>
 ## `scope`
 
 ```hd
-pub fn scope['s, R < ?Copy](mut code: impl FnMut(&mut Scope['s]) -> R) -> R
+pub fn scope['s, R](mut code: impl FnMut(&mut Scope['s]) -> R) -> R
 ```
 
 Calls `code` with a new `Scope`, then waits for every thread it started, and gives what `code` returned.
-See [std-thread.scope](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/thread.md#r-std-thread.scope).
+See [std-thread.scope](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/thread.md#r-std-thread.scope).
 
 <a id="background"></a>
 ## `background`
 
 ```hd
-pub fn background![T < ?Copy & Send](code: fn() -> T + Send) -> T
+pub fn background![T < Send](code: fn() -> T + Send) -> T
 ```
 
 Runs `code` on a new thread and gives the value it returned: the task waits for the thread, not the thread it runs on. A cancel returns at once, and the thread drops the value when it ends.
-See [std-thread.background](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/thread.md#r-std-thread.background).
+See [std-thread.background](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/thread.md#r-std-thread.background).
 
-Reference: [std.thread](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.11/spec/std/thread.md)
+Reference: [std.thread](https://github.com/HerringtonDarkholme/hd-lang/blob/v0.0.12/spec/std/thread.md)
