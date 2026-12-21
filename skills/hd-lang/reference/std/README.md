@@ -83,7 +83,6 @@ For a body or an edge case, read the std source
 | [`std.path_windows_internal`](path_windows_internal.md) | The Windows path prefix and component parser behind `std.path`. |
 | [`std.prelude`](prelude.md) | The prelude: the names every module has without a `use`. |
 | [`std.prelude.testing`](prelude.testing.md) | The prelude names of test code, such as `it`, `assert` and `assert_equal`. |
-| [`std.process`](process.md) | Processes: exit status, subprocesses through `Command`, and the test provider `ScriptedProcess`. |
 | [`std.random`](random.md) | Random numbers: the host capability `Random` and its deterministic provider. |
 | [`std.regex`](regex.md) | Regular expressions in the RE2 subset. |
 | [`std.regex.unicode`](regex.unicode.md) | The Unicode property and case-folding tables of regex classes. |

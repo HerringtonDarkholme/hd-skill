@@ -9,7 +9,8 @@
 // The modules come from the std sources beside the binary (`lib/std`, or
 // HD_STD), by the file-to-module rule: `text.hd` is `std.text`,
 // `collections/mod.hd` is `std.collections`. The root `mod.hd` and the
-// runtime `std.rt` get no page. Spec links point at the hd-lang tag of the
+// runtime `std.rt` get no page, nor does `std.process`: the skill leaves
+// running other programs out. Spec links point at the hd-lang tag of the
 // release, since the spec is not in this repository. `hd doc` needs a
 // package, so the script makes an empty one in a scratch directory.
 // Cost: one `hd doc` process per module.
@@ -47,7 +48,7 @@ function files(dir) {
 
 const modules = files(std)
   .map((f) => relative(std, f).replaceAll("\\", "/").replace(/\.hd$/, "").replace(/\/mod$/, "").replaceAll("/", "."))
-  .filter((name) => name !== "mod" && name !== "rt" && !name.startsWith("rt."))
+  .filter((name) => name !== "mod" && name !== "rt" && name !== "process" && !name.startsWith("rt."))
   .map((name) => `std.${name}`)
   .sort();
 
