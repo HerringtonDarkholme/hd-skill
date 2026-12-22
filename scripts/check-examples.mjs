@@ -265,12 +265,7 @@ if (process.argv.includes("--links")) {
     console.log(`links checked, ${failures.length} failed`);
     process.exit(failures.length ? 1 : 0);
 }
-// The std pages are `hd doc` output: their hd blocks are signatures, not
-// programs, so only their links are checked.
-const stdPages = join(root, "skills/hd-lang/reference/std");
-for (const path of filesUnder(join(root, "skills"), ".md").filter(selected)) {
-    if (!path.startsWith(stdPages)) checkMarkdown(path);
-}
+for (const path of filesUnder(join(root, "skills"), ".md").filter(selected)) checkMarkdown(path);
 for (const path of filesUnder(join(root, "checks", "mistakes"), ".hd").filter(selected)) checkMistake(path);
 
 for (const failure of failures) console.error(`FAIL ${failure}\n`);
